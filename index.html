@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLBB Market</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10111a;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#191b29;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px
+}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{
+ padding:45px 20px;text-align:center;
+ background:linear-gradient(135deg,#252044,#111827)
+}
+.hero h1{font-size:30px}
+.hero p{color:#c5c5d0}
+input,select{
+ padding:13px;border:1px solid #38394b;
+ border-radius:9px;background:#202131;
+ color:white;width:100%;margin-top:12px
+}
+.container{max-width:1050px;margin:auto;padding:20px}
+.grid{
+ display:grid;grid-template-columns:
+ repeat(auto-fit,minmax(220px,1fr));gap:18px
+}
+.card{
+ background:#1b1d2b;border:1px solid #303144;
+ border-radius:13px;overflow:hidden
+}
+.card img{
+ width:100%;height:145px;object-fit:cover
+}
+.info{padding:15px}
+.price{color:#a78bfa;font-size:21px;font-weight:bold}
+.tag{
+ background:#302b4b;color:#c4b5fd;
+ padding:5px 9px;border-radius:6px;font-size:12px
+}
+button{
+ background:#8056dc;color:white;border:0;
+ border-radius:8px;padding:11px 16px;
+ cursor:pointer;font-weight:bold
+}
+footer{
+ text-align:center;padding:25px;
+ color:#aaa;background:#191b29;margin-top:35px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MLBB MARKET</div>
+ <nav>
+  <a href="#">Ana Sayfa</a>
+  <a href="#ilanlar">Hesap İlanları</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Mobile Legends Hesap Pazarı</h1>
+ <p>MLBB hesap ilanlarını keşfet.</p>
+ <input id="search" placeholder="Hesap veya kahraman ara...">
+</section>
+
+<main class="container" id="ilanlar">
+ <h2>Öne Çıkan İlanlar</h2>
+
+ <select id="filter">
+  <option value="all">Bütün hesaplar</option>
+  <option value="legend">Legend hesaplar</option>
+  <option value="collector">Collector hesaplar</option>
+  <option value="normal">Normal hesaplar</option>
+ </select>
+
+ <div class="grid" id="list"></div>
+</main>
+
+<footer>
+ <p>MLBB MARKET – Bağımsız demo pazaryeri</p>
+ <p>Bu site test amaçlıdır. Gerçek ödeme veya hesap girişi yoktur.</p>
+</footer>
+
+<script>
+const accounts=[
+ {
+  name:"Legend Koleksiyon Hesabı",
+  type:"legend",price:4500,
+  detail:"120 Kahraman • 3 Legend",
+  image:"https://placehold.co/600x400/252044/ffffff?text=MLBB+Legend"
+ },
+ {
+  name:"Collector Kostümlü Hesap",
+  type:"collector",price:2800,
+  detail:"95 Kahraman • Collector kostümleri",
+  image:"https://placehold.co/600x400/252044/ffffff?text=Collector"
+ },
+ {
+  name:"Başlangıç MLBB Hesabı",
+  type:"normal",price:750,
+  detail:"65 Kahraman • Özel kostümler",
+  image:"https://placehold.co/600x400/252044/ffffff?text=MLBB+Account"
+ }
+];
+
+const list=document.getElementById("list");
+const search=document.getElementById("search");
+const filter=document.getElementById("filter");
+
+function showAccounts(){
+ const term=search.value.toLowerCase();
+ const category=filter.value;
+
+ const results=accounts.filter(a=>
+  (category==="all"||a.type===category)&&
+  (a.name.toLowerCase().includes(term)||
+   a.detail.toLowerCase().includes(term))
+ );
+
+ list.innerHTML=results.map(a=>`
+  <article class="card">
+   <img src="${a.image}" alt="Örnek ilan görseli">
+   <div class="info">
+    <span class="tag">MLBB İlanı</span>
+    <h3>${a.name}</h3>
+    <p>${a.detail}</p>
+    <div class="price">${a.price.toLocaleString("tr-TR")} TL</div>
+    <p><button onclick="alert('Bu yalnızca demo ilanıdır. Gerçek satış yapılmaz.')">
+     İlanı incele
+    </button></p>
+   </div>
+  </article>
+ `).join("");
+
+ if(results.length===0){
+  list.innerHTML="<p>Aramana uygun ilan bulunamadı.</p>";
+ }
+}
+
+search.addEventListener("input",showAccounts);
+filter.addEventListener("change",showAccounts);
+showAccounts();
+</script>
+</body>
+</html>
