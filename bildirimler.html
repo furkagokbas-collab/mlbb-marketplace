@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100719">
 <title>Bildirim Merkezi | GAMEHAVOX</title>
 
 <style>
@@ -14,7 +15,7 @@
 --purple:#b64cff;
 --neon:#ce80ff;
 --gold:#ffd078;
---sync:3s;
+--sync:1.6s;
 }
 
 body{
@@ -107,7 +108,8 @@ text-align:center;
 border:1px solid #b14ef4;
 border-radius:22px;
 background:radial-gradient(ellipse at top,#451467,#150c24 65%,#0e0819);
-box-shadow:0 0 22px #a126ff44,
+box-shadow:
+0 0 22px #a126ff44,
 inset 0 -3px 16px #a126ff44;
 }
 
@@ -221,40 +223,40 @@ height:2px;
 background:linear-gradient(90deg,transparent,#b64cff,transparent);
 }
 
-/* SENKRONIZE ANIMASYONLAR */
+/* HIZLI SENKRONIZE ANIMASYONLAR */
 
-.hero.ringing .logo-circle{
+body.ringing .logo-circle{
 animation:logoPulse var(--sync) linear infinite;
 }
 
-.hero.ringing .bell{
+body.ringing .bell{
 animation:ring var(--sync) linear infinite;
 }
 
-.hero.ringing .animated-text{
+body.ringing .animated-text{
 animation:textPulse var(--sync) linear infinite;
 }
 
-.hero.ringing .wave{
+body.ringing .wave{
 display:block;
 animation:wave var(--sync) ease-out infinite;
 }
 
-.hero.ringing .wave.second{
-animation-delay:1.5s;
+body.ringing .wave.second{
+animation-delay:.8s;
 }
 
-.hero.ringing .counter{
+body.ringing .counter{
 animation:
 energyCounterPulse var(--sync) linear infinite,
 energyNumberPulse var(--sync) linear infinite;
 }
 
-.hero.ringing .counter::before{
+body.ringing .counter::before{
 animation:energySpin var(--sync) linear infinite;
 }
 
-.hero.ringing .counter::after{
+body.ringing .counter::after{
 animation:outerEnergySpin var(--sync) linear infinite;
 }
 
@@ -276,7 +278,8 @@ box-shadow:0 0 6px #8c30df;
 }
 10%,20%,30%,40%{
 transform:scale(1.13);
-box-shadow:0 0 12px #c477ff,
+box-shadow:
+0 0 12px #c477ff,
 0 0 20px #b64cff,
 0 0 35px #a32aff,
 inset 0 0 10px #b64cff;
@@ -290,7 +293,8 @@ text-shadow:0 0 3px #ffd078;
 }
 10%,20%,30%,40%{
 color:#fff0bd;
-text-shadow:0 0 5px #ffd078,
+text-shadow:
+0 0 5px #ffd078,
 0 0 10px #ffd078,
 0 0 16px #e9a43d;
 }
@@ -309,7 +313,8 @@ box-shadow:0 0 6px #8c30df;
 }
 10%,20%,30%,40%{
 border-color:#d28aff;
-box-shadow:0 0 20px #b64cff,
+box-shadow:
+0 0 20px #b64cff,
 0 0 42px #a32aff,
 inset 0 0 12px #b64cff;
 }
@@ -322,15 +327,22 @@ text-shadow:0 0 3px #8c30df;
 }
 10%,20%,30%,40%{
 color:#e3b7ff;
-text-shadow:0 0 8px #c477ff,
+text-shadow:
+0 0 8px #c477ff,
 0 0 15px #b64cff,
 0 0 22px #a32aff;
 }
 }
 
 @keyframes wave{
-0%{transform:scale(1);opacity:.9}
-50%,100%{transform:scale(1.6);opacity:0}
+0%{
+transform:scale(1);
+opacity:.9;
+}
+50%,100%{
+transform:scale(1.6);
+opacity:0;
+}
 }
 
 @keyframes notificationPulse{
@@ -342,7 +354,8 @@ box-shadow:0 0 3px #a32aff;
 50%{
 opacity:1;
 transform:scale(1.15);
-box-shadow:0 0 8px #c477ff,
+box-shadow:
+0 0 8px #c477ff,
 0 0 18px #a32aff,
 0 0 25px #a32aff;
 }
@@ -390,6 +403,51 @@ margin:5px 0;
 .stat small{
 font-size:10px;
 color:#d5c1e6;
+}
+
+/* OKUNMAMIS KUTUSUNDAKI ZIL */
+
+.small-bell{
+display:inline-block;
+transform-origin:50% 10%;
+}
+
+body.ringing .small-bell{
+animation:
+ring var(--sync) linear infinite,
+smallBellGlow var(--sync) linear infinite;
+}
+
+body.ringing .stat.gold{
+animation:unreadBoxGlow var(--sync) linear infinite;
+}
+
+body.ringing .stat.gold strong{
+animation:energyNumberPulse var(--sync) linear infinite;
+}
+
+@keyframes smallBellGlow{
+0%,50%,100%{
+filter:drop-shadow(0 0 2px #ffd078);
+}
+10%,20%,30%,40%{
+filter:
+drop-shadow(0 0 6px #ffd078)
+drop-shadow(0 0 10px #ffd078);
+}
+}
+
+@keyframes unreadBoxGlow{
+0%,50%,100%{
+border-color:#b88838;
+box-shadow:0 0 4px #ffd07844;
+}
+10%,20%,30%,40%{
+border-color:#ffe5a3;
+box-shadow:
+0 0 12px #ffd07888,
+inset 0 0 12px #ffd07822;
+}
 }
 
 /* YONETIM BUTONLARI */
@@ -544,6 +602,8 @@ color:#9d86b5;
 margin-top:6px;
 }
 
+/* HIZLI MOR BILDIRIM NOKTALARI */
+
 .dot{
 display:inline-block;
 width:8px;
@@ -551,7 +611,7 @@ height:8px;
 background:#c477ff;
 border-radius:50%;
 margin-left:5px;
-animation:notificationPulse 1.8s ease-in-out infinite;
+animation:notificationPulse .9s ease-in-out infinite;
 }
 
 .more{
@@ -560,6 +620,59 @@ border:0;
 font-size:23px;
 padding:8px;
 color:#d3b2f2;
+}
+
+/* YENI MESAJ ANIMASYONU */
+
+.notice.message.unread:not(.important){
+border-color:#ce80ff;
+background:linear-gradient(120deg,#34164e,#160c24);
+animation:messageGlow .9s ease-in-out infinite;
+}
+
+.notice.message.unread:not(.important) .notice-icon{
+color:#ce80ff;
+animation:messageIconGlow .9s ease-in-out infinite;
+}
+
+.notice.message.unread:not(.important) h3{
+animation:messageTextGlow .9s ease-in-out infinite;
+}
+
+@keyframes messageGlow{
+0%,100%{
+border-color:#7138a2;
+box-shadow:0 0 4px #a32aff44;
+}
+50%{
+border-color:#d9a3ff;
+box-shadow:
+0 0 12px #b64cff88,
+0 0 22px #a32aff44,
+inset 0 0 10px #a32aff22;
+}
+}
+
+@keyframes messageIconGlow{
+0%,100%{
+box-shadow:0 0 3px #a32aff;
+}
+50%{
+box-shadow:
+0 0 10px #c477ff,
+0 0 20px #a32aff;
+}
+}
+
+@keyframes messageTextGlow{
+0%,100%{
+color:#d5b3ef;
+text-shadow:none;
+}
+50%{
+color:#f0d6ff;
+text-shadow:0 0 12px #b64cff;
+}
 }
 
 /* ALTIN ONEMLI DUYURU */
@@ -638,7 +751,8 @@ box-shadow:0 0 4px #e6a63b44;
 }
 50%{
 border-color:#ffe0a0;
-box-shadow:0 0 17px #ffbf5477,
+box-shadow:
+0 0 17px #ffbf5477,
 0 0 25px #ffbf5433,
 inset 0 0 12px #ffbf5422;
 }
@@ -651,7 +765,8 @@ text-shadow:0 0 3px #ffc65c;
 }
 50%{
 opacity:1;
-text-shadow:0 0 8px #ffc65c,
+text-shadow:
+0 0 8px #ffc65c,
 0 0 18px #ffc65c;
 }
 }
@@ -663,7 +778,8 @@ box-shadow:0 0 3px #ffc65c;
 }
 50%{
 opacity:1;
-box-shadow:0 0 8px #ffc65c,
+box-shadow:
+0 0 8px #ffc65c,
 0 0 18px #ffc65c;
 }
 }
@@ -792,6 +908,14 @@ display:none;
 font-size:13px;
 }
 
+/* RAHATSIZ ETME MODU */
+
+body.quiet *,
+body.quiet *::before,
+body.quiet *::after{
+animation:none!important;
+}
+
 @media(min-width:700px){
 .tools{
 grid-template-columns:repeat(6,minmax(0,1fr));
@@ -859,9 +983,15 @@ animation:none!important;
 <section class="stats">
 
 <div class="stat gold">
-<div class="stat-icon">🔔</div>
+
+<div class="stat-icon">
+<span class="small-bell">🔔</span>
+</div>
+
 <strong id="unreadCount">3</strong>
+
 <small>Okunmamış</small>
+
 </div>
 
 <div class="stat">
@@ -928,7 +1058,7 @@ Arşiv
 
 <button class="filter" data-filter="İlanlar" onclick="setFilter('İlanlar')">▱ İlanlar</button>
 
-<button class="filter" data-filter="Mesajlar" onclick="setFilter('Mesajlar')">☏ Mesajlar</button>
+<button class="filter" data-filter="Mesajlar" onclick="setFilter('Mesajlar')">✉ Mesajlar</button>
 
 <button class="filter" data-filter="Güvenlik" onclick="setFilter('Güvenlik')">◇ Güvenlik</button>
 
@@ -998,6 +1128,10 @@ Rahatsız etme modu
 
 <button class="dialog-btn" onclick="testSound()">
 ♫ Bildirim sesini test et
+</button>
+
+<button class="dialog-btn" onclick="addDemoMessage()">
+✉ Yeni demo mesajı gönder
 </button>
 
 <button class="dialog-btn" onclick="resetDemo()">
@@ -1107,8 +1241,8 @@ id:4,
 title:"Yeni Mesaj",
 text:"Örnek mesaj bildiriminiz var.",
 type:"Mesajlar",
-icon:"☏",
-color:"#70cfff",
+icon:"✉",
+color:"#ce80ff",
 time:"15 dakika önce",
 minutes:15,
 read:true,
@@ -1128,6 +1262,7 @@ let toastTimer;
 let typingTimer;
 let phraseIndex=0;
 let letterIndex=0;
+let nextId=5;
 
 function activeNotices(){
 return notices.filter(n=>!n.archived);
@@ -1169,11 +1304,19 @@ $("counter").style.display=unread?"grid":"none";
 
 $("headerCount").style.display=unread?"block":"none";
 
-$("hero").classList.toggle("ringing",unread>0&&!quiet);
+document.body.classList.toggle(
+"ringing",
+unread>0&&!quiet
+);
+
+document.body.classList.toggle(
+"quiet",
+quiet
+);
 
 }
 
-/* YAVAS HAREKETLI YAZI */
+/* IMLECSIZ YAVAS HAREKETLI YAZI */
 
 function typeMessage(){
 
@@ -1197,7 +1340,10 @@ count+" OKUNMAMIŞ BİLDİRİMİNİZ VAR.",
 
 ];
 
-if(quiet||matchMedia("(prefers-reduced-motion: reduce)").matches){
+if(
+quiet||
+matchMedia("(prefers-reduced-motion: reduce)").matches
+){
 
 $("animatedText").textContent=phrases[0];
 
@@ -1209,7 +1355,10 @@ phraseIndex=phraseIndex%phrases.length;
 
 const text=phrases[phraseIndex];
 
-$("animatedText").textContent=text.slice(0,letterIndex)+"▏";
+/* IMLEC TAMAMEN KALDIRILDI */
+
+$("animatedText").textContent=
+text.slice(0,letterIndex);
 
 if(letterIndex<text.length){
 
@@ -1248,7 +1397,10 @@ currentFilter=filter;
 
 document.querySelectorAll(".filter").forEach(btn=>{
 
-btn.classList.toggle("active",btn.dataset.filter===filter);
+btn.classList.toggle(
+"active",
+btn.dataset.filter===filter
+);
 
 });
 
@@ -1260,7 +1412,10 @@ function showUnread(){
 
 setFilter("Okunmamış");
 
-$("notificationList").scrollIntoView({behavior:"smooth"});
+$("notificationList").scrollIntoView({
+behavior:matchMedia("(prefers-reduced-motion: reduce)").matches
+?"auto":"smooth"
+});
 
 }
 
@@ -1286,7 +1441,10 @@ if(currentFilter==="Önemli"&&!n.important)return false;
 
 if(currentFilter==="Okunmamış"&&n.read)return false;
 
-if(!["Tümü","Önemli","Arşiv","Okunmamış"].includes(currentFilter)&&n.type!==currentFilter)return false;
+if(
+!["Tümü","Önemli","Arşiv","Okunmamış"].includes(currentFilter)
+&&n.type!==currentFilter
+)return false;
 
 if(date==="today"&&n.minutes>=1440)return false;
 
@@ -1294,15 +1452,25 @@ if(date==="week"&&n.minutes>=10080)return false;
 
 if(date==="month"&&n.minutes>=43200)return false;
 
-return (n.title+" "+n.text).toLocaleLowerCase("tr").includes(search);
+return (n.title+" "+n.text)
+.toLocaleLowerCase("tr")
+.includes(search);
 
 });
 
-list.sort((a,b)=>Number(b.important)-Number(a.important)||a.minutes-b.minutes);
+list.sort((a,b)=>
+Number(b.important)-Number(a.important)
+||a.minutes-b.minutes
+||b.id-a.id
+);
 
-$("listTitle").textContent=currentFilter==="Tümü"?"Son Bildirimler":currentFilter;
+$("listTitle").textContent=
+currentFilter==="Tümü"
+?"Son Bildirimler"
+:currentFilter;
 
-$("listCount").textContent=list.length+" bildirim";
+$("listCount").textContent=
+list.length+" bildirim";
 
 const container=$("notificationList");
 
@@ -1314,7 +1482,8 @@ const empty=document.createElement("div");
 
 empty.className="empty";
 
-empty.textContent="🔔 Gösterilecek bildirim bulunamadı.";
+empty.textContent=
+"🔔 Gösterilecek bildirim bulunamadı.";
 
 container.appendChild(empty);
 
@@ -1328,7 +1497,8 @@ const card=document.createElement("article");
 
 card.className="notice"
 +(!n.read?" unread":"")
-+(n.important?" important":"");
++(n.important?" important":"")
++(n.type==="Mesajlar"?" message":"");
 
 if(n.important){
 
@@ -1346,9 +1516,11 @@ const icon=document.createElement("div");
 
 icon.className="notice-icon";
 
-icon.style.color=n.important?"#ffd078":n.color;
+icon.style.color=
+n.important?"#ffd078":n.color;
 
-icon.textContent=n.important?"⚠":n.icon;
+icon.textContent=
+n.important?"⚠":n.icon;
 
 const body=document.createElement("div");
 
@@ -1403,7 +1575,10 @@ more.className="more";
 
 more.textContent="›";
 
-more.setAttribute("aria-label","Bildirim detayları");
+more.setAttribute(
+"aria-label",
+"Bildirim detayları"
+);
 
 more.onclick=()=>openNotice(n.id);
 
@@ -1451,7 +1626,11 @@ $("detailDialog").close();
 
 render();
 
-toast(n.important?"Önemli olarak işaretlendi.":"Önemli işareti kaldırıldı.");
+toast(
+n.important
+?"Önemli olarak işaretlendi."
+:"Önemli işareti kaldırıldı."
+);
 
 }
 
@@ -1469,7 +1648,11 @@ render();
 
 restartTyping();
 
-toast(n.archived?"Bildirim arşivlendi.":"Bildirim arşivden çıkarıldı.");
+toast(
+n.archived
+?"Bildirim arşivlendi."
+:"Bildirim arşivden çıkarıldı."
+);
 
 }
 
@@ -1519,21 +1702,79 @@ toast("Bildirimler temizlendi.");
 
 }
 
+/* YENI DEMO MESAJI */
+
+function addDemoMessage(){
+
+notices.unshift({
+
+id:nextId++,
+
+title:"Yeni Mesaj",
+
+text:"Yeni bir örnek demo mesajınız var.",
+
+type:"Mesajlar",
+
+icon:"✉",
+
+color:"#ce80ff",
+
+time:"Az önce",
+
+minutes:0,
+
+read:false,
+
+important:false,
+
+archived:false
+
+});
+
+$("settingsDialog").close();
+
+$("search").value="";
+
+$("dateFilter").value="all";
+
+setFilter("Tümü");
+
+restartTyping();
+
+if(sound&&!quiet){
+
+testSound();
+
+}
+
+toast("✉ Yeni demo mesajınız var.");
+
+}
+
 /* AYARLAR */
 
 function syncSettings(){
 
-$("soundStatus").textContent=sound?"Açık":"Kapalı";
+$("soundStatus").textContent=
+sound?"Açık":"Kapalı";
 
-$("quietStatus").textContent=quiet?"Açık":"Kapalı";
+$("quietStatus").textContent=
+quiet?"Açık":"Kapalı";
 
 $("soundSetting").checked=sound;
 
 $("quietSetting").checked=quiet;
 
-$("quietBtn").classList.toggle("active",quiet);
+$("quietBtn").classList.toggle(
+"active",
+quiet
+);
 
-$("soundBtn").classList.toggle("active",sound);
+$("soundBtn").classList.toggle(
+"active",
+sound
+);
 
 updateCounters();
 
@@ -1547,7 +1788,9 @@ syncSettings();
 
 restartTyping();
 
-toast("Rahatsız etme: "+(quiet?"Açık":"Kapalı"));
+toast(
+"Rahatsız etme: "+(quiet?"Açık":"Kapalı")
+);
 
 }
 
@@ -1557,7 +1800,9 @@ sound=!sound;
 
 syncSettings();
 
-toast("Bildirim sesi: "+(sound?"Açık":"Kapalı"));
+toast(
+"Bildirim sesi: "+(sound?"Açık":"Kapalı")
+);
 
 }
 
@@ -1595,7 +1840,9 @@ return;
 
 try{
 
-const AudioContext=window.AudioContext||window.webkitAudioContext;
+const AudioContext=
+window.AudioContext||
+window.webkitAudioContext;
 
 const ctx=new AudioContext();
 
@@ -1615,7 +1862,10 @@ oscillator.frequency.value=frequency;
 
 gain.gain.setValueAtTime(.08,start);
 
-gain.gain.exponentialRampToValueAtTime(.001,start+.25);
+gain.gain.exponentialRampToValueAtTime(
+.001,
+start+.25
+);
 
 oscillator.connect(gain);
 
@@ -1641,11 +1891,15 @@ toast("Bu tarayıcıda ses oynatılamadı.");
 
 function resetDemo(){
 
-notices=JSON.parse(JSON.stringify(initialNotices));
+notices=JSON.parse(
+JSON.stringify(initialNotices)
+);
 
 sound=true;
 
 quiet=false;
+
+nextId=5;
 
 $("search").value="";
 
