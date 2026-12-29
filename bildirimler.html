@@ -8,14 +8,13 @@
 <title>Bildirim Merkezi | GAMEHAVOX</title>
 
 <style>
-
 *{box-sizing:border-box}
 
 :root{
 --purple:#b64cff;
 --neon:#ce80ff;
 --gold:#ffd078;
---sync:1.6s;
+--sync:2.2s;
 }
 
 body{
@@ -80,11 +79,18 @@ color:white;
 position:relative;
 }
 
+.header-bell{
+display:inline-block;
+font-size:20px;
+transform-origin:50% 10%;
+}
+
 .header-count{
 position:absolute;
 top:-6px;
 right:-6px;
 background:#b62cff;
+border:1px solid #d899ff;
 border-radius:50%;
 min-width:21px;
 padding:4px;
@@ -98,7 +104,7 @@ margin:auto;
 padding:14px;
 }
 
-/* PREMIUM HERO */
+/* PREMIUM BILDIRIM MERKEZI */
 
 .hero{
 position:relative;
@@ -108,8 +114,7 @@ text-align:center;
 border:1px solid #b14ef4;
 border-radius:22px;
 background:radial-gradient(ellipse at top,#451467,#150c24 65%,#0e0819);
-box-shadow:
-0 0 22px #a126ff44,
+box-shadow:0 0 22px #a126ff44,
 inset 0 -3px 16px #a126ff44;
 }
 
@@ -150,10 +155,10 @@ border:1px solid #ffd078;
 border-radius:50%;
 padding:7px;
 transform-origin:50% 10%;
-filter:drop-shadow(0 0 8px #ffd078);
+filter:drop-shadow(0 0 5px #ffd078);
 }
 
-/* CIFT ENERJI HALKALI SAYAC */
+/* CIFT ENERJI HALKASI */
 
 .counter{
 position:absolute;
@@ -176,61 +181,93 @@ box-shadow:0 0 8px #a32aff;
 z-index:5;
 }
 
-.counter::before{
+.counter::before,
+.counter::after{
 content:"";
 position:absolute;
-inset:-6px;
 border:2px solid transparent;
-border-top-color:#e1b4ff;
-border-bottom-color:#a32aff;
 border-radius:50%;
 pointer-events:none;
 }
 
+.counter::before{
+inset:-6px;
+border-top-color:#e1b4ff;
+border-bottom-color:#a32aff;
+}
+
 .counter::after{
-content:"";
-position:absolute;
 inset:-11px;
-border:1px solid transparent;
+border-width:1px;
 border-top-color:#b64cff;
 border-right-color:#ce80ff;
-border-radius:50%;
-pointer-events:none;
 }
 
 .hero h2{
 font-size:24px;
 font-style:italic;
 font-weight:900;
-margin:12px 0;
+margin:12px 0 5px;
+letter-spacing:.5px;
 }
 
+.hero-subtitle{
+font-size:9px;
+letter-spacing:3px;
+color:#ac83ce;
+margin-bottom:8px;
+}
+
+/* PREMIUM SPORTIF YAZI */
+
 .animated-text{
-font-size:15px;
+font-family:"Arial Black","Trebuchet MS",Arial,sans-serif;
+font-size:clamp(13px,3.6vw,18px);
 font-weight:900;
 font-style:italic;
-letter-spacing:1px;
+letter-spacing:1.5px;
 line-height:1.7;
-min-height:65px;
+min-height:76px;
 display:grid;
 place-items:center;
+padding:10px 5px;
 color:#ce80ff;
 text-shadow:0 0 6px #a32aff;
+text-transform:uppercase;
 }
 
 .neon-line{
 height:2px;
-background:linear-gradient(90deg,transparent,#b64cff,transparent);
+background:linear-gradient(
+90deg,
+transparent,
+#7734ac,
+#d69aff,
+#7734ac,
+transparent
+);
 }
 
-/* HIZLI SENKRONIZE ANIMASYONLAR */
+/* UC ZIL TEK SENKRONIZASYON */
 
-body.ringing .logo-circle{
+body.ringing .bell,
+body.ringing .header-bell,
+body.ringing .small-bell{
+animation:
+ring var(--sync) linear infinite,
+goldLight var(--sync) linear infinite;
+}
+
+body.ringing .header-notification{
 animation:logoPulse var(--sync) linear infinite;
 }
 
-body.ringing .bell{
-animation:ring var(--sync) linear infinite;
+body.ringing .header-count{
+animation:energyCounterPulse var(--sync) linear infinite;
+}
+
+body.ringing .logo-circle{
+animation:logoPulse var(--sync) linear infinite;
 }
 
 body.ringing .animated-text{
@@ -243,7 +280,7 @@ animation:wave var(--sync) ease-out infinite;
 }
 
 body.ringing .wave.second{
-animation-delay:.8s;
+animation-delay:1.1s;
 }
 
 body.ringing .counter{
@@ -258,6 +295,22 @@ animation:energySpin var(--sync) linear infinite;
 
 body.ringing .counter::after{
 animation:outerEnergySpin var(--sync) linear infinite;
+}
+
+@keyframes ring{
+0%,50%,100%{transform:rotate(0)}
+10%,30%{transform:rotate(20deg)}
+20%,40%{transform:rotate(-20deg)}
+}
+
+@keyframes goldLight{
+0%,50%,100%{
+filter:drop-shadow(0 0 2px #ffd078);
+}
+15%,35%{
+filter:drop-shadow(0 0 6px #ffd078)
+drop-shadow(0 0 9px #ffd078);
+}
 }
 
 @keyframes energySpin{
@@ -276,13 +329,12 @@ animation:outerEnergySpin var(--sync) linear infinite;
 transform:scale(1);
 box-shadow:0 0 6px #8c30df;
 }
-10%,20%,30%,40%{
-transform:scale(1.13);
+15%,35%{
+transform:scale(1.12);
 box-shadow:
 0 0 12px #c477ff,
 0 0 20px #b64cff,
-0 0 35px #a32aff,
-inset 0 0 10px #b64cff;
+0 0 30px #a32aff;
 }
 }
 
@@ -291,7 +343,7 @@ inset 0 0 10px #b64cff;
 color:#ffdc8d;
 text-shadow:0 0 3px #ffd078;
 }
-10%,20%,30%,40%{
+15%,35%{
 color:#fff0bd;
 text-shadow:
 0 0 5px #ffd078,
@@ -300,68 +352,46 @@ text-shadow:
 }
 }
 
-@keyframes ring{
-0%,50%,100%{transform:rotate(0)}
-10%,30%{transform:rotate(22deg)}
-20%,40%{transform:rotate(-22deg)}
-}
-
 @keyframes logoPulse{
 0%,50%,100%{
 border-color:#8c30df;
 box-shadow:0 0 6px #8c30df;
 }
-10%,20%,30%,40%{
+15%,35%{
 border-color:#d28aff;
 box-shadow:
-0 0 20px #b64cff,
-0 0 42px #a32aff,
-inset 0 0 12px #b64cff;
+0 0 18px #b64cff,
+0 0 30px #a32aff,
+inset 0 0 10px #b64cff;
 }
 }
 
 @keyframes textPulse{
 0%,50%,100%{
-color:#b56ee9;
-text-shadow:0 0 3px #8c30df;
+color:#b67ce2;
+text-shadow:0 0 4px #8c30df;
 }
-10%,20%,30%,40%{
-color:#e3b7ff;
+15%,35%{
+color:#eed6ff;
 text-shadow:
-0 0 8px #c477ff,
-0 0 15px #b64cff,
-0 0 22px #a32aff;
+0 0 5px #ce80ff,
+0 0 12px #b64cff,
+0 0 18px #a32aff;
 }
 }
 
 @keyframes wave{
 0%{
 transform:scale(1);
-opacity:.9;
+opacity:.7;
 }
-50%,100%{
+60%,100%{
 transform:scale(1.6);
 opacity:0;
 }
 }
 
-@keyframes notificationPulse{
-0%,100%{
-opacity:.3;
-transform:scale(.85);
-box-shadow:0 0 3px #a32aff;
-}
-50%{
-opacity:1;
-transform:scale(1.15);
-box-shadow:
-0 0 8px #c477ff,
-0 0 18px #a32aff,
-0 0 25px #a32aff;
-}
-}
-
-/* ISTATISTIKLER */
+/* ISTATISTIK KUTULARI */
 
 .stats{
 display:grid;
@@ -405,17 +435,9 @@ font-size:10px;
 color:#d5c1e6;
 }
 
-/* OKUNMAMIS KUTUSUNDAKI ZIL */
-
 .small-bell{
 display:inline-block;
 transform-origin:50% 10%;
-}
-
-body.ringing .small-bell{
-animation:
-ring var(--sync) linear infinite,
-smallBellGlow var(--sync) linear infinite;
 }
 
 body.ringing .stat.gold{
@@ -426,23 +448,12 @@ body.ringing .stat.gold strong{
 animation:energyNumberPulse var(--sync) linear infinite;
 }
 
-@keyframes smallBellGlow{
-0%,50%,100%{
-filter:drop-shadow(0 0 2px #ffd078);
-}
-10%,20%,30%,40%{
-filter:
-drop-shadow(0 0 6px #ffd078)
-drop-shadow(0 0 10px #ffd078);
-}
-}
-
 @keyframes unreadBoxGlow{
 0%,50%,100%{
 border-color:#b88838;
 box-shadow:0 0 4px #ffd07844;
 }
-10%,20%,30%,40%{
+15%,35%{
 border-color:#ffe5a3;
 box-shadow:
 0 0 12px #ffd07888,
@@ -602,8 +613,6 @@ color:#9d86b5;
 margin-top:6px;
 }
 
-/* HIZLI MOR BILDIRIM NOKTALARI */
-
 .dot{
 display:inline-block;
 width:8px;
@@ -611,7 +620,22 @@ height:8px;
 background:#c477ff;
 border-radius:50%;
 margin-left:5px;
-animation:notificationPulse .9s ease-in-out infinite;
+animation:notificationPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes notificationPulse{
+0%,100%{
+opacity:.4;
+transform:scale(.85);
+box-shadow:0 0 3px #a32aff;
+}
+50%{
+opacity:1;
+transform:scale(1.12);
+box-shadow:
+0 0 8px #c477ff,
+0 0 18px #a32aff;
+}
 }
 
 .more{
@@ -622,21 +646,21 @@ padding:8px;
 color:#d3b2f2;
 }
 
-/* YENI MESAJ ANIMASYONU */
+/* YENI MESAJ MOR NEON */
 
 .notice.message.unread:not(.important){
 border-color:#ce80ff;
 background:linear-gradient(120deg,#34164e,#160c24);
-animation:messageGlow .9s ease-in-out infinite;
+animation:messageGlow 1.2s ease-in-out infinite;
 }
 
 .notice.message.unread:not(.important) .notice-icon{
 color:#ce80ff;
-animation:messageIconGlow .9s ease-in-out infinite;
+animation:messageIconGlow 1.2s ease-in-out infinite;
 }
 
 .notice.message.unread:not(.important) h3{
-animation:messageTextGlow .9s ease-in-out infinite;
+animation:messageTextGlow 1.2s ease-in-out infinite;
 }
 
 @keyframes messageGlow{
@@ -688,7 +712,7 @@ padding:12px;
 }
 
 .notice.important.unread{
-animation:importantGlow 1.8s ease-in-out infinite;
+animation:importantGlow var(--sync) ease-in-out infinite;
 }
 
 .important-banner{
@@ -713,7 +737,7 @@ color:#ffd078;
 }
 
 .important.unread .important-banner::after{
-animation:warningPulse 1.8s infinite;
+animation:warningPulse var(--sync) infinite;
 }
 
 .notice.important .notice-icon{
@@ -726,7 +750,7 @@ font-size:30px;
 }
 
 .notice.important.unread .notice-icon{
-animation:warningPulse 1.8s infinite;
+animation:warningPulse var(--sync) infinite;
 }
 
 .notice.important h3{
@@ -741,7 +765,7 @@ font-weight:900;
 
 .notice.important .dot{
 background:#ffd078;
-animation:goldDot 1.8s infinite;
+animation:goldDot var(--sync) infinite;
 }
 
 @keyframes importantGlow{
@@ -773,7 +797,7 @@ text-shadow:
 
 @keyframes goldDot{
 0%,100%{
-opacity:.3;
+opacity:.4;
 box-shadow:0 0 3px #ffc65c;
 }
 50%{
@@ -908,8 +932,6 @@ display:none;
 font-size:13px;
 }
 
-/* RAHATSIZ ETME MODU */
-
 body.quiet *,
 body.quiet *::before,
 body.quiet *::after{
@@ -929,7 +951,6 @@ grid-template-columns:repeat(6,minmax(0,1fr));
 animation:none!important;
 }
 }
-
 </style>
 </head>
 
@@ -937,16 +958,25 @@ animation:none!important;
 
 <header>
 
-<a href="panel.html" class="icon-btn" aria-label="Panele dön">☰</a>
+<a href="panel.html"
+class="icon-btn"
+aria-label="Panele dön">☰</a>
 
 <div class="brand">
 <h1>♛ GAMEHAVOX</h1>
 <small>MLBB HESAP PAZARYERİ</small>
 </div>
 
-<button class="icon-btn" onclick="showUnread()" aria-label="Okunmamış bildirimler">
-🔔
-<span class="header-count" id="headerCount">3</span>
+<button
+class="icon-btn header-notification"
+onclick="showUnread()"
+aria-label="Okunmamış bildirimler">
+
+<span class="header-bell">🔔</span>
+
+<span class="header-count"
+id="headerCount">3</span>
+
 </button>
 
 </header>
@@ -960,7 +990,9 @@ animation:none!important;
 <div class="wave"></div>
 <div class="wave second"></div>
 
-<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<img
+src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
 
 <div class="bell">🔔</div>
 
@@ -970,6 +1002,10 @@ animation:none!important;
 
 <h2>BİLDİRİM MERKEZİ</h2>
 
+<div class="hero-subtitle">
+— NOTIFICATION CENTER —
+</div>
+
 <div class="animated-text" id="animatedText">
 3 OKUNMAMIŞ BİLDİRİMİNİZ VAR.
 </div>
@@ -978,7 +1014,9 @@ animation:none!important;
 
 </section>
 
-<p class="demo">GAMEHAVOX • DEMO BİLDİRİM SİSTEMİ</p>
+<p class="demo">
+GAMEHAVOX • DEMO BİLDİRİM SİSTEMİ
+</p>
 
 <section class="stats">
 
@@ -1021,19 +1059,24 @@ animation:none!important;
 Bildirim Ayarları
 </button>
 
-<button class="tool" id="quietBtn" onclick="toggleQuiet()">
+<button class="tool"
+id="quietBtn"
+onclick="toggleQuiet()">
 <span>☾</span>
 Rahatsız Etme
 <small id="quietStatus">Kapalı</small>
 </button>
 
-<button class="tool" id="soundBtn" onclick="toggleSound()">
+<button class="tool"
+id="soundBtn"
+onclick="toggleSound()">
 <span>♫</span>
 Bildirim Sesi
 <small id="soundStatus">Açık</small>
 </button>
 
-<button class="tool" onclick="setFilter('Önemli')">
+<button class="tool"
+onclick="setFilter('Önemli')">
 <span>⚠</span>
 Önemli Bildirimler
 </button>
@@ -1043,7 +1086,8 @@ Bildirim Sesi
 Toplu Sil
 </button>
 
-<button class="tool" onclick="setFilter('Arşiv')">
+<button class="tool"
+onclick="setFilter('Arşiv')">
 <span>▣</span>
 Arşiv
 </button>
@@ -1052,29 +1096,60 @@ Arşiv
 
 <nav class="filters">
 
-<button class="filter active" data-filter="Tümü" onclick="setFilter('Tümü')">▦ Tümü</button>
+<button class="filter active"
+data-filter="Tümü"
+onclick="setFilter('Tümü')">
+▦ Tümü
+</button>
 
-<button class="filter" data-filter="Sistem" onclick="setFilter('Sistem')">⚙ Sistem</button>
+<button class="filter"
+data-filter="Sistem"
+onclick="setFilter('Sistem')">
+⚙ Sistem
+</button>
 
-<button class="filter" data-filter="İlanlar" onclick="setFilter('İlanlar')">▱ İlanlar</button>
+<button class="filter"
+data-filter="İlanlar"
+onclick="setFilter('İlanlar')">
+▱ İlanlar
+</button>
 
-<button class="filter" data-filter="Mesajlar" onclick="setFilter('Mesajlar')">✉ Mesajlar</button>
+<button class="filter"
+data-filter="Mesajlar"
+onclick="setFilter('Mesajlar')">
+✉ Mesajlar
+</button>
 
-<button class="filter" data-filter="Güvenlik" onclick="setFilter('Güvenlik')">◇ Güvenlik</button>
+<button class="filter"
+data-filter="Güvenlik"
+onclick="setFilter('Güvenlik')">
+◇ Güvenlik
+</button>
 
-<button class="filter" data-filter="Duyurular" onclick="setFilter('Duyurular')">♧ Duyurular</button>
+<button class="filter"
+data-filter="Duyurular"
+onclick="setFilter('Duyurular')">
+♧ Duyurular
+</button>
 
 </nav>
 
 <div class="search-row">
 
-<input id="search" type="search" placeholder="Bildirimlerde ara..." oninput="render()">
+<input id="search"
+type="search"
+placeholder="Bildirimlerde ara..."
+oninput="render()">
 
-<select id="dateFilter" onchange="render()" aria-label="Tarih filtresi">
+<select id="dateFilter"
+onchange="render()"
+aria-label="Tarih filtresi">
+
 <option value="all">Tarih Aralığı</option>
 <option value="today">Bugün</option>
 <option value="week">Son 7 gün</option>
 <option value="month">Son 30 gün</option>
+
 </select>
 
 </div>
@@ -1092,7 +1167,8 @@ Arşiv
 ✓ Tümünü Okundu İşaretle
 </button>
 
-<button class="action danger" onclick="confirmClear()">
+<button class="action danger"
+onclick="confirmClear()">
 ♲ Tümünü Temizle
 </button>
 
@@ -1102,7 +1178,9 @@ Arşiv
 
 <footer>
 
-<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<img
+src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
 
 <h2>GAMEHAVOX</h2>
 
@@ -1117,28 +1195,42 @@ Arşiv
 <h2>Bildirim Ayarları</h2>
 
 <div class="setting">
+
 Bildirim sesi
-<input type="checkbox" id="soundSetting" onchange="changeSettings()">
+
+<input type="checkbox"
+id="soundSetting"
+onchange="changeSettings()">
+
 </div>
 
 <div class="setting">
+
 Rahatsız etme modu
-<input type="checkbox" id="quietSetting" onchange="changeSettings()">
+
+<input type="checkbox"
+id="quietSetting"
+onchange="changeSettings()">
+
 </div>
 
-<button class="dialog-btn" onclick="testSound()">
+<button class="dialog-btn"
+onclick="testSound()">
 ♫ Bildirim sesini test et
 </button>
 
-<button class="dialog-btn" onclick="addDemoMessage()">
+<button class="dialog-btn"
+onclick="addDemoMessage()">
 ✉ Yeni demo mesajı gönder
 </button>
 
-<button class="dialog-btn" onclick="resetDemo()">
+<button class="dialog-btn"
+onclick="resetDemo()">
 Demo bildirimlerini sıfırla
 </button>
 
-<button class="dialog-btn" onclick="document.getElementById('settingsDialog').close()">
+<button class="dialog-btn"
+onclick="document.getElementById('settingsDialog').close()">
 Kapat
 </button>
 
@@ -1152,19 +1244,23 @@ Kapat
 
 <p class="demo">Örnek demo bildirimi</p>
 
-<button class="dialog-btn" onclick="toggleImportant()">
+<button class="dialog-btn"
+onclick="toggleImportant()">
 ⚠ Önemli olarak işaretle / Kaldır
 </button>
 
-<button class="dialog-btn" onclick="archiveNotice()">
+<button class="dialog-btn"
+onclick="archiveNotice()">
 ▣ Arşivle / Arşivden çıkar
 </button>
 
-<button class="dialog-btn" onclick="deleteNotice()">
+<button class="dialog-btn"
+onclick="deleteNotice()">
 ♲ Bildirimi sil
 </button>
 
-<button class="dialog-btn" onclick="document.getElementById('detailDialog').close()">
+<button class="dialog-btn"
+onclick="document.getElementById('detailDialog').close()">
 Kapat
 </button>
 
@@ -1176,11 +1272,13 @@ Kapat
 
 <p>Arşiv dışındaki tüm demo bildirimleri silinsin mi?</p>
 
-<button class="dialog-btn" onclick="clearAll()">
+<button class="dialog-btn"
+onclick="clearAll()">
 Evet, temizle
 </button>
 
-<button class="dialog-btn" onclick="document.getElementById('clearDialog').close()">
+<button class="dialog-btn"
+onclick="document.getElementById('clearDialog').close()">
 Vazgeç
 </button>
 
@@ -1252,7 +1350,9 @@ archived:false
 
 ];
 
-let notices=JSON.parse(JSON.stringify(initialNotices));
+let notices=JSON.parse(
+JSON.stringify(initialNotices)
+);
 
 let currentFilter="Tümü";
 let sound=true;
@@ -1265,44 +1365,63 @@ let letterIndex=0;
 let nextId=5;
 
 function activeNotices(){
+
 return notices.filter(n=>!n.archived);
+
 }
 
 function unreadTotal(){
-return activeNotices().filter(n=>!n.read).length;
+
+return activeNotices()
+.filter(n=>!n.read).length;
+
 }
 
 function toast(message){
 
 $("toast").textContent=message;
+
 $("toast").style.display="block";
 
 clearTimeout(toastTimer);
 
 toastTimer=setTimeout(()=>{
+
 $("toast").style.display="none";
+
 },2300);
 
 }
 
-/* OTOMATIK SAYACLAR */
+/* UC ZIL VE OTOMATIK SAYACLAR */
 
 function updateCounters(){
 
 const active=activeNotices();
+
 const unread=unreadTotal();
+
 const countLabel=unread>99?"99+":unread;
 
 $("counter").textContent=countLabel;
+
 $("headerCount").textContent=countLabel;
+
 $("unreadCount").textContent=unread;
+
 $("totalCount").textContent=active.length;
-$("readCount").textContent=active.filter(n=>n.read).length;
-$("importantCount").textContent=active.filter(n=>n.important).length;
 
-$("counter").style.display=unread?"grid":"none";
+$("readCount").textContent=
+active.filter(n=>n.read).length;
 
-$("headerCount").style.display=unread?"block":"none";
+$("importantCount").textContent=
+active.filter(n=>n.important).length;
+
+$("counter").style.display=
+unread?"grid":"none";
+
+$("headerCount").style.display=
+unread?"block":"none";
 
 document.body.classList.toggle(
 "ringing",
@@ -1316,7 +1435,7 @@ quiet
 
 }
 
-/* IMLECSIZ YAVAS HAREKETLI YAZI */
+/* YAVAS PREMIUM YAZI */
 
 function typeMessage(){
 
@@ -1355,8 +1474,6 @@ phraseIndex=phraseIndex%phrases.length;
 
 const text=phrases[phraseIndex];
 
-/* IMLEC TAMAMEN KALDIRILDI */
-
 $("animatedText").textContent=
 text.slice(0,letterIndex);
 
@@ -1364,15 +1481,22 @@ if(letterIndex<text.length){
 
 letterIndex++;
 
-typingTimer=setTimeout(typeMessage,115);
+typingTimer=setTimeout(
+typeMessage,
+135
+);
 
 }else{
 
-phraseIndex=(phraseIndex+1)%phrases.length;
+phraseIndex=
+(phraseIndex+1)%phrases.length;
 
 letterIndex=0;
 
-typingTimer=setTimeout(typeMessage,4500);
+typingTimer=setTimeout(
+typeMessage,
+4800
+);
 
 }
 
@@ -1383,6 +1507,7 @@ function restartTyping(){
 clearTimeout(typingTimer);
 
 phraseIndex=0;
+
 letterIndex=0;
 
 typeMessage();
@@ -1395,7 +1520,8 @@ function setFilter(filter){
 
 currentFilter=filter;
 
-document.querySelectorAll(".filter").forEach(btn=>{
+document.querySelectorAll(".filter")
+.forEach(btn=>{
 
 btn.classList.toggle(
 "active",
@@ -1413,8 +1539,11 @@ function showUnread(){
 setFilter("Okunmamış");
 
 $("notificationList").scrollIntoView({
-behavior:matchMedia("(prefers-reduced-motion: reduce)").matches
-?"auto":"smooth"
+
+behavior:matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches?"auto":"smooth"
+
 });
 
 }
@@ -1425,7 +1554,8 @@ function render(){
 
 updateCounters();
 
-const search=$("search").value.toLocaleLowerCase("tr");
+const search=$("search").value
+.toLocaleLowerCase("tr");
 
 const date=$("dateFilter").value;
 
@@ -1437,20 +1567,30 @@ if(!n.archived)return false;
 
 }else if(n.archived)return false;
 
-if(currentFilter==="Önemli"&&!n.important)return false;
-
-if(currentFilter==="Okunmamış"&&n.read)return false;
+if(
+currentFilter==="Önemli"
+&&!n.important
+)return false;
 
 if(
-!["Tümü","Önemli","Arşiv","Okunmamış"].includes(currentFilter)
+currentFilter==="Okunmamış"
+&&n.read
+)return false;
+
+if(
+!["Tümü","Önemli","Arşiv","Okunmamış"]
+.includes(currentFilter)
 &&n.type!==currentFilter
 )return false;
 
-if(date==="today"&&n.minutes>=1440)return false;
+if(date==="today"&&n.minutes>=1440)
+return false;
 
-if(date==="week"&&n.minutes>=10080)return false;
+if(date==="week"&&n.minutes>=10080)
+return false;
 
-if(date==="month"&&n.minutes>=43200)return false;
+if(date==="month"&&n.minutes>=43200)
+return false;
 
 return (n.title+" "+n.text)
 .toLocaleLowerCase("tr")
@@ -1459,12 +1599,15 @@ return (n.title+" "+n.text)
 });
 
 list.sort((a,b)=>
+
 Number(b.important)-Number(a.important)
 ||a.minutes-b.minutes
 ||b.id-a.id
+
 );
 
 $("listTitle").textContent=
+
 currentFilter==="Tümü"
 ?"Son Bildirimler"
 :currentFilter;
@@ -1496,8 +1639,11 @@ list.forEach(n=>{
 const card=document.createElement("article");
 
 card.className="notice"
+
 +(!n.read?" unread":"")
+
 +(n.important?" important":"")
+
 +(n.type==="Mesajlar"?" message":"");
 
 if(n.important){
@@ -1565,6 +1711,7 @@ text.textContent=n.text;
 const time=document.createElement("time");
 
 time.textContent=n.time
+
 +(n.important?" · Yüksek öncelikli":"");
 
 body.append(title,text,time);
@@ -1616,7 +1763,9 @@ restartTyping();
 
 function toggleImportant(){
 
-const n=notices.find(item=>item.id===selectedId);
+const n=notices.find(
+item=>item.id===selectedId
+);
 
 if(!n)return;
 
@@ -1627,16 +1776,20 @@ $("detailDialog").close();
 render();
 
 toast(
+
 n.important
 ?"Önemli olarak işaretlendi."
 :"Önemli işareti kaldırıldı."
+
 );
 
 }
 
 function archiveNotice(){
 
-const n=notices.find(item=>item.id===selectedId);
+const n=notices.find(
+item=>item.id===selectedId
+);
 
 if(!n)return;
 
@@ -1649,16 +1802,20 @@ render();
 restartTyping();
 
 toast(
+
 n.archived
 ?"Bildirim arşivlendi."
 :"Bildirim arşivden çıkarıldı."
+
 );
 
 }
 
 function deleteNotice(){
 
-notices=notices.filter(n=>n.id!==selectedId);
+notices=notices.filter(
+n=>n.id!==selectedId
+);
 
 $("detailDialog").close();
 
@@ -1752,7 +1909,7 @@ toast("✉ Yeni demo mesajınız var.");
 
 }
 
-/* AYARLAR */
+/* BILDIRIM AYARLARI */
 
 function syncSettings(){
 
@@ -1826,7 +1983,7 @@ restartTyping();
 
 }
 
-/* BILDIRIM SESI */
+/* PREMIUM BILDIRIM SESI */
 
 async function testSound(){
 
