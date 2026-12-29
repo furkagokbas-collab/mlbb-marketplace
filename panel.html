@@ -1,384 +1,933 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GAMEHAVOX | Üye Paneli</title>
 
 <style>
 *{box-sizing:border-box}
 
-:root{
---purple:#c76aff;
---logo:url('gamehavox_yeni_kare_logo-1.png');
-}
-
 body{
 margin:0;
 min-height:100vh;
-font-family:system-ui,sans-serif;
-color:#fff;
+font-family:Arial,sans-serif;
+color:#f8edff;
 background:
-radial-gradient(ellipse at top right,#39115b,transparent 45%),
-radial-gradient(ellipse at bottom left,#460d79,transparent 40%),
-#09060f;
+radial-gradient(ellipse at top,#35164e,transparent 45%),
+#0d0815;
 }
 
-body::before{
-content:"";
-position:fixed;
-inset:0;
-background:var(--logo) center/cover no-repeat;
-opacity:.12;
-pointer-events:none;
-z-index:-1;
+a{
+color:inherit;
+text-decoration:none;
+-webkit-tap-highlight-color:transparent;
+}
+
+button{
+font:inherit;
+color:inherit;
+cursor:pointer;
+-webkit-tap-highlight-color:transparent;
 }
 
 header{
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:16px 12px;
-max-width:850px;
-margin:auto;
+gap:12px;
+padding:22px 16px;
+background:#160c23;
+border-bottom:1px solid #8050a5;
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:8px;
-}
-
-.brand img{
-width:48px;
-border-radius:12px;
-}
+.brand{text-align:center}
 
 .brand h1{
 margin:0;
-font-size:clamp(18px,5vw,32px);
+font-size:clamp(18px,5.5vw,29px);
 font-style:italic;
-font-weight:900;
-background:linear-gradient(110deg,#fff,#bcb5d1,#b642ff);
+font-weight:1000;
+background:linear-gradient(115deg,#fff,#9586ab,#f7e7ff,#bd69ff);
 -webkit-background-clip:text;
+background-clip:text;
 color:transparent;
 }
 
 .brand small{
-display:block;
 font-size:8px;
 letter-spacing:2px;
-color:#c3b6d4;
+color:#c4aed8;
 }
 
-.icon-btn{
-width:40px;
-height:40px;
+.menu-btn{
+width:44px;
+height:44px;
+border:1px solid #a76bd8;
 border-radius:12px;
-border:1px solid #70429b;
-background:#171020;
-color:white;
-font-size:22px;
-cursor:pointer;
+background:linear-gradient(145deg,#42235c,#20112f);
+font-size:25px;
+box-shadow:0 0 12px #a343ff44;
 }
+
+/* KRALIYET PROFIL SIMGESI */
+
+.royal-profile{
+position:relative;
+display:grid;
+place-items:center;
+width:48px;
+height:48px;
+flex-shrink:0;
+border-radius:50%;
+border:1px solid #d18cff;
+background:radial-gradient(#58277f,#1c0d2c);
+box-shadow:0 0 15px #ad45ff88;
+}
+
+.royal-profile::before,
+.royal-profile::after{
+content:"";
+position:absolute;
+border-radius:50%;
+pointer-events:none;
+border:2px solid transparent;
+}
+
+.royal-profile::before{
+inset:-5px;
+border-top-color:#e1a6ff;
+border-bottom-color:#a132ff;
+animation:spin 4s linear infinite,
+neonColor 9s linear infinite;
+}
+
+.royal-profile::after{
+inset:-9px;
+border-left-color:#b76aff;
+border-right-color:#7431cd;
+animation:spin 7s linear infinite reverse,
+neonColor 9s linear infinite;
+}
+
+.royal-profile svg{
+width:42px;
+height:42px;
+overflow:visible;
+filter:drop-shadow(0 2px 3px #000);
+}
+
+.profile-person{
+transform-box:fill-box;
+transform-origin:center;
+animation:personFloat 2.8s ease-in-out infinite;
+}
+
+.profile-crown{
+transform-box:fill-box;
+transform-origin:center bottom;
+animation:crownMove 2.8s ease-in-out infinite;
+}
+
+.profile-gem{
+animation:gemGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes personFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-3px)}
+}
+
+@keyframes crownMove{
+0%,100%{transform:translateY(0) rotate(-5deg)}
+50%{transform:translateY(-5px) rotate(5deg)}
+}
+
+@keyframes gemGlow{
+0%,100%{opacity:.65}
+50%{opacity:1;filter:brightness(1.5)}
+}
+
+.royal-profile:hover,
+.royal-profile.pressed{
+background:radial-gradient(#9561ad,#3a174d);
+box-shadow:0 0 24px #ffce70;
+border-color:#ffe3a0;
+}
+
+.royal-profile.pressed svg{
+animation:shake .4s ease-in-out;
+}
+
+/* ANA PANEL */
 
 main{
-width:92%;
-max-width:760px;
+max-width:850px;
 margin:auto;
+padding:24px 14px 35px;
 }
 
-.profile{
-display:flex;
-align-items:center;
-gap:16px;
-padding:22px 15px;
-border:1px solid #c065ff;
-border-radius:22px;
-background:linear-gradient(150deg,#20142eec,#100b1bea);
-box-shadow:inset 0 -8px 28px #8c20ff44,0 0 20px #8e20ff33;
+.eyebrow{
+text-align:center;
+font-size:9px;
+letter-spacing:2px;
+color:#bfa9d0;
+margin:4px 0 22px;
 }
 
-.avatar{
-width:90px;
-height:90px;
-flex-shrink:0;
-border:3px solid #d47aff;
-border-radius:50%;
+.hero{
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:35px 15px 24px;
+border:1px solid #a663df;
+border-radius:24px;
+background:
+radial-gradient(ellipse at top,#482465,#1b1129 75%);
+box-shadow:0 0 24px #a33aff26;
+}
+
+.watermark{
+position:absolute;
+width:95%;
+left:2.5%;
+top:5%;
+opacity:.035;
+pointer-events:none;
+}
+
+.logo-orb{
+position:relative;
+width:165px;
+height:165px;
+margin:12px auto 35px;
+}
+
+.logo-orb>img{
+width:100%;
+height:100%;
 object-fit:cover;
-box-shadow:0 0 20px #b13bff;
+border-radius:50%;
+border:2px solid #d18bff;
+box-shadow:0 0 28px #ac43ff;
 }
 
-.profile h2{
-margin:4px 0;
-font-size:25px;
+.energy{
+position:absolute;
+inset:-8px;
+border:2px solid transparent;
+border-top-color:#e2a7ff;
+border-bottom-color:#9b32ff;
+border-radius:50%;
+animation:spin 5s linear infinite,
+neonColor 9s linear infinite;
+pointer-events:none;
 }
 
-.profile p{
-margin:4px 0;
-color:#bdb0ca;
-font-size:13px;
+.energy.second{
+inset:-17px;
+border-top-color:transparent;
+border-bottom-color:transparent;
+border-left-color:#d39aff;
+border-right-color:#963aff;
+animation:spin 8s linear infinite reverse,
+neonColor 9s linear infinite;
 }
 
-.member{
-display:inline-block;
-margin-top:8px;
-border:1px solid #9537d4;
-border-radius:30px;
-padding:5px 12px;
+.member-shield{
+position:absolute;
+right:-10px;
+bottom:-8px;
+width:64px;
+height:64px;
+filter:drop-shadow(0 4px 5px #000);
+}
+
+.welcome{
 font-size:11px;
-color:#d9a1ff;
-background:#391052;
+letter-spacing:4px;
+color:#c5addb;
 }
+
+.hero h2{
+font-size:30px;
+font-weight:1000;
+font-style:italic;
+margin:12px 0;
+}
+
+.member-badge{
+display:inline-block;
+padding:12px 20px;
+margin:8px 0 20px;
+border:1px solid #cfa658;
+border-radius:30px;
+background:linear-gradient(135deg,#4b3427,#2b1b30);
+color:#ffdc8a;
+font-size:12px;
+font-weight:bold;
+box-shadow:0 0 12px #d6a34b33;
+}
+
+.slogan{
+position:relative;
+min-height:48px;
+font-size:13px;
+font-weight:900;
+font-style:italic;
+letter-spacing:1px;
+line-height:1.7;
+color:#dda2ff;
+text-shadow:0 0 12px #b544ff;
+animation:neonColor 9s linear infinite;
+}
+
+.hero-line{
+height:2px;
+margin-top:15px;
+background:linear-gradient(90deg,transparent,#c87aff,transparent);
+box-shadow:0 0 12px #b44cff;
+}
+
+.section-label{
+text-align:center;
+font-size:9px;
+letter-spacing:2px;
+color:#c0a5d7;
+margin:22px 0;
+}
+
+/* ISTATISTIK KARTLARI */
 
 .stats{
 display:grid;
-grid-template-columns:1fr 1fr;
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:12px;
-margin:18px 0 24px;
 }
 
-.stat{
-display:flex;
-align-items:center;
-gap:12px;
-padding:16px 12px;
-background:#151020eb;
-border:1px solid #8245ad;
-border-radius:16px;
-box-shadow:2px 3px 0 #bc48f6;
+.tile,.action{
+position:relative;
+border:1px solid #8153a5;
+border-radius:17px;
+background:radial-gradient(ellipse at top,#38204e,#1b1128 80%);
+transition:background .25s,box-shadow .25s,border-color .25s;
 }
 
-.stat-icon{
-font-size:30px;
-color:#d57bff;
-background:#321449;
-padding:10px;
-border-radius:13px;
-}
-
-.stat strong{
-display:block;
-font-size:27px;
-}
-
-.stat span{
-color:#bdb0ca;
-font-size:13px;
-}
-
-.menu{
-display:grid;
-gap:11px;
-}
-
-.menu button,.menu a{
-display:flex;
-align-items:center;
-width:100%;
-gap:15px;
-padding:17px 14px;
-border:1px solid #583477;
-border-radius:15px;
-background:linear-gradient(120deg,#1c1429ef,#110d19ef);
-color:white;
-text-decoration:none;
-text-align:left;
-cursor:pointer;
-font-family:inherit;
-}
-
-.menu .primary{
-border:2px solid #c85aff;
-background:linear-gradient(110deg,#35104e,#1c0c2e);
-box-shadow:0 0 20px #a82aff66,inset 0 0 15px #a82aff44;
-}
-
-.menu-icon{
-width:40px;
-flex-shrink:0;
+.tile{
 text-align:center;
-font-size:31px;
-color:#d278ff;
+padding:22px 8px;
 }
 
-.menu-text{
-flex:1;
+.tile .ico{
+width:57px;
+height:57px;
 }
 
-.menu-text strong{
+.tile strong{
 display:block;
-font-size:17px;
+font-size:29px;
+font-style:italic;
+margin:10px 0;
 }
 
-.menu-text small{
-display:block;
+.tile span{
 font-size:12px;
-color:#b9abc8;
-margin-top:3px;
+color:#d6c2e5;
+}
+
+.tile.gold{
+background:radial-gradient(ellipse at top,#503b24,#20132b 80%);
+border-color:#b9904c;
+}
+
+.tile.gold strong{
+color:#ffdc8a;
+}
+
+.ico{
+width:43px;
+height:43px;
+flex-shrink:0;
+filter:drop-shadow(0 4px 3px #0008);
+}
+
+.quick-title{
+font-size:15px;
+font-style:italic;
+letter-spacing:2px;
+margin:28px 0 16px;
+}
+
+.action{
+display:flex;
+align-items:center;
+gap:13px;
+padding:14px;
+margin:10px 0;
+}
+
+.action b{
+display:block;
+font-size:14px;
+margin-bottom:5px;
+}
+
+.action small{
+font-size:11px;
+color:#bfa7d3;
+}
+
+.icon-box{
+width:54px;
+height:54px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+border:1px solid #a06bca;
+border-radius:13px;
+background:radial-gradient(#57317b,#241232);
 }
 
 .arrow{
-font-size:28px;
+margin-left:auto;
+font-size:23px;
+color:#d39aff;
 }
 
-#message{
-text-align:center;
-color:#d9a1ff;
-font-size:13px;
+.tile.pressed,.action.pressed{
+background:linear-gradient(120deg,#7132a6,#321448);
+border-color:#e5b3ff;
+box-shadow:0 0 20px #b94cff99;
+animation:shake .4s ease-in-out;
+}
+
+.tile.pressed .ico,
+.action.pressed .ico{
+filter:brightness(1.3) drop-shadow(0 0 8px #ffd675);
+}
+
+@media(hover:hover){
+.tile:hover,.action:hover{
+background:linear-gradient(120deg,#663098,#301344);
+border-color:#dba1ff;
+box-shadow:0 0 18px #b94cff88;
+animation:shake .4s ease-in-out;
+}
+}
+
+.online-dot{
+width:9px;
+height:9px;
+flex-shrink:0;
+border-radius:50%;
+background:#65ffb1;
+animation:greenPulse 1.8s ease-in-out infinite;
+}
+
+.demo-status{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+margin:24px 0;
+padding:13px;
+border:1px solid #3c795f;
+border-radius:12px;
+background:#11271f;
+color:#7fffc0;
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px;
 }
 
 footer{
-padding:22px 0 30px;
 text-align:center;
+padding:25px 15px 110px;
+border-top:1px solid #75439a;
+background:#100919;
 }
 
 footer img{
-width:110px;
-border-radius:20px;
-filter:drop-shadow(0 0 15px #a938ff66);
+width:55px;
+height:55px;
+object-fit:cover;
+border-radius:12px;
 }
 
 footer h2{
-margin:8px 0;
+font-size:24px;
 font-style:italic;
-letter-spacing:2px;
-color:#d29aff;
+margin:12px 0;
+color:#d9b5f6;
 }
 
-footer p{
-font-size:10px;
+footer small{
+font-size:9px;
 letter-spacing:2px;
-color:#a99bb9;
+color:#ac94c0;
+}
+
+/* ANIMASYONLAR */
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@keyframes neonColor{
+0%,100%{filter:hue-rotate(0deg)}
+33%{filter:hue-rotate(40deg)}
+66%{filter:hue-rotate(-65deg)}
+}
+
+@keyframes shake{
+0%,100%{transform:translateX(0)}
+25%{transform:translateX(-3px) rotate(-1deg)}
+50%{transform:translateX(3px) rotate(1deg)}
+75%{transform:translateX(-2px)}
+}
+
+@keyframes greenPulse{
+0%,100%{
+opacity:.45;
+box-shadow:0 0 4px #65ffb1;
+}
+50%{
+opacity:1;
+box-shadow:0 0 10px #65ffb1,0 0 18px #35ff94;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+transition:none!important;
+}
 }
 </style>
 </head>
 
 <body>
 
+<!-- METALIK SVG SIMGELER -->
+
+<svg width="0" height="0"
+style="position:absolute" aria-hidden="true">
+<defs>
+
+<linearGradient id="panelGold" x2="1" y2="1">
+<stop stop-color="#fff8d1"/>
+<stop offset=".28" stop-color="#c08b2d"/>
+<stop offset=".48" stop-color="#ffe9a0"/>
+<stop offset=".72" stop-color="#d5a34c"/>
+<stop offset="1" stop-color="#895318"/>
+</linearGradient>
+
+<linearGradient id="panelSilver" x2="1" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset=".32" stop-color="#9689a7"/>
+<stop offset=".55" stop-color="#f5eaff"/>
+<stop offset="1" stop-color="#746087"/>
+</linearGradient>
+
+<linearGradient id="panelGem" x2="1" y2="1">
+<stop stop-color="#f2c6ff"/>
+<stop offset=".35" stop-color="#b25bff"/>
+<stop offset=".65" stop-color="#7930c5"/>
+<stop offset="1" stop-color="#310758"/>
+</linearGradient>
+
+<symbol id="files" viewBox="0 0 64 64">
+<rect x="19" y="6" width="35" height="49" rx="6"
+transform="rotate(10 36 30)"
+fill="url(#panelGem)" stroke="#dfb1ff"/>
+<rect x="7" y="8" width="39" height="49" rx="6"
+fill="url(#panelSilver)"/>
+<rect x="12" y="14" width="29" height="21" rx="3"
+fill="#29113f"/>
+<path d="M26 16L36 25L26 34L16 25Z"
+fill="url(#panelGem)"/>
+<path d="M14 42H36M14 49H31"
+stroke="#68517e" stroke-width="3"/>
+</symbol>
+
+<symbol id="heart" viewBox="0 0 64 64">
+<path d="M32 57L7 32C-6 12 17 0 32 18C47 0 70 12 57 32Z"
+fill="url(#panelGem)"
+stroke="url(#panelSilver)" stroke-width="4"/>
+<path d="M32 18L10 29L32 53Z"
+fill="#dda1ff" opacity=".7"/>
+<path d="M32 18L54 29L32 53Z"
+fill="#6923b4"/>
+</symbol>
+
+<symbol id="bag" viewBox="0 0 64 64">
+<path d="M21 23V15A11 11 0 0 1 43 15V23"
+fill="none" stroke="url(#panelGold)" stroke-width="6"/>
+<path d="M13 22H51L58 58H6Z"
+fill="url(#panelGold)" stroke="#ffe8a0"/>
+<path d="M13 22L20 58H6Z" fill="#91621e"/>
+<circle cx="32" cy="39" r="12"
+fill="url(#panelGem)" stroke="#ffe8a0"/>
+<path d="M25 39L30 44L41 33"
+fill="none" stroke="#ffe7a0" stroke-width="4"/>
+</symbol>
+
+<symbol id="wallet" viewBox="0 0 64 64">
+<rect x="8" y="7" width="45" height="38" rx="7"
+transform="rotate(-10 30 28)"
+fill="url(#panelGold)"/>
+<rect x="4" y="17" width="53" height="40" rx="9"
+fill="url(#panelGold)" stroke="#ffe9a4"/>
+<rect x="8" y="21" width="45" height="32" rx="6"
+fill="none" stroke="#fff0b6" stroke-dasharray="2 3"/>
+<rect x="36" y="29" width="25" height="18" rx="5"
+fill="url(#panelGem)" stroke="#e9c6ff"/>
+<circle cx="44" cy="38" r="4" fill="#ffe5a0"/>
+</symbol>
+
+<symbol id="shield" viewBox="0 0 64 64">
+<path d="M32 3L59 13L54 40Q49 54 32 62Q15 54 10 40L5 13Z"
+fill="url(#panelGold)" stroke="#fff0b4"/>
+<path d="M32 10L51 18L47 39Q43 49 32 54Q21 49 17 39L13 18Z"
+fill="url(#panelGem)"/>
+<path d="M20 30L29 39L45 20"
+stroke="#ffe7a1" stroke-width="6"
+fill="none" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="package" viewBox="0 0 64 64">
+<path d="M3 17L32 3L61 17L32 33Z"
+fill="url(#panelGold)" stroke="#ffe6a0"/>
+<path d="M3 17L32 33V61L3 44Z"
+fill="#b88228" stroke="#ffe6a0"/>
+<path d="M32 33L61 17V44L32 61Z"
+fill="url(#panelGold)" stroke="#ffe6a0"/>
+<path d="M14 11L44 27V44L51 40V23L22 7Z"
+fill="url(#panelGem)"/>
+</symbol>
+
+<symbol id="message" viewBox="0 0 64 64">
+<rect x="4" y="12" width="56" height="42" rx="7"
+fill="url(#panelGold)" stroke="#fff0bd"/>
+<path d="M5 49L25 30H39L59 49"
+fill="url(#panelGold)" stroke="#95631f"/>
+<path d="M5 15L28 37Q32 41 36 37L59 15Z"
+fill="url(#panelGold)" stroke="#fff2c1"/>
+</symbol>
+
+<symbol id="bell" viewBox="0 0 64 64">
+<path d="M12 44L18 35V22C18 4 46 4 46 22V35L52 44Z"
+fill="url(#panelGold)" stroke="#fff0ad"/>
+<ellipse cx="32" cy="44" rx="21" ry="5"
+fill="url(#panelGold)"/>
+<circle cx="32" cy="51" r="6" fill="url(#panelGold)"/>
+<circle cx="32" cy="8" r="4" fill="url(#panelGold)"/>
+</symbol>
+
+<symbol id="headset" viewBox="0 0 64 64">
+<path d="M10 34V25A22 22 0 0 1 54 25V34"
+stroke="url(#panelGold)" stroke-width="8" fill="none"/>
+<rect x="5" y="28" width="15" height="25" rx="6"
+fill="url(#panelGold)"/>
+<rect x="44" y="28" width="15" height="25" rx="6"
+fill="url(#panelGold)"/>
+<rect x="15" y="32" width="8" height="17" rx="4"
+fill="url(#panelGem)"/>
+<rect x="41" y="32" width="8" height="17" rx="4"
+fill="url(#panelGem)"/>
+<path d="M53 50Q53 61 34 59"
+stroke="url(#panelGold)" stroke-width="4" fill="none"/>
+<rect x="26" y="55" width="14" height="8" rx="4"
+fill="url(#panelGem)" stroke="#ffe7a1"/>
+</symbol>
+
+</defs>
+</svg>
+
 <header>
-<button class="icon-btn" type="button" data-gh-menu aria-label="Menüyü aç">☰</button>
+
+<button class="menu-btn"
+type="button"
+data-gh-menu
+aria-label="Menüyü aç">☰</button>
 
 <div class="brand">
-<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
-<div>
 <h1>GAMEHAVOX</h1>
 <small>MLBB HESAP PAZARYERİ</small>
 </div>
-</div>
 
-<button class="icon-btn" onclick="demo('Bildirimler')">♧</button>
+<!-- HAREKETLI KRALIYET PROFILI -->
+
+<a class="royal-profile animated-link"
+href="profil.html"
+aria-label="Profilim">
+
+<svg viewBox="0 0 110 120" aria-hidden="true">
+
+<g class="profile-person">
+
+<circle cx="55" cy="49" r="17"
+fill="url(#panelSilver)"
+stroke="#ffffff"/>
+
+<path d="M24 91Q26 68 55 68Q84 68 86 91Q55 107 24 91Z"
+fill="url(#panelSilver)"
+stroke="#ead9ff"/>
+
+<path class="profile-gem"
+d="M55 73L64 82L55 93L46 82Z"
+fill="url(#panelGem)"
+stroke="#e9b5ff"/>
+
+</g>
+
+<g class="profile-crown">
+
+<path d="M36 31L31 13L46 22L55 7L64 22L79 13L74 31Z"
+fill="url(#panelGold)"
+stroke="#fff0b0"/>
+
+<path d="M36 31H74V36H36Z"
+fill="url(#panelGold)"/>
+
+<circle cx="31" cy="13" r="3" fill="#ffeab0"/>
+<circle cx="55" cy="7" r="3" fill="#fff4c0"/>
+<circle cx="79" cy="13" r="3" fill="#ffeab0"/>
+
+<path d="M55 21L60 26L55 31L50 26Z"
+fill="url(#panelGem)"/>
+
+</g>
+
+</svg>
+</a>
+
 </header>
 
 <main>
 
-
-<section class="profile" onclick="location.href='profil.html'" style="cursor:pointer;" role="link" tabindex="0" onkeydown="if(event.key==='Enter')location.href='profil.html'">
-<img class="avatar" src="gamehavox_yeni_kare_logo-1.png" alt="Demo profil">
-<div>
-<p>Hoş geldin,</p>
-<h2>Demo Üye</h2>
-<p>Üye Profili (Demo)</p>
-<span class="member">♛ Standart Üye</span>
+<div class="eyebrow">
+BAĞIMSIZ PLATFORM • DEMO ÜYE PANELİ
 </div>
+
+<section class="hero">
+
+<img class="watermark"
+src="gamehavox_yeni_kare_logo-1.png"
+alt="">
+
+<div class="logo-orb">
+
+<div class="energy"></div>
+<div class="energy second"></div>
+
+<img src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<svg class="member-shield"
+viewBox="0 0 64 64" aria-hidden="true">
+<use href="#shield"/>
+</svg>
+
+</div>
+
+<div class="welcome">HOŞ GELDİN</div>
+
+<h2>DEMO ÜYE</h2>
+
+<div class="member-badge">
+♛ STANDART ÜYE
+</div>
+
+<div class="slogan" id="slogan">
+GAMEHAVOX DÜNYASINA HOŞ GELDİNİZ.
+</div>
+
+<div class="hero-line"></div>
+
 </section>
 
-<section class="stats">
+<div class="section-label">
+GAMEHAVOX • PREMIUM MEMBER PANEL
+</div>
 
-<div class="stat">
-<div class="stat-icon">▱</div>
-<div>
+<div class="stats">
+
+<a class="tile animated-link" href="ilanlarim.html">
+<svg class="ico"><use href="#files"/></svg>
 <strong>0</strong>
 <span>İlanlarım</span>
-</div>
-</div>
-
-<div class="stat">
-<div class="stat-icon">♡</div>
-<div>
-<strong>0</strong>
-<span>Favorilerim</span>
-</div>
-</div>
-
-</section>
-
-<section class="menu">
-
-<button class="primary" onclick="window.location.href='ilan-olustur.html'">
-<span class="menu-icon">⊞</span>
-<span class="menu-text">
-<strong>Yeni ilan oluştur</strong>
-<small>MLBB hesap ilanı ekle</small>
-</span>
-<span class="arrow">›</span>
-</button>
-
-<button onclick="location.href='ilanlarim.html'">
-<span class="menu-icon">▱</span>
-<span class="menu-text">
-<strong>İlanlarım</strong>
-<small>Eklediğin ilanları yönet</small>
-</span>
-<span class="arrow">›</span>
-</button>
-
-<button onclick="location.href='favorilerim.html'">
-<span class="menu-icon">♡</span>
-<span class="menu-text">
-<strong>Favorilerim</strong>
-<small>Beğendiğin ilanlara göz at</small>
-</span>
-<span class="arrow">›</span>
-</button>
-
-<button onclick="location.href='mesajlar.html'">
-  <span class="menu-icon">✉</span>
-  <span class="menu-text">
-    <strong>Mesajlarım</strong>
-    <small>Mesajlarını ve sohbetlerini yönet</small>
-  </span>
-  <span class="arrow">›</span>
-</button>
-
-
-<button onclick="location.href='ayarlar.html'">
-<span class="menu-icon">⚙</span>
-<span class="menu-text">
-<strong>Hesap ayarları</strong>
-<small>Profil ve güvenlik ayarları</small>
-</span>
-<span class="arrow">›</span>
-</button>
-
-<a href="hesabim.html">
-<span class="menu-icon">⇥</span>
-<span class="menu-text">
-<strong>Demodan çık</strong>
-<small>Giriş ekranına geri dön</small>
-</span>
-<span class="arrow">›</span>
 </a>
 
-</section>
+<a class="tile animated-link" href="favorilerim.html">
+<svg class="ico"><use href="#heart"/></svg>
+<strong>0</strong>
+<span>Favorilerim</span>
+</a>
 
-<p id="message" role="status"></p>
+<a class="tile gold animated-link" href="satislar.html">
+<svg class="ico"><use href="#bag"/></svg>
+<strong>0</strong>
+<span>Satışlarım</span>
+</a>
 
-<footer>
-<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
-<h2>GAMEHAVOX</h2>
-<p>MLBB HESAP PAZARYERİ</p>
-<p>BAĞIMSIZ PLATFORM · DEMO</p>
-</footer>
+<a class="tile gold animated-link" href="cuzdan.html">
+<svg class="ico"><use href="#wallet"/></svg>
+<strong>₺0</strong>
+<span>Demo Cüzdanım</span>
+</a>
+
+</div>
+
+<h3 class="quick-title">HIZLI İŞLEMLER</h3>
+
+<div id="quickActions"></div>
+
+<div class="demo-status">
+<span class="online-dot"></span>
+DEMO SİSTEM AKTİF
+</div>
 
 </main>
 
+<footer>
+
+<img src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<h2>GAMEHAVOX</h2>
+
+<small>BAĞIMSIZ PLATFORM • DEMO</small>
+
+</footer>
+
 <script>
-function demo(section){
-document.getElementById("message").textContent =
-section + " bölümü geliştirme aşamasındadır.";
+
+const actions = [
+["files","Yeni İlan Oluştur",
+"Örnek ilan hazırla","ilan-olustur.html"],
+
+["bag","İlan Pazaryeri",
+"Demo ilanları keşfet","pazaryeri.html"],
+
+["package","Siparişlerim",
+"Örnek sipariş geçmişi","siparisler.html"],
+
+["message","Mesajlarım",
+"Demo mesaj merkezi","mesajlar.html"],
+
+["bell","Bildirimlerim",
+"Örnek bildirimleri görüntüle","bildirimler.html"],
+
+["shield","Güvenlik Merkezi",
+"Güvenlik önerilerini incele","guvenlik.html"],
+
+["headset","Canlı Destek",
+"Demo destek merkezi","canli-destek.html"],
+
+["wallet","Cüzdanım",
+"Örnek bakiye bilgileri","cuzdan.html"]
+];
+
+document.getElementById("quickActions").innerHTML =
+actions.map(([icon,title,desc,url])=>`
+
+<a class="action animated-link" href="${url}">
+
+<span class="icon-box">
+<svg class="ico" aria-hidden="true">
+<use href="#${icon}"/>
+</svg>
+</span>
+
+<div>
+<b>${title}</b>
+<small>${desc}</small>
+</div>
+
+${icon==="headset"
+? '<span class="online-dot"></span>'
+: ""}
+
+<span class="arrow">›</span>
+
+</a>
+
+`).join("");
+
+const reducedMotion = window.matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches;
+
+let navigating = false;
+
+document.querySelectorAll(".animated-link")
+.forEach(link=>{
+
+link.addEventListener("click",e=>{
+
+if(e.ctrlKey || e.metaKey ||
+e.shiftKey || e.altKey)return;
+
+e.preventDefault();
+
+if(navigating)return;
+
+navigating=true;
+
+link.classList.add("pressed");
+
+setTimeout(()=>{
+location.href=link.href;
+},reducedMotion?0:400);
+
+});
+
+});
+
+/* IMLECSIZ HAREKETLI YAZI */
+
+const phrases = [
+"GAMEHAVOX DÜNYASINA HOŞ GELDİNİZ.",
+"OYUN TARZINIZI BİR ÜST SEVİYEYE TAŞIYIN.",
+"PROFİLİNİZİ KENDİ TARZINIZLA YANSITIN."
+];
+
+let phraseIndex=0;
+let letterIndex=0;
+
+const slogan=document.getElementById("slogan");
+
+function typeText(){
+
+slogan.textContent=
+phrases[phraseIndex].slice(0,letterIndex);
+
+letterIndex++;
+
+if(letterIndex>phrases[phraseIndex].length){
+
+phraseIndex=(phraseIndex+1)%phrases.length;
+letterIndex=0;
+
+setTimeout(typeText,2600);
+
+}else{
+
+setTimeout(typeText,55);
+
 }
+
+}
+
+if(!reducedMotion)typeText();
+
 </script>
+
+<!-- ORTAK MENU VE DEMO CANLI DESTEK -->
+
 <script src="menu.js"></script>
+
 </body>
 </html>
