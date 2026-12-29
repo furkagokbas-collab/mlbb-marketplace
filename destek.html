@@ -8,14 +8,13 @@
 <title>Destek Merkezi | GAMEHAVOX</title>
 
 <style>
-
 *{box-sizing:border-box}
 
 :root{
---sync:2.2s;
 --purple:#b64cff;
 --neon:#ce80ff;
 --gold:#ffd078;
+--green:#65ffac;
 }
 
 body{
@@ -229,6 +228,7 @@ margin:16px 0;
 }
 
 .stat{
+position:relative;
 min-width:0;
 padding:18px 5px;
 text-align:center;
@@ -264,6 +264,33 @@ background:radial-gradient(ellipse at top,#50351d,#1e122a 75%);
 
 .gold strong{color:var(--gold)}
 
+/* YESIL COZUMLENEN UYARI ISIGI */
+
+.resolved-light{
+position:absolute;
+top:11px;
+right:11px;
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--green);
+animation:greenPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes greenPulse{
+0%,100%{
+opacity:.35;
+box-shadow:0 0 3px #65ffac;
+}
+50%{
+opacity:1;
+box-shadow:
+0 0 8px #65ffac,
+0 0 15px #28ed88,
+0 0 22px #28ed8855;
+}
+}
+
 h3{
 font-size:13px;
 letter-spacing:1.5px;
@@ -271,7 +298,7 @@ color:#d6b8ef;
 margin:25px 0 12px;
 }
 
-/* YANIP SONEN GUVENLI DESTEK */
+/* ALTIN GUVENLI DESTEK ISIGI */
 
 .warning{
 border:1px solid #c99c4d;
@@ -307,12 +334,10 @@ animation:safeLight 2.2s ease-in-out infinite;
 }
 
 @keyframes safeGlow{
-
 0%,100%{
 border-color:#9b7537;
 box-shadow:0 0 3px #dba54833;
 }
-
 50%{
 border-color:#ffe5a2;
 box-shadow:
@@ -320,36 +345,29 @@ box-shadow:
 0 0 24px #dba54833,
 inset 0 0 12px #dba54822;
 }
-
 }
 
 @keyframes safeText{
-
 0%,100%{
 color:#d8ab5d;
 text-shadow:none;
 }
-
 50%{
 color:#fff0bc;
 text-shadow:0 0 10px #ffd078;
 }
-
 }
 
 @keyframes safeLight{
-
 0%,100%{
 opacity:.4;
 box-shadow:0 0 3px #ffd078;
 }
-
 50%{
 opacity:1;
 box-shadow:0 0 8px #ffd078,
 0 0 15px #ffd078;
 }
-
 }
 
 .primary{
@@ -477,6 +495,10 @@ color:#d8a6ff;
 color:#ffd078;
 }
 
+.resolved .status{
+color:var(--green);
+}
+
 .dot{
 display:inline-block;
 width:7px;
@@ -490,6 +512,11 @@ box-shadow:0 0 5px #ce80ff;
 .pending .dot{
 background:#ffd078;
 box-shadow:0 0 5px #ffd078;
+}
+
+.resolved .dot{
+background:var(--green);
+animation:greenPulse 1.8s ease-in-out infinite;
 }
 
 .detail{
@@ -613,17 +640,15 @@ to{transform:rotate(360deg)}
 animation:none!important;
 }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- PREMIUM METALIK SIMGELER -->
+<!-- PREMIUM METALIK SVG SIMGELER -->
 
 <svg width="0" height="0"
 style="position:absolute" aria-hidden="true">
-
 <defs>
 
 <linearGradient id="gold" x2=".8" y2="1">
@@ -649,24 +674,18 @@ style="position:absolute" aria-hidden="true">
 <stop offset="1" stop-color="#290b54"/>
 </linearGradient>
 
-<!-- ALTIN DESTEK KULAKLIGI -->
+<!-- ALTIN KULAKLIK -->
 
 <symbol id="headset" viewBox="0 0 100 100">
 
 <path d="M14 55V40C14 0 86 0 86 40V55"
-fill="none"
-stroke="#78501b"
-stroke-width="14"/>
+fill="none" stroke="#78501b" stroke-width="14"/>
 
 <path d="M14 55V40C14 0 86 0 86 40V55"
-fill="none"
-stroke="url(#gold)"
-stroke-width="10"/>
+fill="none" stroke="url(#gold)" stroke-width="10"/>
 
 <path d="M22 33Q50 0 78 33"
-fill="none"
-stroke="#fff0bc"
-stroke-width="2"/>
+fill="none" stroke="#fff0bc" stroke-width="2"/>
 
 <rect x="7" y="42" width="24" height="37"
 rx="8" fill="url(#gold)"
@@ -683,9 +702,7 @@ rx="4" fill="url(#purple)"/>
 rx="4" fill="url(#purple)"/>
 
 <path d="M82 77Q80 91 54 90"
-fill="none"
-stroke="url(#gold)"
-stroke-width="6"/>
+fill="none" stroke="url(#gold)" stroke-width="6"/>
 
 <rect x="43" y="84" width="18" height="11"
 rx="5" fill="url(#purple)"
@@ -693,7 +710,7 @@ stroke="#ffe4a1" stroke-width="2"/>
 
 </symbol>
 
-<!-- METALIK DESTEK TALEBI -->
+<!-- ACIK TALEP -->
 
 <symbol id="ticket" viewBox="0 0 100 100">
 
@@ -702,12 +719,10 @@ rx="10" fill="url(#silver)"
 stroke="#fff" stroke-width="2"/>
 
 <rect x="21" y="19" width="58" height="63"
-rx="6" fill="#261438"
-stroke="#b66aff"/>
+rx="6" fill="#261438" stroke="#b66aff"/>
 
 <path d="M31 34H68M31 48H68M31 62H54"
-stroke="#d9a1ff"
-stroke-width="6"
+stroke="#d9a1ff" stroke-width="6"
 stroke-linecap="round"/>
 
 <circle cx="77" cy="77" r="19"
@@ -715,13 +730,12 @@ fill="url(#purple)"
 stroke="#eac8ff" stroke-width="2"/>
 
 <path d="M77 67V87M67 77H87"
-stroke="#fff"
-stroke-width="4"
+stroke="#fff" stroke-width="4"
 stroke-linecap="round"/>
 
 </symbol>
 
-<!-- ALTIN BEKLEME SAATI -->
+<!-- BEKLEYEN TALEP -->
 
 <symbol id="clock" viewBox="0 0 100 100">
 
@@ -737,10 +751,8 @@ fill="#281637"
 stroke="#ffe2a1" stroke-width="2"/>
 
 <path d="M50 22V47L68 59"
-fill="none"
-stroke="#ffd078"
-stroke-width="6"
-stroke-linecap="round"/>
+fill="none" stroke="#ffd078"
+stroke-width="6" stroke-linecap="round"/>
 
 <path d="M50 17V21M50 73V77M20 47H24M76 47H80"
 stroke="#ffd078" stroke-width="3"/>
@@ -750,7 +762,7 @@ fill="#fff0bc"/>
 
 </symbol>
 
-<!-- COZUMLENEN TALEP KALKANI -->
+<!-- COZUMLENEN TALEP -->
 
 <symbol id="shield" viewBox="0 0 100 100">
 
@@ -763,8 +775,7 @@ fill="url(#purple)"
 stroke="#e1b4ff" stroke-width="2"/>
 
 <path d="M32 49L45 63L69 34"
-fill="none"
-stroke="#ffe5a2"
+fill="none" stroke="#ffe5a2"
 stroke-width="10"
 stroke-linecap="round"
 stroke-linejoin="round"/>
@@ -868,6 +879,9 @@ GAMEHAVOX • DEMO DESTEK SİSTEMİ
 
 <article class="stat">
 
+<span class="resolved-light"
+id="resolvedLight" aria-hidden="true"></span>
+
 <svg viewBox="0 0 100 100">
 <use href="#shield"/>
 </svg>
@@ -878,8 +892,6 @@ GAMEHAVOX • DEMO DESTEK SİSTEMİ
 </article>
 
 </section>
-
-<!-- ALTIN NEON GUVENLI DESTEK -->
 
 <section class="warning">
 
@@ -1010,9 +1022,9 @@ Talep yalnızca mevcut sayfa içinde oluşturulur.
 <summary>Gerçek ödeme veya satış yapılabilir mi?</summary>
 
 <p>
-Hayır. GAMEHAVOX şu anda bağımsız bir
-arayüz demosudur. Gerçek ödeme, hesap
-teslimatı veya para transferi yapılmaz.
+Hayır. GAMEHAVOX bağımsız bir arayüz demosudur.
+Gerçek ödeme, hesap teslimatı veya para
+transferi yapılmaz.
 </p>
 
 </details>
@@ -1022,8 +1034,6 @@ teslimatı veya para transferi yapılmaz.
 </a>
 
 </main>
-
-<!-- YENI DEMO DESTEK TALEBI -->
 
 <dialog id="newDialog">
 
@@ -1037,41 +1047,31 @@ Kişisel bilgi girmeniz gerekmez.
 <label for="topic">Destek konusu</label>
 
 <select id="topic">
-
 <option>İlan görüntüleme sorunu</option>
 <option>Site kullanımı hakkında</option>
 <option>Teknik görünüm sorunu</option>
 <option>Demo sipariş hakkında</option>
 <option>Demo mesajlaşma hakkında</option>
-
 </select>
 
 <label for="priority">Örnek öncelik</label>
 
 <select id="priority">
-
 <option>Normal</option>
 <option>Önemli</option>
-
 </select>
 
 <button class="primary" id="createTicket"
 style="margin-top:20px">
-
 DEMO TALEP OLUŞTUR
-
 </button>
 
 <button class="detail"
 onclick="document.getElementById('newDialog').close()">
-
 VAZGEÇ
-
 </button>
 
 </dialog>
-
-<!-- TALEP DETAYI -->
 
 <dialog id="ticketDialog">
 
@@ -1086,9 +1086,7 @@ ekibine gönderilmemiştir.
 
 <button class="detail"
 onclick="document.getElementById('ticketDialog').close()">
-
 KAPAT
-
 </button>
 
 </dialog>
@@ -1111,38 +1109,31 @@ alt="GAMEHAVOX">
 
 const $=id=>document.getElementById(id);
 
-/* ORNEK DESTEK TALEPLERI */
-
 const tickets=[
-
 {
 id:"GH-D1001",
 title:"İlan görüntüleme sorunu",
 status:"open",
 priority:"Normal"
 },
-
 {
 id:"GH-D1002",
 title:"Demo sipariş hakkında",
 status:"pending",
 priority:"Önemli"
 },
-
 {
 id:"GH-D1003",
 title:"Site kullanımı hakkında",
 status:"resolved",
 priority:"Normal"
 },
-
 {
 id:"GH-D1004",
 title:"Teknik görünüm sorunu",
 status:"resolved",
 priority:"Normal"
 }
-
 ];
 
 const statusNames={
@@ -1182,8 +1173,14 @@ tickets.filter(t=>t.status==="open").length;
 $("pendingCount").textContent=
 tickets.filter(t=>t.status==="pending").length;
 
-$("resolvedCount").textContent=
+const resolvedTotal=
 tickets.filter(t=>t.status==="resolved").length;
+
+$("resolvedCount").textContent=resolvedTotal;
+
+/* COZUMLENEN TALEP YOKSA ISIGI KAPAT */
+
+$("resolvedLight").hidden=resolvedTotal===0;
 
 $("resultCount").textContent=
 results.length+" talep";
@@ -1206,9 +1203,7 @@ $("tickets").innerHTML=results.map(ticket=>`
 
 <div class="status">
 
-${ticket.status!=="resolved"
-?'<span class="dot"></span>'
-:'✓ '}
+<span class="dot" aria-hidden="true"></span>
 
 ${statusNames[ticket.status]} • DEMO
 
@@ -1231,9 +1226,7 @@ ${ticket.priority==="Önemli"
 
 <button class="detail"
 data-ticket="${ticket.id}">
-
 TALEBİ İNCELE ›
-
 </button>
 
 </article>
@@ -1273,9 +1266,7 @@ $("search").addEventListener("input",render);
 /* DESTEK PENCERESI */
 
 function openSupport(){
-
 $("newDialog").showModal();
-
 }
 
 $("newTicket").onclick=openSupport;
@@ -1336,16 +1327,12 @@ $("ticketDialog").showModal();
 
 });
 
-/* IMLECSIZ PREMIUM KAYAN YAZI */
+/* IMLECSIZ SPORTIF KAYAN YAZI */
 
 const phrases=[
-
 "HER ADIMDA YANINIZDAYIZ.",
-
 "SORULARINIZA ÇÖZÜM BULUN.",
-
 "GAMEHAVOX DESTEK MERKEZİNE HOŞ GELDİNİZ."
-
 ];
 
 let phraseIndex=0;
