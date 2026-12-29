@@ -69,5 +69,18 @@ Giriş bağlantısı gönder
 <p>GAMEHAVOX bağımsız bir platformdur.</p>
 <p><a href="index.html">← Ana sayfaya dön</a></p>
 </div>
+<script>
+const email = document.getElementById("email");
+const login = document.getElementById("login");
+const message = document.getElementById("message");
+
+email.addEventListener("input", () => {
+  login.disabled = !email.value || !email.checkValidity();
+});
+
+login.addEventListener("click", () => {
+  message.textContent = "Demo: Giriş işlemi test edildi.";
+});
+</script>
 </body>
 </html>
