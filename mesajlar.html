@@ -1,0 +1,1958 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100719">
+<title>Mesajlaşma Merkezi | GAMEHAVOX</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{
+--purple:#b64cff;
+--neon:#ce80ff;
+--gold:#ffd078;
+--sync:2.2s;
+--message-speed:1.2s;
+}
+
+body{
+margin:0;
+min-height:100vh;
+color:#f4e9ff;
+font-family:Arial,sans-serif;
+background:
+radial-gradient(ellipse at 0% 25%,#45116b88,transparent 45%),
+radial-gradient(ellipse at 100% 75%,#54148988,transparent 45%),
+#090610;
+}
+
+button,input{font:inherit}
+button{cursor:pointer;color:white}
+[hidden]{display:none!important}
+
+/* UST MENU */
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:18px 12px;
+border-bottom:1px solid #7434a4;
+background:#10091d;
+}
+
+.brand{text-align:center}
+
+.brand h1{
+margin:0;
+font-size:clamp(20px,5vw,36px);
+font-weight:900;
+font-style:italic;
+background:linear-gradient(
+110deg,#fff,#b9a8d4,#fff,#ba36ff
+);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.brand small{
+font-size:9px;
+letter-spacing:2px;
+color:#c4afd9;
+}
+
+.icon-btn{
+position:relative;
+padding:12px;
+border:1px solid #9148c7;
+border-radius:12px;
+background:#1e102e;
+color:white;
+text-decoration:none;
+}
+
+/* SAG UST ALTIN MESAJ ZARFI */
+
+.header-notification{
+width:49px;
+height:49px;
+padding:6px;
+display:grid;
+place-items:center;
+}
+
+.header-mail{
+display:inline-block;
+width:35px;
+height:32px;
+transform-origin:50% 10%;
+}
+
+.header-mail svg{
+display:block;
+width:100%;
+height:100%;
+}
+
+.header-count{
+position:absolute;
+right:-7px;
+top:-8px;
+min-width:23px;
+height:23px;
+padding:0 5px;
+display:grid;
+place-items:center;
+border:1px solid #ce80ff;
+border-radius:50%;
+background:radial-gradient(
+circle,#7132b3,#32134e
+);
+color:#ffd078;
+font-size:12px;
+font-weight:900;
+font-style:italic;
+z-index:5;
+}
+
+main{
+max-width:1000px;
+margin:auto;
+padding:14px;
+}
+
+/* PREMIUM MESAJ MERKEZI */
+
+.hero{
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:30px 12px 20px;
+border:1px solid #b14ef4;
+border-radius:22px;
+background:radial-gradient(
+ellipse at top,#451467,#150c24 65%,#0e0819
+);
+box-shadow:
+0 0 22px #a126ff44,
+inset 0 -3px 16px #a126ff44;
+}
+
+.logo-circle{
+position:relative;
+width:140px;
+height:140px;
+margin:25px auto 42px;
+border:2px solid #ce80ff;
+border-radius:50%;
+background:#11091d;
+box-shadow:0 0 12px #8958bc;
+}
+
+.logo-circle img{
+width:100%;
+height:100%;
+object-fit:contain;
+border-radius:50%;
+}
+
+.wave{
+position:absolute;
+inset:0;
+border:2px solid #b64cff;
+border-radius:50%;
+opacity:0;
+pointer-events:none;
+}
+
+/* 3D METALIK ALTIN ZARFLAR */
+
+.mail{
+position:absolute;
+right:-25px;
+bottom:-19px;
+width:76px;
+height:65px;
+transform-origin:50% 10%;
+filter:drop-shadow(0 3px 4px #0008);
+}
+
+.mail svg{
+width:100%;
+height:100%;
+overflow:visible;
+}
+
+.small-mail{
+display:inline-block;
+width:35px;
+height:30px;
+transform-origin:50% 10%;
+}
+
+.small-mail svg{
+width:100%;
+height:100%;
+}
+
+/* CIFT ENERJI HALKASI */
+
+.counter{
+position:absolute;
+right:-12px;
+top:-12px;
+min-width:43px;
+height:43px;
+padding:0 5px;
+display:grid;
+place-items:center;
+border:1px solid #ce80ff;
+border-radius:50%;
+background:radial-gradient(
+circle,#39165c,#13091f
+);
+color:#ffd078;
+font-size:26px;
+font-weight:900;
+font-style:italic;
+z-index:5;
+}
+
+.counter::before,
+.counter::after{
+content:"";
+position:absolute;
+border:2px solid transparent;
+border-radius:50%;
+pointer-events:none;
+}
+
+.counter::before{
+inset:-6px;
+border-top-color:#e1b4ff;
+border-bottom-color:#a32aff;
+}
+
+.counter::after{
+inset:-11px;
+border-width:1px;
+border-right-color:#ce80ff;
+border-top-color:#a32aff;
+}
+
+.hero h2{
+font-size:clamp(20px,5vw,32px);
+font-weight:900;
+font-style:italic;
+margin:12px 0 6px;
+}
+
+.subtitle{
+font-size:9px;
+letter-spacing:2px;
+color:#ba94d8;
+}
+
+/* SPORTIF IMLECSIZ HAREKETLI YAZI */
+
+.ticker{
+min-height:76px;
+display:grid;
+place-items:center;
+font-family:"Arial Black","Trebuchet MS",Arial,sans-serif;
+font-size:clamp(13px,3.6vw,18px);
+font-weight:900;
+font-style:italic;
+letter-spacing:1.5px;
+line-height:1.7;
+color:#ce80ff;
+padding:10px 5px;
+}
+
+.neon-line{
+height:2px;
+background:linear-gradient(
+90deg,
+transparent,
+#7734ac,
+#d69aff,
+#7734ac,
+transparent
+);
+}
+
+/* UC ALTIN ZARF TEK SENKRONIZASYON */
+
+body.ringing .mail,
+body.ringing .small-mail,
+body.ringing .header-mail{
+animation:
+ring var(--sync) linear infinite,
+shine var(--sync) linear infinite;
+}
+
+body.ringing .logo-circle,
+body.ringing .header-notification{
+animation:purpleGlow var(--sync) linear infinite;
+}
+
+body.ringing .header-count,
+body.ringing .counter{
+animation:counterGlow var(--sync) linear infinite;
+}
+
+body.ringing .counter::before{
+animation:spin var(--sync) linear infinite;
+}
+
+body.ringing .counter::after{
+animation:reverseSpin var(--sync) linear infinite;
+}
+
+body.ringing .wave{
+animation:wave var(--sync) ease-out infinite;
+}
+
+body.ringing .wave.second{
+animation-delay:1.1s;
+}
+
+body.ringing .ticker{
+animation:textGlow var(--sync) linear infinite;
+}
+
+body.ringing .mail-light{
+animation:dotPulse var(--message-speed) ease-in-out infinite;
+}
+
+@keyframes ring{
+0%,50%,100%{
+transform:rotate(0);
+}
+10%,30%{
+transform:rotate(15deg);
+}
+20%,40%{
+transform:rotate(-15deg);
+}
+}
+
+@keyframes shine{
+0%,50%,100%{
+filter:drop-shadow(0 3px 4px #0008);
+}
+15%,35%{
+filter:
+brightness(1.15)
+drop-shadow(0 0 8px #ffcc66);
+}
+}
+
+@keyframes purpleGlow{
+0%,50%,100%{
+box-shadow:0 0 6px #8c30df;
+}
+15%,35%{
+box-shadow:
+0 0 18px #ce80ff,
+0 0 30px #a32aff;
+}
+}
+
+@keyframes counterGlow{
+0%,50%,100%{
+transform:scale(1);
+box-shadow:0 0 6px #8c30df;
+}
+15%,35%{
+transform:scale(1.12);
+color:#fff0bd;
+text-shadow:0 0 12px #ffd078;
+box-shadow:
+0 0 18px #ce80ff,
+0 0 30px #a32aff;
+}
+}
+
+@keyframes spin{
+0%{transform:rotate(0)}
+50%{transform:rotate(540deg)}
+100%{transform:rotate(720deg)}
+}
+
+@keyframes reverseSpin{
+0%{transform:rotate(0)}
+50%,100%{transform:rotate(-360deg)}
+}
+
+@keyframes wave{
+0%{
+opacity:.7;
+transform:scale(1);
+}
+60%,100%{
+opacity:0;
+transform:scale(1.6);
+}
+}
+
+@keyframes textGlow{
+0%,50%,100%{
+color:#b67ce2;
+text-shadow:0 0 4px #8c30df;
+}
+15%,35%{
+color:#eed6ff;
+text-shadow:
+0 0 8px #ce80ff,
+0 0 18px #a32aff;
+}
+}
+
+@keyframes dotPulse{
+0%,100%{
+opacity:.4;
+}
+50%{
+opacity:1;
+filter:drop-shadow(0 0 5px #ce80ff);
+}
+}
+
+/* ISTATISTIK KUTULARI */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+margin:16px 0;
+}
+
+.stat{
+text-align:center;
+padding:14px 4px;
+border:1px solid #9844d1;
+border-radius:14px;
+background:linear-gradient(
+145deg,#25133b,#120b20
+);
+box-shadow:inset 0 -2px 8px #9a36e333;
+}
+
+.stat.gold{
+border-color:#ffd078;
+color:#ffd078;
+}
+
+.stat-icon{
+height:35px;
+display:grid;
+place-items:center;
+font-size:26px;
+color:#ce80ff;
+}
+
+.stat strong{
+display:block;
+font-size:26px;
+margin:6px 0;
+}
+
+.stat small{
+font-size:11px;
+color:#d5c1e6;
+}
+
+body.ringing .stat.gold{
+animation:goldGlow var(--sync) infinite;
+}
+
+body.ringing .stat.gold strong{
+animation:goldNumber var(--sync) infinite;
+}
+
+@keyframes goldGlow{
+0%,50%,100%{
+box-shadow:0 0 4px #ffd07844;
+}
+15%,35%{
+box-shadow:
+0 0 15px #ffd07888,
+inset 0 0 12px #ffd07822;
+}
+}
+
+@keyframes goldNumber{
+0%,50%,100%{
+color:#ffd078;
+}
+15%,35%{
+color:#fff0bd;
+text-shadow:0 0 12px #ffd078;
+}
+}
+
+/* ALTIN GUVENLIK UYARISI */
+
+.security{
+border:1px solid #ffc65c;
+border-radius:14px;
+background:linear-gradient(
+125deg,#352314,#21132f 65%
+);
+padding:14px;
+color:#ffd078;
+box-shadow:0 0 8px #ffd07822;
+}
+
+.security strong{
+font-size:12px;
+letter-spacing:1px;
+}
+
+.security p{
+font-size:12px;
+line-height:1.6;
+color:#e3d1e9;
+margin:8px 0 0;
+}
+
+/* ARAMA VE FILTRELER */
+
+.search{
+width:100%;
+margin:16px 0 10px;
+padding:14px;
+border:1px solid #7944a9;
+border-radius:12px;
+background:#1d112d;
+color:white;
+outline:none;
+}
+
+.search:focus{
+border-color:#ce80ff;
+box-shadow:0 0 10px #a32aff44;
+}
+
+.filters{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding:5px 0;
+}
+
+.filter{
+white-space:nowrap;
+padding:11px 14px;
+border:1px solid #7138a2;
+border-radius:11px;
+background:#20112f;
+font-size:12px;
+}
+
+.filter.active{
+background:linear-gradient(
+135deg,#7132b3,#a829d5
+);
+border-color:#dc88ff;
+box-shadow:0 0 12px #b64cff66;
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:20px 0 12px;
+font-size:13px;
+font-weight:bold;
+letter-spacing:1px;
+color:#d5b9ec;
+}
+
+/* PREMIUM SOHBET KARTLARI */
+
+.card{
+width:100%;
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px 10px;
+margin-bottom:10px;
+border:1px solid #7844a4;
+border-radius:15px;
+background:linear-gradient(
+120deg,#25133b,#110b1c
+);
+text-align:left;
+}
+
+.card.unread{
+border-color:#ce80ff;
+animation:messageGlow var(--message-speed) ease-in-out infinite;
+}
+
+.avatar{
+position:relative;
+flex-shrink:0;
+width:49px;
+height:49px;
+display:grid;
+place-items:center;
+border:1px solid #b64cff;
+border-radius:50%;
+background:linear-gradient(
+145deg,#552a79,#1d112d
+);
+color:#ead3ff;
+font-size:27px;
+}
+
+.status-dot{
+position:absolute;
+bottom:0;
+right:0;
+width:12px;
+height:12px;
+border:2px solid #140b23;
+border-radius:50%;
+background:#777;
+}
+
+.status-dot.online{
+background:#64e7a5;
+box-shadow:0 0 6px #64e7a5;
+}
+
+.info{
+flex:1;
+min-width:0;
+}
+
+.info strong{
+font-size:14px;
+color:#f4e9ff;
+}
+
+.info p{
+margin:6px 0;
+font-size:12px;
+color:#c7b5d8;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.info small{
+font-size:10px;
+color:#b79bcc;
+}
+
+.dot{
+display:inline-block;
+width:8px;
+height:8px;
+margin-left:6px;
+border-radius:50%;
+background:#ce80ff;
+animation:notificationPulse var(--message-speed) infinite;
+}
+
+.message-count{
+min-width:26px;
+padding:6px;
+border:1px solid #ce80ff;
+border-radius:50%;
+background:#7e2cb7;
+text-align:center;
+font-size:12px;
+font-weight:bold;
+animation:messageGlow var(--message-speed) infinite;
+}
+
+@keyframes notificationPulse{
+0%,100%{
+opacity:.4;
+box-shadow:0 0 3px #a32aff;
+}
+50%{
+opacity:1;
+box-shadow:
+0 0 8px #ce80ff,
+0 0 18px #a32aff;
+}
+}
+
+@keyframes messageGlow{
+0%,100%{
+border-color:#7138a2;
+box-shadow:0 0 4px #a32aff44;
+}
+50%{
+border-color:#d9a3ff;
+box-shadow:
+0 0 12px #b64cff88,
+0 0 22px #a32aff44;
+}
+}
+
+/* SOHBET EKRANI */
+
+.chat{
+overflow:hidden;
+border:1px solid #b64cff;
+border-radius:17px;
+background:#140b23;
+}
+
+.chat-header{
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px;
+border-bottom:1px solid #7944a9;
+background:linear-gradient(
+120deg,#32174c,#1a102b
+);
+}
+
+.chat-header strong{
+font-size:15px;
+}
+
+.chat-header small{
+display:block;
+font-size:10px;
+color:#bda4d4;
+margin-top:5px;
+}
+
+.back{
+padding:8px 13px;
+border:1px solid #a854dc;
+border-radius:10px;
+background:#25133b;
+font-size:22px;
+}
+
+.bubbles{
+display:flex;
+flex-direction:column;
+gap:12px;
+min-height:260px;
+max-height:400px;
+overflow-y:auto;
+padding:16px 12px;
+}
+
+.bubble{
+align-self:flex-start;
+max-width:85%;
+padding:12px;
+border:1px solid #75439b;
+border-radius:14px 14px 14px 3px;
+background:#2b193f;
+font-size:13px;
+line-height:1.5;
+overflow-wrap:anywhere;
+}
+
+.bubble.mine{
+align-self:flex-end;
+border-color:#a854dc;
+border-radius:14px 14px 3px 14px;
+background:linear-gradient(
+135deg,#653094,#3a195b
+);
+}
+
+.bubble small{
+display:block;
+text-align:right;
+font-size:9px;
+color:#c7a9df;
+margin-top:6px;
+}
+
+.send-form{
+display:flex;
+align-items:center;
+gap:8px;
+padding:12px;
+border-top:1px solid #7944a9;
+}
+
+.send-form input{
+flex:1;
+min-width:0;
+padding:13px;
+border:1px solid #7944a9;
+border-radius:12px;
+background:#21132f;
+color:white;
+outline:none;
+}
+
+.send-btn{
+padding:13px 16px;
+border:1px solid #ce80ff;
+border-radius:12px;
+background:linear-gradient(
+145deg,#7132b3,#a829d5
+);
+box-shadow:0 0 10px #a32aff44;
+font-size:18px;
+}
+
+.empty{
+text-align:center;
+padding:30px 12px;
+border:1px dashed #7944a9;
+border-radius:14px;
+color:#c7a9df;
+font-size:13px;
+}
+
+/* ALT ISLEM BUTONLARI */
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:18px;
+}
+
+.action{
+padding:13px 7px;
+border:1px solid #a854dc;
+border-radius:12px;
+background:linear-gradient(
+145deg,#3b175d,#1a102b
+);
+font-size:12px;
+font-weight:bold;
+}
+
+.demo{
+font-size:10px;
+text-align:center;
+letter-spacing:1px;
+color:#b69bc9;
+margin:14px 0;
+}
+
+/* ALT LOGO */
+
+footer{
+text-align:center;
+padding:24px 10px;
+border-top:1px solid #7337a1;
+background:radial-gradient(
+ellipse at bottom,#401166,transparent 75%
+);
+}
+
+footer img{
+width:65px;
+height:65px;
+object-fit:contain;
+border-radius:50%;
+}
+
+footer h2{
+font-weight:900;
+font-style:italic;
+color:#dcb5ff;
+margin:8px 0;
+}
+
+footer p{
+font-size:10px;
+letter-spacing:2px;
+color:#bba2cf;
+}
+
+#toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+max-width:90%;
+width:max-content;
+padding:13px 18px;
+border:1px solid #ce77ff;
+border-radius:12px;
+background:#32174c;
+box-shadow:0 0 20px #b22aff55;
+font-size:13px;
+z-index:20;
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- OZEL 3D METALIK ALTIN ZARF -->
+
+<svg width="0" height="0"
+style="position:absolute"
+aria-hidden="true">
+
+<defs>
+
+<linearGradient id="gold"
+x1="0" y1="0" x2=".8" y2="1">
+
+<stop stop-color="#fff2b6"/>
+<stop offset=".25" stop-color="#e6b553"/>
+<stop offset=".55" stop-color="#a46b20"/>
+<stop offset=".8" stop-color="#ffdc85"/>
+<stop offset="1" stop-color="#b17a29"/>
+
+</linearGradient>
+
+<linearGradient id="flap"
+x2=".3" y2="1">
+
+<stop stop-color="#fff4c4"/>
+<stop offset=".5" stop-color="#e7b44d"/>
+<stop offset="1" stop-color="#99601c"/>
+
+</linearGradient>
+
+<linearGradient id="edge"
+x2="0" y2="1">
+
+<stop stop-color="#fff4cd"/>
+<stop offset="1" stop-color="#8a5117"/>
+
+</linearGradient>
+
+<symbol id="goldEnvelope"
+viewBox="0 0 100 85">
+
+<rect
+x="9" y="20"
+width="84" height="59"
+rx="10"
+fill="#674015"/>
+
+<rect
+x="6" y="15"
+width="84" height="59"
+rx="9"
+fill="url(#gold)"
+stroke="url(#edge)"
+stroke-width="2"/>
+
+<path
+d="M9 69 L47 40 L87 69"
+fill="none"
+stroke="#8e5c23"
+stroke-width="2"/>
+
+<path
+d="M9 20 L42 48 Q48 54 54 48 L87 20 Q87 16 81 16 H15 Q9 16 9 20"
+fill="url(#flap)"
+stroke="#ffe7a0"
+stroke-width="1.5"/>
+
+<path
+d="M15 19 H78"
+stroke="#fff8d9"
+stroke-width="2"
+stroke-linecap="round"/>
+
+</symbol>
+
+</defs>
+</svg>
+
+<!-- UST MENU -->
+
+<header>
+
+<a href="panel.html"
+class="icon-btn"
+aria-label="Panele dön">
+
+☰
+
+</a>
+
+<div class="brand">
+
+<h1>♛ GAMEHAVOX</h1>
+
+<small>MLBB HESAP PAZARYERİ</small>
+
+</div>
+
+<!-- SAG UST METALIK ALTIN MESAJ -->
+
+<button
+class="icon-btn header-notification"
+onclick="showUnread()"
+aria-label="Okunmamış mesajları göster">
+
+<span class="header-mail">
+
+<svg viewBox="0 0 100 85"
+aria-hidden="true">
+
+<use href="#goldEnvelope"/>
+
+</svg>
+
+</span>
+
+<span
+class="header-count"
+id="headerCount">2</span>
+
+</button>
+
+</header>
+
+<main>
+
+<!-- ANA MESAJ MERKEZI -->
+
+<section class="hero">
+
+<div class="logo-circle">
+
+<div class="wave"></div>
+
+<div class="wave second"></div>
+
+<img
+src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<div class="counter"
+id="counter">2</div>
+
+<div class="mail">
+
+<svg viewBox="0 0 100 85"
+aria-hidden="true">
+
+<use href="#goldEnvelope"/>
+
+<g class="mail-light"
+id="mailLight">
+
+<circle
+cx="87" cy="14" r="10"
+fill="#a32aff"
+stroke="#e5b7ff"
+stroke-width="2"/>
+
+<path
+d="M84 14h6M87 11v6"
+stroke="white"
+stroke-width="1.5"
+stroke-linecap="round"/>
+
+</g>
+
+</svg>
+
+</div>
+
+</div>
+
+<h2>MESAJLAŞMA MERKEZİ</h2>
+
+<div class="subtitle">
+
+— PREMIUM MESSAGE CENTER —
+
+</div>
+
+<div class="ticker"
+id="ticker">
+
+2 OKUNMAMIŞ MESAJINIZ VAR.
+
+</div>
+
+<div class="neon-line"></div>
+
+</section>
+
+<p class="demo">
+
+GAMEHAVOX • DEMO MESAJLAŞMA SİSTEMİ
+
+</p>
+
+<!-- MESAJ ISTATISTIKLERI -->
+
+<section class="stats">
+
+<div class="stat gold">
+
+<div class="stat-icon">
+
+<span class="small-mail">
+
+<svg viewBox="0 0 100 85"
+aria-hidden="true">
+
+<use href="#goldEnvelope"/>
+
+</svg>
+
+</span>
+
+</div>
+
+<strong id="unreadCount">2</strong>
+
+<small>Okunmamış</small>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-icon">▤</div>
+
+<strong id="chatCount">3</strong>
+
+<small>Sohbetler</small>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-icon"
+style="color:#64e7a5">●</div>
+
+<strong id="onlineCount">2</strong>
+
+<small>Çevrimiçi</small>
+
+</div>
+
+</section>
+
+<!-- GUVENLIK UYARISI -->
+
+<section class="security">
+
+<strong>⚠ GÜVENLİ MESAJLAŞMA</strong>
+
+<p>
+
+Şifrenizi, doğrulama kodlarınızı ve kişisel hesap bilgilerinizi kimseyle paylaşmayın.
+
+</p>
+
+</section>
+
+<!-- ARAMA -->
+
+<input
+class="search"
+id="search"
+type="search"
+placeholder="⌕ Sohbetlerde ara..."
+aria-label="Sohbetlerde ara">
+
+<!-- FILTRELER -->
+
+<nav class="filters">
+
+<button
+class="filter active"
+data-filter="all">
+
+▦ Tümü
+
+</button>
+
+<button
+class="filter"
+data-filter="unread">
+
+✉ Okunmamış
+
+</button>
+
+<button
+class="filter"
+data-filter="online">
+
+● Çevrimiçi
+
+</button>
+
+</nav>
+
+<div class="section-title"
+id="sectionTitle">
+
+<span>SOHBETLER</span>
+
+<span id="listCount"></span>
+
+</div>
+
+<div id="chatList"></div>
+
+<!-- SOHBET EKRANI -->
+
+<section class="chat"
+id="chat"
+hidden>
+
+<div class="chat-header">
+
+<button
+class="back"
+onclick="closeChat()"
+aria-label="Sohbetlere dön">
+
+‹
+
+</button>
+
+<div class="avatar"
+id="chatAvatar">♞</div>
+
+<div>
+
+<strong id="chatName"></strong>
+
+<small id="chatStatus"></small>
+
+</div>
+
+</div>
+
+<div class="bubbles"
+id="bubbles"></div>
+
+<form class="send-form"
+id="sendForm">
+
+<input
+id="messageInput"
+placeholder="Örnek mesaj yaz..."
+maxlength="300"
+autocomplete="off"
+aria-label="Örnek mesaj">
+
+<button
+class="send-btn"
+aria-label="Demo mesaj gönder">
+
+➤
+
+</button>
+
+</form>
+
+</section>
+
+<!-- ALT BUTONLAR -->
+
+<div class="actions">
+
+<button
+class="action"
+onclick="readAll()">
+
+✓ Tümünü Okundu İşaretle
+
+</button>
+
+<button
+class="action"
+onclick="addDemoMessage()">
+
+✉ Yeni Demo Mesajı
+
+</button>
+
+</div>
+
+<p class="demo">
+
+Mesajlar ve kullanıcılar temsilidir. Gerçek mesaj gönderilmez.
+
+</p>
+
+</main>
+
+<!-- ALT LOGO -->
+
+<footer>
+
+<img
+src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<h2>GAMEHAVOX</h2>
+
+<p>MLBB HESAP PAZARYERİ</p>
+
+<p>DEMO SÜRÜMÜ</p>
+
+</footer>
+
+<div id="toast"
+role="status"
+hidden></div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+/* ORNEK DEMO KULLANICILARI */
+
+const users=[
+
+{
+id:1,
+name:"ShadowLegend",
+icon:"♞",
+online:true,
+unread:1,
+history:[
+{
+text:"Merhaba, örnek ilanınız hakkında bilgi alabilir miyim?",
+mine:false,
+time:"22:45"
+}
+]
+},
+
+{
+id:2,
+name:"MysticHunter",
+icon:"♜",
+online:true,
+unread:1,
+history:[
+{
+text:"İlan hâlâ güncel mi?",
+mine:false,
+time:"22:30"
+}
+]
+},
+
+{
+id:3,
+name:"NightFalcon",
+icon:"♛",
+online:false,
+unread:0,
+history:[
+{
+text:"Teşekkür ederim.",
+mine:false,
+time:"21:15"
+}
+]
+}
+
+];
+
+let currentFilter="all";
+
+let selected=null;
+
+let typingTimer;
+
+let toastTimer;
+
+let phraseIndex=0;
+
+let letterIndex=0;
+
+/* OTOMATIK MESAJ SAYACLARI */
+
+function unreadTotal(){
+
+return users.reduce(
+
+(total,user)=>total+user.unread,
+
+0
+
+);
+
+}
+
+/* UC ZARF VE SAYACLAR */
+
+function updateCounters(){
+
+const count=unreadTotal();
+
+const label=count>99?"99+":count;
+
+$("counter").textContent=label;
+
+$("headerCount").textContent=label;
+
+$("counter").hidden=count===0;
+
+$("headerCount").hidden=count===0;
+
+$("mailLight").style.display=
+
+count?"":"none";
+
+$("unreadCount").textContent=count;
+
+$("chatCount").textContent=users.length;
+
+$("onlineCount").textContent=
+
+users.filter(u=>u.online).length;
+
+document.body.classList.toggle(
+
+"ringing",
+
+count>0
+
+);
+
+}
+
+/* IMLECSIZ HAREKETLI YAZI */
+
+function typeMessage(){
+
+const count=unreadTotal();
+
+const phrases=count?[
+
+count+" OKUNMAMIŞ MESAJINIZ VAR.",
+
+"YENİ MESAJLARINIZI GÖRÜNTÜLEYİN.",
+
+"TÜM SOHBETLERİNİZ TEK BİR YERDE."
+
+]:[
+
+"TÜM MESAJLARINIZ GÜNCEL.",
+
+"ŞU ANDA YENİ MESAJINIZ YOK."
+
+];
+
+if(
+
+matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches
+
+){
+
+$("ticker").textContent=phrases[0];
+
+return;
+
+}
+
+phraseIndex%=phrases.length;
+
+const text=phrases[phraseIndex];
+
+$("ticker").textContent=
+
+text.slice(0,letterIndex);
+
+if(letterIndex<text.length){
+
+letterIndex++;
+
+typingTimer=setTimeout(
+
+typeMessage,
+
+135
+
+);
+
+}else{
+
+phraseIndex=
+
+(phraseIndex+1)%phrases.length;
+
+letterIndex=0;
+
+typingTimer=setTimeout(
+
+typeMessage,
+
+4800
+
+);
+
+}
+
+}
+
+function restartTyping(){
+
+clearTimeout(typingTimer);
+
+phraseIndex=0;
+
+letterIndex=0;
+
+typeMessage();
+
+}
+
+/* SOHBET LISTESI */
+
+function renderList(){
+
+const search=$("search").value
+
+.toLocaleLowerCase("tr");
+
+const list=users.filter(user=>{
+
+if(
+
+currentFilter==="unread"
+
+&&!user.unread
+
+)return false;
+
+if(
+
+currentFilter==="online"
+
+&&!user.online
+
+)return false;
+
+return user.name
+
+.toLocaleLowerCase("tr")
+
+.includes(search);
+
+});
+
+list.sort(
+
+(a,b)=>b.unread-a.unread
+
+);
+
+$("listCount").textContent=
+
+list.length+" sohbet";
+
+$("chatList").replaceChildren();
+
+if(!list.length){
+
+const empty=document.createElement("div");
+
+empty.className="empty";
+
+empty.textContent=
+
+currentFilter==="unread"
+
+?"Okunmamış mesajınız bulunmuyor."
+
+:"Gösterilecek sohbet bulunamadı.";
+
+$("chatList").appendChild(empty);
+
+return;
+
+}
+
+list.forEach(user=>{
+
+const card=document.createElement("button");
+
+card.className=
+
+"card"+(user.unread?" unread":"");
+
+const avatar=document.createElement("div");
+
+avatar.className="avatar";
+
+avatar.textContent=user.icon;
+
+const status=document.createElement("span");
+
+status.className=
+
+"status-dot"+(user.online?" online":"");
+
+avatar.appendChild(status);
+
+const info=document.createElement("div");
+
+info.className="info";
+
+const name=document.createElement("strong");
+
+name.textContent=user.name;
+
+if(user.unread){
+
+const dot=document.createElement("span");
+
+dot.className="dot";
+
+name.appendChild(dot);
+
+}
+
+const preview=document.createElement("p");
+
+preview.textContent=
+
+user.history[user.history.length-1].text;
+
+const online=document.createElement("small");
+
+online.textContent=
+
+user.online?"Çevrimiçi":"Çevrimdışı";
+
+info.append(name,preview,online);
+
+card.append(avatar,info);
+
+if(user.unread){
+
+const number=document.createElement("span");
+
+number.className="message-count";
+
+number.textContent=user.unread;
+
+card.appendChild(number);
+
+}
+
+card.onclick=()=>openChat(user.id);
+
+$("chatList").appendChild(card);
+
+});
+
+}
+
+/* SOHBET ACMA */
+
+function openChat(id){
+
+selected=users.find(user=>user.id===id);
+
+if(!selected)return;
+
+selected.unread=0;
+
+$("chatName").textContent=selected.name;
+
+$("chatAvatar").textContent=selected.icon;
+
+$("chatStatus").textContent=
+
+selected.online?"● Çevrimiçi":"Çevrimdışı";
+
+$("chatList").hidden=true;
+
+$("chat").hidden=false;
+
+$("messageInput").value="";
+
+renderChat();
+
+refresh();
+
+$("chat").scrollIntoView({
+
+behavior:matchMedia(
+
+"(prefers-reduced-motion: reduce)"
+
+).matches?"auto":"smooth",
+
+block:"start"
+
+});
+
+}
+
+function closeChat(){
+
+selected=null;
+
+$("chat").hidden=true;
+
+$("chatList").hidden=false;
+
+$("messageInput").value="";
+
+renderList();
+
+}
+
+/* SAG UST MESAJ ZARFI */
+
+function showUnread(){
+
+$("search").value="";
+
+setFilter("unread");
+
+$("sectionTitle").scrollIntoView({
+
+behavior:matchMedia(
+
+"(prefers-reduced-motion: reduce)"
+
+).matches?"auto":"smooth",
+
+block:"start"
+
+});
+
+}
+
+/* FILTRE SISTEMI */
+
+function setFilter(filter){
+
+currentFilter=filter;
+
+document.querySelectorAll(".filter")
+
+.forEach(button=>{
+
+button.classList.toggle(
+
+"active",
+
+button.dataset.filter===filter
+
+);
+
+});
+
+closeChat();
+
+}
+
+document.querySelectorAll(".filter")
+
+.forEach(button=>{
+
+button.onclick=()=>{
+
+setFilter(button.dataset.filter);
+
+};
+
+});
+
+$("search").oninput=()=>{
+
+closeChat();
+
+};
+
+/* MESAJ BALONLARI */
+
+function renderChat(){
+
+if(!selected)return;
+
+$("bubbles").replaceChildren();
+
+selected.history.forEach(message=>{
+
+const bubble=document.createElement("div");
+
+bubble.className=
+
+"bubble"+(message.mine?" mine":"");
+
+const text=document.createElement("div");
+
+text.textContent=message.text;
+
+const time=document.createElement("small");
+
+time.textContent=
+
+message.time+
+
+(message.mine?" · Demo ✓":"");
+
+bubble.append(text,time);
+
+$("bubbles").appendChild(bubble);
+
+});
+
+$("bubbles").scrollTop=
+
+$("bubbles").scrollHeight;
+
+}
+
+function getTime(){
+
+return new Date().toLocaleTimeString(
+
+"tr-TR",
+
+{
+hour:"2-digit",
+minute:"2-digit"
+}
+
+);
+
+}
+
+/* DEMO MESAJ GONDERME */
+
+$("sendForm").onsubmit=event=>{
+
+event.preventDefault();
+
+const text=$("messageInput").value.trim();
+
+if(!text||!selected)return;
+
+selected.history.push({
+
+text:text,
+
+mine:true,
+
+time:getTime()
+
+});
+
+$("messageInput").value="";
+
+renderChat();
+
+renderList();
+
+};
+
+/* YENI DEMO MESAJI */
+
+function addDemoMessage(){
+
+const user=users[0];
+
+user.history.push({
+
+text:"Merhaba! Bu yeni bir örnek demo mesajıdır.",
+
+mine:false,
+
+time:getTime()
+
+});
+
+if(selected&&selected.id===user.id){
+
+renderChat();
+
+}else{
+
+user.unread++;
+
+$("search").value="";
+
+setFilter("all");
+
+}
+
+refresh();
+
+toast("✉ Yeni demo mesajınız var.");
+
+}
+
+/* TUM MESAJLARI OKUNDU ISARETLE */
+
+function readAll(){
+
+users.forEach(user=>user.unread=0);
+
+refresh();
+
+toast("Tüm mesajlar okundu.");
+
+}
+
+/* ALT BILDIRIM MESAJI */
+
+function toast(text){
+
+$("toast").textContent=text;
+
+$("toast").hidden=false;
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+
+$("toast").hidden=true;
+
+},2500);
+
+}
+
+/* OTOMATIK GUNCELLEME */
+
+function refresh(){
+
+updateCounters();
+
+renderList();
+
+restartTyping();
+
+}
+
+refresh();
+
+</script>
+
+</body>
+</html>
