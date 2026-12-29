@@ -3,183 +3,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Üye Paneli | GAMEHAVOX</title>
+<title>GAMEHAVOX | Üye Paneli</title>
+
 <style>
 *{box-sizing:border-box}
+
+:root{
+--purple:#c76aff;
+--logo:url('gamehavox_yeni_kare_logo-1.png');
+}
+
 body{
 margin:0;
-color:#fff;
-font-family:system-ui,sans-serif;
-background:#090810;
 min-height:100vh;
+font-family:system-ui,sans-serif;
+color:#fff;
+background:
+radial-gradient(ellipse at top right,#39115b,transparent 45%),
+radial-gradient(ellipse at bottom left,#460d79,transparent 40%),
+#09060f;
 }
-body:before{
-content:"GAMEHAVOX";
+
+body::before{
+content:"";
 position:fixed;
-top:45%;
-left:50%;
-transform:translate(-50%,-50%) rotate(-25deg);
-font-size:14vw;
-font-weight:900;
-color:#a66aff;
-opacity:.045;
+inset:0;
+background:var(--logo) center/cover no-repeat;
+opacity:.12;
 pointer-events:none;
+z-index:-1;
 }
+
 header{
-padding:24px;
-text-align:center;
-background:#151021;
-border-bottom:1px solid #6235a5;
-}
-h1{
-color:#c29aff;
-letter-spacing:3px;
-margin:0;
-text-shadow:0 0 22px #8c45ff;
-}
-main{
-max-width:1000px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px 12px;
+max-width:850px;
 margin:auto;
-padding:20px;
 }
-.panel{
-background:linear-gradient(135deg,#201331,#100d19);
-border:1px solid #563580;
-border-radius:20px;
-padding:24px;
-margin-bottom:20px;
-box-shadow:0 0 25px #7025ff18;
+
+.brand{
+display:flex;
+align-items:center;
+gap:8px;
 }
-.avatar{
-width:80px;
-height:80px;
-margin:auto;
-border-radius:50%;
-display:grid;
-place-items:center;
-font-size:36px;
-background:#281742;
-border:2px solid #ad75ff;
-box-shadow:0 0 25px #874cff66;
-}
-.profile{text-align:center}
-p{color:#aaa1bb}
-.status{
-color:#c69aff;
-font-size:13px;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-.item{
-background:#171122;
-border:1px solid #493168;
-border-radius:15px;
-padding:22px 10px;
-text-align:center;
-}
-.number{
-font-size:30px;
-font-weight:bold;
-color:#bc8aff;
-}
-button,a.btn{
-display:block;
-width:100%;
-padding:16px;
-margin-top:12px;
-border:1px solid #65409b;
+
+.brand img{
+width:48px;
 border-radius:12px;
-background:#20152f;
+}
+
+.brand h1{
+margin:0;
+font-size:clamp(18px,5vw,32px);
+font-style:italic;
+font-weight:900;
+background:linear-gradient(110deg,#fff,#bcb5d1,#b642ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.brand small{
+display:block;
+font-size:8px;
+letter-spacing:2px;
+color:#c3b6d4;
+}
+
+.icon-btn{
+width:40px;
+height:40px;
+border-radius:12px;
+border:1px solid #70429b;
+background:#171020;
 color:white;
-font-size:15px;
-font-weight:bold;
-text-align:center;
-text-decoration:none;
+font-size:22px;
 cursor:pointer;
 }
-.primary{
-background:linear-gradient(135deg,#7138ee,#ac65ff);
-box-shadow:0 0 20px #834aff44;
+
+main{
+width:92%;
+max-width:760px;
+margin:auto;
 }
-footer{
+
+.profile{
+display:flex;
+align-items:center;
+gap:16px;
+padding:22px 15px;
+border:1px solid #c065ff;
+border-radius:22px;
+background:linear-gradient(150deg,#20142eec,#100b1bea);
+box-shadow:inset 0 -8px 28px #8c20ff44,0 0 20px #8e20ff33;
+}
+
+.avatar{
+width:90px;
+height:90px;
+flex-shrink:0;
+border:3px solid #d47aff;
+border-radius:50%;
+object-fit:cover;
+box-shadow:0 0 20px #b13bff;
+}
+
+.profile h2{
+margin:4px 0;
+font-size:25px;
+}
+
+.profile p{
+margin:4px 0;
+color:#bdb0ca;
+font-size:13px;
+}
+
+.member{
+display:inline-block;
+margin-top:8px;
+border:1px solid #9537d4;
+border-radius:30px;
+padding:5px 12px;
+font-size:11px;
+color:#d9a1ff;
+background:#391052;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:18px 0 24px;
+}
+
+.stat{
+display:flex;
+align-items:center;
+gap:12px;
+padding:16px 12px;
+background:#151020eb;
+border:1px solid #8245ad;
+border-radius:16px;
+box-shadow:2px 3px 0 #bc48f6;
+}
+
+.stat-icon{
+font-size:30px;
+color:#d57bff;
+background:#321449;
+padding:10px;
+border-radius:13px;
+}
+
+.stat strong{
+display:block;
+font-size:27px;
+}
+
+.stat span{
+color:#bdb0ca;
+font-size:13px;
+}
+
+.menu{
+display:grid;
+gap:11px;
+}
+
+.menu button,.menu a{
+display:flex;
+align-items:center;
+width:100%;
+gap:15px;
+padding:17px 14px;
+border:1px solid #583477;
+border-radius:15px;
+background:linear-gradient(120deg,#1c1429ef,#110d19ef);
+color:white;
+text-decoration:none;
+text-align:left;
+cursor:pointer;
+font-family:inherit;
+}
+
+.menu .primary{
+border:2px solid #c85aff;
+background:linear-gradient(110deg,#35104e,#1c0c2e);
+box-shadow:0 0 20px #a82aff66,inset 0 0 15px #a82aff44;
+}
+
+.menu-icon{
+width:40px;
+flex-shrink:0;
 text-align:center;
-color:#81758f;
-padding:25px;
+font-size:31px;
+color:#d278ff;
+}
+
+.menu-text{
+flex:1;
+}
+
+.menu-text strong{
+display:block;
+font-size:17px;
+}
+
+.menu-text small{
+display:block;
 font-size:12px;
+color:#b9abc8;
+margin-top:3px;
+}
+
+.arrow{
+font-size:28px;
+}
+
+#message{
+text-align:center;
+color:#d9a1ff;
+font-size:13px;
+}
+
+footer{
+padding:22px 0 30px;
+text-align:center;
+}
+
+footer img{
+width:110px;
+border-radius:20px;
+filter:drop-shadow(0 0 15px #a938ff66);
+}
+
+footer h2{
+margin:8px 0;
+font-style:italic;
+letter-spacing:2px;
+color:#d29aff;
+}
+
+footer p{
+font-size:10px;
+letter-spacing:2px;
+color:#a99bb9;
 }
 </style>
 </head>
+
 <body>
 
 <header>
+<button class="icon-btn" onclick="demo('Menü')">☰</button>
+
+<div class="brand">
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<div>
 <h1>GAMEHAVOX</h1>
-<p>PREMIUM GAMING MARKETPLACE</p>
+<small>MLBB HESAP PAZARYERİ</small>
+</div>
+</div>
+
+<button class="icon-btn" onclick="demo('Bildirimler')">♧</button>
 </header>
 
 <main>
 
-<div class="panel profile">
-<div class="avatar">♛</div>
-<h2>Hoş Geldin, Oyuncu!</h2>
-<p>GAMEHAVOX Üye Paneli</p>
-<span class="status">◆ DEMO ÜYELİK</span>
+<section class="profile">
+<img class="avatar" src="gamehavox_yeni_kare_logo-1.png" alt="Demo profil">
+<div>
+<p>Hoş geldin,</p>
+<h2>Demo Üye</h2>
+<p>Üye Profili (Demo)</p>
+<span class="member">♛ Standart Üye</span>
 </div>
+</section>
 
-<div class="panel">
-<h3>Hesap Özeti</h3>
-<div class="grid">
-<div class="item">
-<div class="number">0</div>
-Aktif İlan
-</div>
-<div class="item">
-<div class="number">0</div>
-Satış
-</div>
-<div class="item">
-<div class="number">0</div>
-Favoriler
-</div>
-<div class="item">
-<div class="number">0 ₺</div>
-Demo Bakiye
-</div>
+<section class="stats">
+
+<div class="stat">
+<div class="stat-icon">▱</div>
+<div>
+<strong>0</strong>
+<span>İlanlarım</span>
 </div>
 </div>
 
-<div class="panel">
-<h3>Kontrol Paneli</h3>
+<div class="stat">
+<div class="stat-icon">♡</div>
+<div>
+<strong>0</strong>
+<span>Favorilerim</span>
+</div>
+</div>
 
-<button class="primary" onclick="demo()">
-＋ Yeni İlan Oluştur
+</section>
+
+<section class="menu">
+
+<button class="primary" onclick="demo('Yeni ilan')">
+<span class="menu-icon">⊞</span>
+<span class="menu-text">
+<strong>Yeni ilan oluştur</strong>
+<small>MLBB hesap ilanı ekle</small>
+</span>
+<span class="arrow">›</span>
 </button>
 
-<button onclick="demo()">📦 İlanlarım</button>
-<button onclick="demo()">♡ Favorilerim</button>
-<button onclick="demo()">💬 Mesajlarım</button>
-<button onclick="demo()">⚙ Hesap Ayarları</button>
+<button onclick="demo('İlanlarım')">
+<span class="menu-icon">▱</span>
+<span class="menu-text">
+<strong>İlanlarım</strong>
+<small>Eklediğin ilanları yönet</small>
+</span>
+<span class="arrow">›</span>
+</button>
 
-<a class="btn" href="index.html">
-← Ana Sayfaya Dön
+<button onclick="demo('Favorilerim')">
+<span class="menu-icon">♡</span>
+<span class="menu-text">
+<strong>Favorilerim</strong>
+<small>Beğendiğin ilanlara göz at</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+<button onclick="demo('Hesap ayarları')">
+<span class="menu-icon">⚙</span>
+<span class="menu-text">
+<strong>Hesap ayarları</strong>
+<small>Profil ve güvenlik ayarları</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+<a href="hesabim.html">
+<span class="menu-icon">⇥</span>
+<span class="menu-text">
+<strong>Demodan çık</strong>
+<small>Giriş ekranına geri dön</small>
+</span>
+<span class="arrow">›</span>
 </a>
 
+</section>
+
 <p id="message" role="status"></p>
-</div>
+
+<footer>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<h2>GAMEHAVOX</h2>
+<p>MLBB HESAP PAZARYERİ</p>
+<p>BAĞIMSIZ PLATFORM · DEMO</p>
+</footer>
 
 </main>
 
-<footer>
-© 2026 GAMEHAVOX<br>
-Bağımsız oyuncu platformu · Demo sürüm
-</footer>
-
 <script>
-function demo(){
+function demo(section){
 document.getElementById("message").textContent =
-"Bu özellik geliştirme aşamasındadır.";
+section + " bölümü geliştirme aşamasındadır.";
 }
 </script>
 
