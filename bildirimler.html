@@ -1,0 +1,1675 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bildirim Merkezi | GAMEHAVOX</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{
+--purple:#b64cff;
+--neon:#ce80ff;
+--gold:#ffd078;
+--sync:3s;
+}
+
+body{
+margin:0;
+min-height:100vh;
+color:white;
+font-family:Arial,sans-serif;
+background:
+radial-gradient(ellipse at 0% 25%,#45116b88,transparent 45%),
+radial-gradient(ellipse at 100% 75%,#54148988,transparent 45%),
+#090610;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:url('gamehavox_yeni_kare_logo-1.png') center/85% auto no-repeat;
+opacity:.045;
+pointer-events:none;
+z-index:-1;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer;color:white}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:18px 12px;
+border-bottom:1px solid #7434a4;
+background:#10091dcc;
+}
+
+.brand{text-align:center}
+
+.brand h1{
+font-size:clamp(20px,5vw,36px);
+font-weight:900;
+font-style:italic;
+margin:0;
+background:linear-gradient(110deg,#fff,#b9a8d4,#fff,#ba36ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.brand small{
+font-size:9px;
+letter-spacing:2px;
+color:#c4afd9;
+}
+
+.icon-btn{
+background:#1e102e;
+border:1px solid #9148c7;
+border-radius:12px;
+padding:12px;
+text-decoration:none;
+color:white;
+position:relative;
+}
+
+.header-count{
+position:absolute;
+top:-6px;
+right:-6px;
+background:#b62cff;
+border-radius:50%;
+min-width:21px;
+padding:4px;
+font-size:12px;
+text-align:center;
+}
+
+main{
+max-width:1000px;
+margin:auto;
+padding:14px;
+}
+
+/* PREMIUM HERO */
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:30px 12px 20px;
+text-align:center;
+border:1px solid #b14ef4;
+border-radius:22px;
+background:radial-gradient(ellipse at top,#451467,#150c24 65%,#0e0819);
+box-shadow:0 0 22px #a126ff44,
+inset 0 -3px 16px #a126ff44;
+}
+
+.logo-circle{
+position:relative;
+width:124px;
+height:124px;
+margin:25px auto 35px;
+border:2px solid #c477ff;
+border-radius:50%;
+background:#11091d;
+box-shadow:0 0 12px #8958bc;
+}
+
+.logo-circle img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:contain;
+}
+
+.wave{
+position:absolute;
+inset:0;
+border:2px solid #b64cff;
+border-radius:50%;
+pointer-events:none;
+display:none;
+}
+
+.bell{
+position:absolute;
+right:-6px;
+bottom:-5px;
+font-size:32px;
+background:#271339;
+border:1px solid #ffd078;
+border-radius:50%;
+padding:7px;
+transform-origin:50% 10%;
+filter:drop-shadow(0 0 8px #ffd078);
+}
+
+/* CIFT ENERJI HALKALI SAYAC */
+
+.counter{
+position:absolute;
+right:-12px;
+top:-12px;
+min-width:42px;
+height:42px;
+padding:0 7px;
+display:grid;
+place-items:center;
+border:1px solid #c477ff;
+border-radius:50%;
+background:radial-gradient(circle,#39165c,#13091f);
+color:#ffdc8d;
+font-size:25px;
+font-weight:900;
+font-style:italic;
+text-shadow:0 0 7px #ffd078;
+box-shadow:0 0 8px #a32aff;
+z-index:5;
+}
+
+.counter::before{
+content:"";
+position:absolute;
+inset:-6px;
+border:2px solid transparent;
+border-top-color:#e1b4ff;
+border-bottom-color:#a32aff;
+border-radius:50%;
+pointer-events:none;
+}
+
+.counter::after{
+content:"";
+position:absolute;
+inset:-11px;
+border:1px solid transparent;
+border-top-color:#b64cff;
+border-right-color:#ce80ff;
+border-radius:50%;
+pointer-events:none;
+}
+
+.hero h2{
+font-size:24px;
+font-style:italic;
+font-weight:900;
+margin:12px 0;
+}
+
+.animated-text{
+font-size:15px;
+font-weight:900;
+font-style:italic;
+letter-spacing:1px;
+line-height:1.7;
+min-height:65px;
+display:grid;
+place-items:center;
+color:#ce80ff;
+text-shadow:0 0 6px #a32aff;
+}
+
+.neon-line{
+height:2px;
+background:linear-gradient(90deg,transparent,#b64cff,transparent);
+}
+
+/* SENKRONIZE ANIMASYONLAR */
+
+.hero.ringing .logo-circle{
+animation:logoPulse var(--sync) linear infinite;
+}
+
+.hero.ringing .bell{
+animation:ring var(--sync) linear infinite;
+}
+
+.hero.ringing .animated-text{
+animation:textPulse var(--sync) linear infinite;
+}
+
+.hero.ringing .wave{
+display:block;
+animation:wave var(--sync) ease-out infinite;
+}
+
+.hero.ringing .wave.second{
+animation-delay:1.5s;
+}
+
+.hero.ringing .counter{
+animation:
+energyCounterPulse var(--sync) linear infinite,
+energyNumberPulse var(--sync) linear infinite;
+}
+
+.hero.ringing .counter::before{
+animation:energySpin var(--sync) linear infinite;
+}
+
+.hero.ringing .counter::after{
+animation:outerEnergySpin var(--sync) linear infinite;
+}
+
+@keyframes energySpin{
+0%{transform:rotate(0deg)}
+50%{transform:rotate(540deg)}
+100%{transform:rotate(720deg)}
+}
+
+@keyframes outerEnergySpin{
+0%{transform:rotate(0deg)}
+50%,100%{transform:rotate(-360deg)}
+}
+
+@keyframes energyCounterPulse{
+0%,50%,100%{
+transform:scale(1);
+box-shadow:0 0 6px #8c30df;
+}
+10%,20%,30%,40%{
+transform:scale(1.13);
+box-shadow:0 0 12px #c477ff,
+0 0 20px #b64cff,
+0 0 35px #a32aff,
+inset 0 0 10px #b64cff;
+}
+}
+
+@keyframes energyNumberPulse{
+0%,50%,100%{
+color:#ffdc8d;
+text-shadow:0 0 3px #ffd078;
+}
+10%,20%,30%,40%{
+color:#fff0bd;
+text-shadow:0 0 5px #ffd078,
+0 0 10px #ffd078,
+0 0 16px #e9a43d;
+}
+}
+
+@keyframes ring{
+0%,50%,100%{transform:rotate(0)}
+10%,30%{transform:rotate(22deg)}
+20%,40%{transform:rotate(-22deg)}
+}
+
+@keyframes logoPulse{
+0%,50%,100%{
+border-color:#8c30df;
+box-shadow:0 0 6px #8c30df;
+}
+10%,20%,30%,40%{
+border-color:#d28aff;
+box-shadow:0 0 20px #b64cff,
+0 0 42px #a32aff,
+inset 0 0 12px #b64cff;
+}
+}
+
+@keyframes textPulse{
+0%,50%,100%{
+color:#b56ee9;
+text-shadow:0 0 3px #8c30df;
+}
+10%,20%,30%,40%{
+color:#e3b7ff;
+text-shadow:0 0 8px #c477ff,
+0 0 15px #b64cff,
+0 0 22px #a32aff;
+}
+}
+
+@keyframes wave{
+0%{transform:scale(1);opacity:.9}
+50%,100%{transform:scale(1.6);opacity:0}
+}
+
+@keyframes notificationPulse{
+0%,100%{
+opacity:.3;
+transform:scale(.85);
+box-shadow:0 0 3px #a32aff;
+}
+50%{
+opacity:1;
+transform:scale(1.15);
+box-shadow:0 0 8px #c477ff,
+0 0 18px #a32aff,
+0 0 25px #a32aff;
+}
+}
+
+/* ISTATISTIKLER */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+margin:16px 0;
+}
+
+.stat{
+background:linear-gradient(145deg,#25133b,#120b20);
+border:1px solid #9844d1;
+border-radius:14px;
+padding:14px 4px;
+text-align:center;
+box-shadow:inset 0 -2px 8px #9a36e333;
+}
+
+.stat.gold{
+border-color:var(--gold);
+box-shadow:0 0 12px #ffbd4544;
+}
+
+.stat-icon{
+font-size:23px;
+color:#d38aff;
+}
+
+.stat.gold .stat-icon,
+.stat.gold strong{
+color:var(--gold);
+}
+
+.stat strong{
+display:block;
+font-size:25px;
+margin:5px 0;
+}
+
+.stat small{
+font-size:10px;
+color:#d5c1e6;
+}
+
+/* YONETIM BUTONLARI */
+
+.tools{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:9px;
+margin:15px 0;
+}
+
+.tool{
+min-height:94px;
+background:linear-gradient(145deg,#26133d,#120b20);
+border:1px solid #a04bdc;
+border-radius:15px;
+padding:12px 5px;
+box-shadow:inset 0 -3px 10px #9b2bff33;
+font-size:13px;
+}
+
+.tool span{
+display:block;
+font-size:27px;
+margin-bottom:8px;
+color:#d38aff;
+}
+
+.tool small{
+display:block;
+font-size:11px;
+color:#cfb4e9;
+margin-top:5px;
+}
+
+.tool:hover,.tool.active{
+border-color:#d28aff;
+box-shadow:0 0 14px #a42fff77;
+}
+
+/* FILTRELER */
+
+.filters{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding:8px 0;
+scrollbar-width:none;
+}
+
+.filters::-webkit-scrollbar{display:none}
+
+.filter{
+white-space:nowrap;
+border:1px solid #7138a2;
+border-radius:11px;
+background:#20112f;
+padding:11px 14px;
+font-size:13px;
+}
+
+.filter.active{
+background:linear-gradient(135deg,#7132b3,#a829d5);
+border-color:#dc88ff;
+box-shadow:0 0 12px #b64cff66;
+}
+
+.search-row{
+display:flex;
+gap:8px;
+margin:12px 0;
+}
+
+input,select{
+min-width:0;
+background:#1d112d;
+border:1px solid #7944a9;
+color:white;
+border-radius:11px;
+padding:12px;
+outline:none;
+}
+
+input{flex:1;width:100%}
+select{max-width:40%;font-size:12px}
+
+input:focus,select:focus{
+border-color:#d785ff;
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:18px 0 10px;
+font-size:14px;
+color:#d5b9ec;
+}
+
+/* BILDIRIM KARTLARI */
+
+.notice{
+display:flex;
+align-items:center;
+gap:10px;
+background:linear-gradient(120deg,#21132f,#110b1c);
+border:1px solid #64368c;
+border-radius:15px;
+padding:13px 10px;
+margin-bottom:10px;
+}
+
+.notice.unread{
+border-color:#b34bf5;
+box-shadow:inset 0 -2px 10px #a629ff22;
+}
+
+.notice-icon{
+flex-shrink:0;
+width:46px;
+height:46px;
+display:grid;
+place-items:center;
+border:1px solid currentColor;
+border-radius:12px;
+font-size:24px;
+background:#29173e;
+}
+
+.notice-body{
+flex:1;
+min-width:0;
+cursor:pointer;
+}
+
+.notice h3{
+font-size:14px;
+margin:0 0 6px;
+}
+
+.notice p{
+font-size:12px;
+color:#c7b5d8;
+line-height:1.5;
+margin:0;
+}
+
+.notice time{
+display:block;
+font-size:10px;
+color:#9d86b5;
+margin-top:6px;
+}
+
+.dot{
+display:inline-block;
+width:8px;
+height:8px;
+background:#c477ff;
+border-radius:50%;
+margin-left:5px;
+animation:notificationPulse 1.8s ease-in-out infinite;
+}
+
+.more{
+background:transparent;
+border:0;
+font-size:23px;
+padding:8px;
+color:#d3b2f2;
+}
+
+/* ALTIN ONEMLI DUYURU */
+
+.notice.important{
+position:relative;
+overflow:hidden;
+flex-wrap:wrap;
+border:1px solid #ffc65c;
+background:linear-gradient(125deg,#352314,#21132f 65%,#170c22);
+box-shadow:0 0 8px #e6a63b44;
+padding:12px;
+}
+
+.notice.important.unread{
+animation:importantGlow 1.8s ease-in-out infinite;
+}
+
+.important-banner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+width:100%;
+padding:9px 10px;
+margin-bottom:5px;
+border:1px solid #d6a23b55;
+border-radius:8px;
+background:#d6a23b15;
+color:#ffd078;
+font-size:10px;
+font-weight:900;
+letter-spacing:1.5px;
+}
+
+.important-banner::after{
+content:"●";
+color:#ffd078;
+}
+
+.important.unread .important-banner::after{
+animation:warningPulse 1.8s infinite;
+}
+
+.notice.important .notice-icon{
+width:48px;
+height:48px;
+background:linear-gradient(145deg,#65451d,#2c1b16);
+border:1px solid #ffd078;
+color:#ffd078;
+font-size:30px;
+}
+
+.notice.important.unread .notice-icon{
+animation:warningPulse 1.8s infinite;
+}
+
+.notice.important h3{
+color:#ffe0a0;
+font-size:16px;
+font-weight:900;
+}
+
+.notice.important p{color:#e3d1e9}
+.notice.important time{color:#d7af68}
+.notice.important .more{color:#ffd078}
+
+.notice.important .dot{
+background:#ffd078;
+animation:goldDot 1.8s infinite;
+}
+
+@keyframes importantGlow{
+0%,100%{
+border-color:#ad7933;
+box-shadow:0 0 4px #e6a63b44;
+}
+50%{
+border-color:#ffe0a0;
+box-shadow:0 0 17px #ffbf5477,
+0 0 25px #ffbf5433,
+inset 0 0 12px #ffbf5422;
+}
+}
+
+@keyframes warningPulse{
+0%,100%{
+opacity:.65;
+text-shadow:0 0 3px #ffc65c;
+}
+50%{
+opacity:1;
+text-shadow:0 0 8px #ffc65c,
+0 0 18px #ffc65c;
+}
+}
+
+@keyframes goldDot{
+0%,100%{
+opacity:.3;
+box-shadow:0 0 3px #ffc65c;
+}
+50%{
+opacity:1;
+box-shadow:0 0 8px #ffc65c,
+0 0 18px #ffc65c;
+}
+}
+
+/* ALT ISLEMLER */
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin:20px 0;
+}
+
+.action{
+border:1px solid #bc62f4;
+border-radius:12px;
+padding:14px 6px;
+background:linear-gradient(145deg,#3b175d,#1a102b);
+font-weight:bold;
+font-size:12px;
+}
+
+.action.danger{
+border-color:#e36a99;
+background:linear-gradient(145deg,#42152c,#21101d);
+}
+
+.empty{
+text-align:center;
+padding:35px 12px;
+color:#c9b2dd;
+border:1px dashed #714398;
+border-radius:15px;
+}
+
+footer{
+text-align:center;
+padding:24px 10px;
+border-top:1px solid #7337a1;
+background:radial-gradient(ellipse at bottom,#401166,transparent 75%);
+}
+
+footer img{
+width:65px;
+height:65px;
+object-fit:contain;
+border-radius:50%;
+}
+
+footer h2{
+font-style:italic;
+color:#dcb5ff;
+margin:8px 0;
+}
+
+footer p{
+font-size:10px;
+letter-spacing:2px;
+color:#bba2cf;
+}
+
+.demo{
+font-size:11px;
+text-align:center;
+color:#b69bc9;
+margin:12px 0;
+}
+
+/* ACILIR PENCERELER */
+
+dialog{
+width:calc(100% - 35px);
+max-width:420px;
+background:#1b102b;
+color:white;
+border:1px solid #b451f3;
+border-radius:18px;
+padding:20px;
+box-shadow:0 0 30px #a12fff55;
+}
+
+dialog::backdrop{
+background:#000b;
+backdrop-filter:blur(5px);
+}
+
+.dialog-btn{
+width:100%;
+background:#321a4b;
+border:1px solid #8147b1;
+border-radius:10px;
+padding:13px;
+margin-top:9px;
+text-align:left;
+}
+
+.setting{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:14px 0;
+border-bottom:1px solid #49305e;
+}
+
+.setting input{
+flex:none;
+width:20px;
+accent-color:#b94cff;
+}
+
+#toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:max-content;
+max-width:90%;
+background:#32174c;
+border:1px solid #ce77ff;
+border-radius:12px;
+padding:13px 18px;
+box-shadow:0 0 20px #b22aff55;
+z-index:20;
+display:none;
+font-size:13px;
+}
+
+@media(min-width:700px){
+.tools{
+grid-template-columns:repeat(6,minmax(0,1fr));
+}
+.hero h2{font-size:32px}
+.stat small{font-size:14px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a href="panel.html" class="icon-btn" aria-label="Panele dön">☰</a>
+
+<div class="brand">
+<h1>♛ GAMEHAVOX</h1>
+<small>MLBB HESAP PAZARYERİ</small>
+</div>
+
+<button class="icon-btn" onclick="showUnread()" aria-label="Okunmamış bildirimler">
+🔔
+<span class="header-count" id="headerCount">3</span>
+</button>
+
+</header>
+
+<main>
+
+<section class="hero" id="hero">
+
+<div class="logo-circle">
+
+<div class="wave"></div>
+<div class="wave second"></div>
+
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+
+<div class="bell">🔔</div>
+
+<div class="counter" id="counter">3</div>
+
+</div>
+
+<h2>BİLDİRİM MERKEZİ</h2>
+
+<div class="animated-text" id="animatedText">
+3 OKUNMAMIŞ BİLDİRİMİNİZ VAR.
+</div>
+
+<div class="neon-line"></div>
+
+</section>
+
+<p class="demo">GAMEHAVOX • DEMO BİLDİRİM SİSTEMİ</p>
+
+<section class="stats">
+
+<div class="stat gold">
+<div class="stat-icon">🔔</div>
+<strong id="unreadCount">3</strong>
+<small>Okunmamış</small>
+</div>
+
+<div class="stat">
+<div class="stat-icon">▱</div>
+<strong id="totalCount">4</strong>
+<small>Toplam</small>
+</div>
+
+<div class="stat">
+<div class="stat-icon">✓</div>
+<strong id="readCount">1</strong>
+<small>Okundu</small>
+</div>
+
+<div class="stat">
+<div class="stat-icon">⚠</div>
+<strong id="importantCount">1</strong>
+<small>Önemli</small>
+</div>
+
+</section>
+
+<section class="tools">
+
+<button class="tool" onclick="openSettings()">
+<span>⚙</span>
+Bildirim Ayarları
+</button>
+
+<button class="tool" id="quietBtn" onclick="toggleQuiet()">
+<span>☾</span>
+Rahatsız Etme
+<small id="quietStatus">Kapalı</small>
+</button>
+
+<button class="tool" id="soundBtn" onclick="toggleSound()">
+<span>♫</span>
+Bildirim Sesi
+<small id="soundStatus">Açık</small>
+</button>
+
+<button class="tool" onclick="setFilter('Önemli')">
+<span>⚠</span>
+Önemli Bildirimler
+</button>
+
+<button class="tool" onclick="confirmClear()">
+<span>♲</span>
+Toplu Sil
+</button>
+
+<button class="tool" onclick="setFilter('Arşiv')">
+<span>▣</span>
+Arşiv
+</button>
+
+</section>
+
+<nav class="filters">
+
+<button class="filter active" data-filter="Tümü" onclick="setFilter('Tümü')">▦ Tümü</button>
+
+<button class="filter" data-filter="Sistem" onclick="setFilter('Sistem')">⚙ Sistem</button>
+
+<button class="filter" data-filter="İlanlar" onclick="setFilter('İlanlar')">▱ İlanlar</button>
+
+<button class="filter" data-filter="Mesajlar" onclick="setFilter('Mesajlar')">☏ Mesajlar</button>
+
+<button class="filter" data-filter="Güvenlik" onclick="setFilter('Güvenlik')">◇ Güvenlik</button>
+
+<button class="filter" data-filter="Duyurular" onclick="setFilter('Duyurular')">♧ Duyurular</button>
+
+</nav>
+
+<div class="search-row">
+
+<input id="search" type="search" placeholder="Bildirimlerde ara..." oninput="render()">
+
+<select id="dateFilter" onchange="render()" aria-label="Tarih filtresi">
+<option value="all">Tarih Aralığı</option>
+<option value="today">Bugün</option>
+<option value="week">Son 7 gün</option>
+<option value="month">Son 30 gün</option>
+</select>
+
+</div>
+
+<div class="section-title">
+<strong id="listTitle">Son Bildirimler</strong>
+<span id="listCount"></span>
+</div>
+
+<div id="notificationList"></div>
+
+<div class="actions">
+
+<button class="action" onclick="readAll()">
+✓ Tümünü Okundu İşaretle
+</button>
+
+<button class="action danger" onclick="confirmClear()">
+♲ Tümünü Temizle
+</button>
+
+</div>
+
+</main>
+
+<footer>
+
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+
+<h2>GAMEHAVOX</h2>
+
+<p>MLBB HESAP PAZARYERİ</p>
+
+<p>DEMO SÜRÜMÜ</p>
+
+</footer>
+
+<dialog id="settingsDialog">
+
+<h2>Bildirim Ayarları</h2>
+
+<div class="setting">
+Bildirim sesi
+<input type="checkbox" id="soundSetting" onchange="changeSettings()">
+</div>
+
+<div class="setting">
+Rahatsız etme modu
+<input type="checkbox" id="quietSetting" onchange="changeSettings()">
+</div>
+
+<button class="dialog-btn" onclick="testSound()">
+♫ Bildirim sesini test et
+</button>
+
+<button class="dialog-btn" onclick="resetDemo()">
+Demo bildirimlerini sıfırla
+</button>
+
+<button class="dialog-btn" onclick="document.getElementById('settingsDialog').close()">
+Kapat
+</button>
+
+</dialog>
+
+<dialog id="detailDialog">
+
+<h2 id="detailTitle"></h2>
+
+<p id="detailText"></p>
+
+<p class="demo">Örnek demo bildirimi</p>
+
+<button class="dialog-btn" onclick="toggleImportant()">
+⚠ Önemli olarak işaretle / Kaldır
+</button>
+
+<button class="dialog-btn" onclick="archiveNotice()">
+▣ Arşivle / Arşivden çıkar
+</button>
+
+<button class="dialog-btn" onclick="deleteNotice()">
+♲ Bildirimi sil
+</button>
+
+<button class="dialog-btn" onclick="document.getElementById('detailDialog').close()">
+Kapat
+</button>
+
+</dialog>
+
+<dialog id="clearDialog">
+
+<h2>Bildirimleri temizle</h2>
+
+<p>Arşiv dışındaki tüm demo bildirimleri silinsin mi?</p>
+
+<button class="dialog-btn" onclick="clearAll()">
+Evet, temizle
+</button>
+
+<button class="dialog-btn" onclick="document.getElementById('clearDialog').close()">
+Vazgeç
+</button>
+
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const initialNotices=[
+
+{
+id:1,
+title:"Önemli Duyuru",
+text:"GAMEHAVOX'a yeni özellikler eklendi! Hemen inceleyin.",
+type:"Duyurular",
+icon:"⚠",
+color:"#ffd078",
+time:"Az önce",
+minutes:0,
+read:false,
+important:true,
+archived:false
+},
+
+{
+id:2,
+title:"İlan Güncellemesi",
+text:"Örnek ilanınız başarıyla güncellendi.",
+type:"İlanlar",
+icon:"▱",
+color:"#ce80ff",
+time:"5 dakika önce",
+minutes:5,
+read:false,
+important:false,
+archived:false
+},
+
+{
+id:3,
+title:"Güvenlik Bildirimi",
+text:"Bu bir örnek hesap güvenliği bildirimidir.",
+type:"Güvenlik",
+icon:"◇",
+color:"#63efb0",
+time:"10 dakika önce",
+minutes:10,
+read:false,
+important:false,
+archived:false
+},
+
+{
+id:4,
+title:"Yeni Mesaj",
+text:"Örnek mesaj bildiriminiz var.",
+type:"Mesajlar",
+icon:"☏",
+color:"#70cfff",
+time:"15 dakika önce",
+minutes:15,
+read:true,
+important:false,
+archived:false
+}
+
+];
+
+let notices=JSON.parse(JSON.stringify(initialNotices));
+
+let currentFilter="Tümü";
+let sound=true;
+let quiet=false;
+let selectedId=null;
+let toastTimer;
+let typingTimer;
+let phraseIndex=0;
+let letterIndex=0;
+
+function activeNotices(){
+return notices.filter(n=>!n.archived);
+}
+
+function unreadTotal(){
+return activeNotices().filter(n=>!n.read).length;
+}
+
+function toast(message){
+
+$("toast").textContent=message;
+$("toast").style.display="block";
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+$("toast").style.display="none";
+},2300);
+
+}
+
+/* OTOMATIK SAYACLAR */
+
+function updateCounters(){
+
+const active=activeNotices();
+const unread=unreadTotal();
+const countLabel=unread>99?"99+":unread;
+
+$("counter").textContent=countLabel;
+$("headerCount").textContent=countLabel;
+$("unreadCount").textContent=unread;
+$("totalCount").textContent=active.length;
+$("readCount").textContent=active.filter(n=>n.read).length;
+$("importantCount").textContent=active.filter(n=>n.important).length;
+
+$("counter").style.display=unread?"grid":"none";
+
+$("headerCount").style.display=unread?"block":"none";
+
+$("hero").classList.toggle("ringing",unread>0&&!quiet);
+
+}
+
+/* YAVAS HAREKETLI YAZI */
+
+function typeMessage(){
+
+const count=unreadTotal();
+
+const phrases=count>0?[
+
+count+" OKUNMAMIŞ BİLDİRİMİNİZ VAR.",
+
+"YENİ BİLDİRİMLERİNİZİ GÖRÜNTÜLEYİN.",
+
+"SON GELİŞMELERDEN HABERDAR OLUN.",
+
+"TÜM BİLDİRİMLERİNİZ TEK BİR YERDE."
+
+]:[
+
+"TÜM BİLDİRİMLERİNİZ GÜNCEL.",
+
+"ŞU ANDA YENİ BİLDİRİMİNİZ YOK."
+
+];
+
+if(quiet||matchMedia("(prefers-reduced-motion: reduce)").matches){
+
+$("animatedText").textContent=phrases[0];
+
+return;
+
+}
+
+phraseIndex=phraseIndex%phrases.length;
+
+const text=phrases[phraseIndex];
+
+$("animatedText").textContent=text.slice(0,letterIndex)+"▏";
+
+if(letterIndex<text.length){
+
+letterIndex++;
+
+typingTimer=setTimeout(typeMessage,115);
+
+}else{
+
+phraseIndex=(phraseIndex+1)%phrases.length;
+
+letterIndex=0;
+
+typingTimer=setTimeout(typeMessage,4500);
+
+}
+
+}
+
+function restartTyping(){
+
+clearTimeout(typingTimer);
+
+phraseIndex=0;
+letterIndex=0;
+
+typeMessage();
+
+}
+
+/* FILTRELER */
+
+function setFilter(filter){
+
+currentFilter=filter;
+
+document.querySelectorAll(".filter").forEach(btn=>{
+
+btn.classList.toggle("active",btn.dataset.filter===filter);
+
+});
+
+render();
+
+}
+
+function showUnread(){
+
+setFilter("Okunmamış");
+
+$("notificationList").scrollIntoView({behavior:"smooth"});
+
+}
+
+/* BILDIRIM LISTESI */
+
+function render(){
+
+updateCounters();
+
+const search=$("search").value.toLocaleLowerCase("tr");
+
+const date=$("dateFilter").value;
+
+let list=notices.filter(n=>{
+
+if(currentFilter==="Arşiv"){
+
+if(!n.archived)return false;
+
+}else if(n.archived)return false;
+
+if(currentFilter==="Önemli"&&!n.important)return false;
+
+if(currentFilter==="Okunmamış"&&n.read)return false;
+
+if(!["Tümü","Önemli","Arşiv","Okunmamış"].includes(currentFilter)&&n.type!==currentFilter)return false;
+
+if(date==="today"&&n.minutes>=1440)return false;
+
+if(date==="week"&&n.minutes>=10080)return false;
+
+if(date==="month"&&n.minutes>=43200)return false;
+
+return (n.title+" "+n.text).toLocaleLowerCase("tr").includes(search);
+
+});
+
+list.sort((a,b)=>Number(b.important)-Number(a.important)||a.minutes-b.minutes);
+
+$("listTitle").textContent=currentFilter==="Tümü"?"Son Bildirimler":currentFilter;
+
+$("listCount").textContent=list.length+" bildirim";
+
+const container=$("notificationList");
+
+container.replaceChildren();
+
+if(!list.length){
+
+const empty=document.createElement("div");
+
+empty.className="empty";
+
+empty.textContent="🔔 Gösterilecek bildirim bulunamadı.";
+
+container.appendChild(empty);
+
+return;
+
+}
+
+list.forEach(n=>{
+
+const card=document.createElement("article");
+
+card.className="notice"
++(!n.read?" unread":"")
++(n.important?" important":"");
+
+if(n.important){
+
+const banner=document.createElement("div");
+
+banner.className="important-banner";
+
+banner.textContent="⚠ ÖNEMLİ BİLDİRİM";
+
+card.appendChild(banner);
+
+}
+
+const icon=document.createElement("div");
+
+icon.className="notice-icon";
+
+icon.style.color=n.important?"#ffd078":n.color;
+
+icon.textContent=n.important?"⚠":n.icon;
+
+const body=document.createElement("div");
+
+body.className="notice-body";
+
+body.tabIndex=0;
+
+body.setAttribute("role","button");
+
+body.onclick=()=>openNotice(n.id);
+
+body.onkeydown=e=>{
+
+if(e.key==="Enter"||e.key===" "){
+
+e.preventDefault();
+
+openNotice(n.id);
+
+}
+
+};
+
+const title=document.createElement("h3");
+
+title.textContent=n.title;
+
+if(!n.read){
+
+const dot=document.createElement("span");
+
+dot.className="dot";
+
+title.appendChild(dot);
+
+}
+
+const text=document.createElement("p");
+
+text.textContent=n.text;
+
+const time=document.createElement("time");
+
+time.textContent=n.time
++(n.important?" · Yüksek öncelikli":"");
+
+body.append(title,text,time);
+
+const more=document.createElement("button");
+
+more.className="more";
+
+more.textContent="›";
+
+more.setAttribute("aria-label","Bildirim detayları");
+
+more.onclick=()=>openNotice(n.id);
+
+card.append(icon,body,more);
+
+container.appendChild(card);
+
+});
+
+}
+
+/* BILDIRIM ISLEMLERI */
+
+function openNotice(id){
+
+const n=notices.find(item=>item.id===id);
+
+if(!n)return;
+
+selectedId=id;
+
+n.read=true;
+
+$("detailTitle").textContent=n.title;
+
+$("detailText").textContent=n.text;
+
+$("detailDialog").showModal();
+
+render();
+
+restartTyping();
+
+}
+
+function toggleImportant(){
+
+const n=notices.find(item=>item.id===selectedId);
+
+if(!n)return;
+
+n.important=!n.important;
+
+$("detailDialog").close();
+
+render();
+
+toast(n.important?"Önemli olarak işaretlendi.":"Önemli işareti kaldırıldı.");
+
+}
+
+function archiveNotice(){
+
+const n=notices.find(item=>item.id===selectedId);
+
+if(!n)return;
+
+n.archived=!n.archived;
+
+$("detailDialog").close();
+
+render();
+
+restartTyping();
+
+toast(n.archived?"Bildirim arşivlendi.":"Bildirim arşivden çıkarıldı.");
+
+}
+
+function deleteNotice(){
+
+notices=notices.filter(n=>n.id!==selectedId);
+
+$("detailDialog").close();
+
+render();
+
+restartTyping();
+
+toast("Bildirim silindi.");
+
+}
+
+function readAll(){
+
+activeNotices().forEach(n=>n.read=true);
+
+render();
+
+restartTyping();
+
+toast("Tüm bildirimler okundu.");
+
+}
+
+function confirmClear(){
+
+$("clearDialog").showModal();
+
+}
+
+function clearAll(){
+
+notices=notices.filter(n=>n.archived);
+
+$("clearDialog").close();
+
+render();
+
+restartTyping();
+
+toast("Bildirimler temizlendi.");
+
+}
+
+/* AYARLAR */
+
+function syncSettings(){
+
+$("soundStatus").textContent=sound?"Açık":"Kapalı";
+
+$("quietStatus").textContent=quiet?"Açık":"Kapalı";
+
+$("soundSetting").checked=sound;
+
+$("quietSetting").checked=quiet;
+
+$("quietBtn").classList.toggle("active",quiet);
+
+$("soundBtn").classList.toggle("active",sound);
+
+updateCounters();
+
+}
+
+function toggleQuiet(){
+
+quiet=!quiet;
+
+syncSettings();
+
+restartTyping();
+
+toast("Rahatsız etme: "+(quiet?"Açık":"Kapalı"));
+
+}
+
+function toggleSound(){
+
+sound=!sound;
+
+syncSettings();
+
+toast("Bildirim sesi: "+(sound?"Açık":"Kapalı"));
+
+}
+
+function openSettings(){
+
+syncSettings();
+
+$("settingsDialog").showModal();
+
+}
+
+function changeSettings(){
+
+sound=$("soundSetting").checked;
+
+quiet=$("quietSetting").checked;
+
+syncSettings();
+
+restartTyping();
+
+}
+
+/* BILDIRIM SESI */
+
+async function testSound(){
+
+if(!sound||quiet){
+
+toast("Bildirim sesi kapalı.");
+
+return;
+
+}
+
+try{
+
+const AudioContext=window.AudioContext||window.webkitAudioContext;
+
+const ctx=new AudioContext();
+
+await ctx.resume();
+
+[660,880].forEach((frequency,index)=>{
+
+const oscillator=ctx.createOscillator();
+
+const gain=ctx.createGain();
+
+const start=ctx.currentTime+index*.13;
+
+oscillator.type="sine";
+
+oscillator.frequency.value=frequency;
+
+gain.gain.setValueAtTime(.08,start);
+
+gain.gain.exponentialRampToValueAtTime(.001,start+.25);
+
+oscillator.connect(gain);
+
+gain.connect(ctx.destination);
+
+oscillator.start(start);
+
+oscillator.stop(start+.25);
+
+});
+
+setTimeout(()=>ctx.close(),700);
+
+}catch(error){
+
+toast("Bu tarayıcıda ses oynatılamadı.");
+
+}
+
+}
+
+/* DEMO SIFIRLAMA */
+
+function resetDemo(){
+
+notices=JSON.parse(JSON.stringify(initialNotices));
+
+sound=true;
+
+quiet=false;
+
+$("search").value="";
+
+$("dateFilter").value="all";
+
+$("settingsDialog").close();
+
+setFilter("Tümü");
+
+syncSettings();
+
+restartTyping();
+
+toast("Demo sıfırlandı.");
+
+}
+
+render();
+
+syncSettings();
+
+restartTyping();
+
+</script>
+
+</body>
+</html>
