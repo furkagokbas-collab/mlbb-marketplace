@@ -4,333 +4,520 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hesap Ayarları | GAMEHAVOX</title>
+<title>GAMEHAVOX | Ayarlar</title>
 
 <style>
-*{
-box-sizing:border-box;
-}
 
-:root{
-color-scheme:dark;
-}
+*{box-sizing:border-box}
 
 body{
 margin:0;
-font-family:Arial,sans-serif;
-color:#fff;
-background:#080510;
 min-height:100vh;
-}
-
-body::before{
-content:"";
-position:fixed;
-inset:0;
-z-index:-2;
+font-family:Arial,sans-serif;
+color:#f3e7ff;
 background:
-linear-gradient(rgba(9,4,19,.78),rgba(9,4,19,.85)),
-url('gamehavox_yeni_kare_logo-1.png') center/cover no-repeat;
+radial-gradient(ellipse at top,#492367,transparent 55%),
+#100919;
 }
 
-body::after{
-content:"";
-position:fixed;
-inset:0;
-z-index:-1;
-background:
-radial-gradient(circle at 10% 20%,#a020f044,transparent 45%),
-radial-gradient(circle at 90% 70%,#0055ff44,transparent 45%),
-radial-gradient(circle at 80% 10%,#ff00aa33,transparent 40%);
-animation:ambient 6s ease-in-out infinite alternate;
-pointer-events:none;
+a{
+color:inherit;
+text-decoration:none;
 }
 
-@keyframes ambient{
-from{opacity:.45}
-to{opacity:1}
+button{
+font:inherit;
+color:inherit;
+cursor:pointer;
 }
+
+a,button{
+-webkit-tap-highlight-color:transparent;
+}
+
+a:focus-visible,button:focus-visible{
+outline:2px solid #d9a1ff;
+outline-offset:4px;
+}
+
+/* UST MENU */
 
 header{
 display:flex;
 align-items:center;
-justify-content:center;
-gap:14px;
-padding:22px 12px;
-background:#10091ddd;
-border-bottom:2px solid #b344ff;
-box-shadow:0 0 25px #9d00ff66;
+justify-content:space-between;
+gap:12px;
+padding:22px 17px;
+background:#160c23;
+border-bottom:1px solid #8552ab;
 }
 
-header img{
-width:56px;
-border-radius:14px;
-box-shadow:0 0 18px #b800ff88;
+.brand{
+text-align:center;
 }
 
-.brand h1{
-font-size:27px;
+.brand h1,footer h2{
+font-size:clamp(20px,5.5vw,29px);
 font-style:italic;
+font-weight:1000;
 margin:0;
-background:linear-gradient(90deg,#fff,#d38aff,#ff69df);
+background:linear-gradient(
+115deg,#fff,#9986ae,#f5dcff,#ba6bff
+);
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
 }
 
-.brand small{
-font-size:10px;
+.sub{
+font-size:9px;
 letter-spacing:2px;
-color:#d4b5f5;
+color:#c3a7d8;
+text-align:center;
 }
+
+.nav{
+width:44px;
+height:44px;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,#48265f,#21112f);
+border:1px solid #a369d2;
+border-radius:12px;
+font-size:30px;
+flex-shrink:0;
+box-shadow:0 0 12px #a343ff44;
+}
+
+.header-shield{
+width:44px;
+height:48px;
+filter:drop-shadow(0 0 7px #c68aff);
+animation:float 3s ease-in-out infinite;
+}
+
+/* ANA ALAN */
 
 main{
-max-width:650px;
+max-width:850px;
 margin:auto;
-padding:18px;
-}
-
-.back{
-display:inline-block;
-color:#d6a5ff;
-text-decoration:none;
-margin:8px 0 24px;
+padding:22px 14px 35px;
 }
 
 .hero{
 position:relative;
 overflow:hidden;
-padding:25px 18px;
-border:1px solid #d16aff;
-border-radius:24px;
-background:linear-gradient(135deg,#39105bde,#14102aee,#251045dd);
-box-shadow:0 0 28px #a600ff44;
+text-align:center;
+padding:32px 12px 24px;
+margin:22px 0;
+border:1px solid #a968db;
+border-radius:23px;
+background:
+radial-gradient(ellipse at top,#4b2868,#1b1129 80%);
+box-shadow:0 0 20px #9e43f12c;
+}
+
+.watermark{
+position:absolute;
+width:100%;
+left:0;
+top:0;
+opacity:.04;
+pointer-events:none;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+}
+
+/* KRALIYET DISLISI */
+
+.orb{
+width:145px;
+height:145px;
+position:relative;
+margin:12px auto 35px;
+border:2px solid #cf91ff;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:radial-gradient(#67318e,#20102f);
+box-shadow:0 0 26px #aa43ff;
+}
+
+.orb svg{
+width:120px;
+height:120px;
+filter:drop-shadow(0 5px 5px #000);
+}
+
+.ring{
+position:absolute;
+inset:-9px;
+border:2px solid transparent;
+border-top-color:#e4aaff;
+border-bottom-color:#a33bff;
+border-radius:50%;
+animation:
+spin 5s linear infinite,
+neonColor 9s linear infinite;
+pointer-events:none;
+}
+
+.ring.two{
+inset:-17px;
+border-top-color:transparent;
+border-bottom-color:transparent;
+border-left-color:#f0b3ff;
+border-right-color:#8532db;
+animation:
+spin 8s linear infinite reverse,
+neonColor 9s linear infinite;
+}
+
+.gear{
+transform-origin:60px 60px;
+animation:spin 12s linear infinite;
+}
+
+.gem{
+transform-origin:60px 60px;
+animation:crystalPulse 2.5s infinite;
 }
 
 .hero h2{
-margin:8px 0;
-font-size:29px;
+font-size:25px;
+font-style:italic;
+margin:15px 0;
 }
 
-.eyebrow{
-font-size:11px;
-letter-spacing:3px;
-color:#e4a2ff;
-}
-
-.hero p{
-color:#c9b4dc;
-line-height:1.6;
-}
-
-.profile{
-display:flex;
-align-items:center;
-gap:17px;
-margin-top:20px;
-}
-
-.avatar{
-width:92px;
-height:92px;
-object-fit:cover;
-border-radius:50%;
-border:3px solid #e38bff;
-animation:glow 2s infinite alternate;
-}
-
-@keyframes glow{
-from{box-shadow:0 0 12px #a200ff}
-to{box-shadow:0 0 30px #e04cff}
-}
-
-.profile h3{
-font-size:24px;
-margin:0 0 8px;
-}
-
-.member{
-display:inline-block;
-padding:7px 12px;
+.slogan{
 font-size:12px;
-border:1px solid #e9b95d;
-border-radius:30px;
-color:#ffda88;
-background:#6b451a55;
+min-height:42px;
+line-height:1.7;
+color:#e2a7ff;
+font-weight:bold;
+font-style:italic;
+text-shadow:0 0 10px #ba48ff;
 }
+
+.line{
+height:2px;
+background:linear-gradient(
+90deg,transparent,#c27aff,transparent
+);
+box-shadow:0 0 10px #b54bff;
+}
+
+/* AYAR KARTLARI */
 
 .section{
-margin-top:22px;
-padding:20px;
-border:1px solid #7840a8;
-border-radius:22px;
-background:linear-gradient(145deg,#1e142cee,#100c19ee);
-box-shadow:0 8px 30px #0005;
-backdrop-filter:blur(12px);
+font-size:11px;
+font-weight:bold;
+font-style:italic;
+letter-spacing:1.8px;
+color:#d5b9e8;
+margin:28px 0 14px;
 }
 
-.section h3{
-display:flex;
-align-items:center;
-gap:10px;
-margin:0 0 20px;
-color:#dfa5ff;
-font-size:20px;
-}
-
-.icon{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-width:38px;
-height:38px;
-border-radius:12px;
-background:linear-gradient(135deg,#6d20b6,#bd38ef);
-box-shadow:0 0 15px #a52cff55;
-color:white;
-}
-
-label{
-display:block;
-font-size:14px;
-margin-bottom:10px;
-}
-
-select{
+.item{
 width:100%;
-padding:15px;
-border:1px solid #704b99;
-border-radius:13px;
-background:#0c0914;
-color:white;
-font-size:15px;
-}
-
-.setting{
 display:flex;
-justify-content:space-between;
 align-items:center;
 gap:12px;
-padding:16px 0;
-border-bottom:1px solid #ffffff12;
+padding:14px 11px;
+margin:10px 0;
+border:1px solid #8250a8;
+border-radius:15px;
+background:linear-gradient(135deg,#36204d,#1b1129);
+text-align:left;
+transition:box-shadow .25s,background .25s;
 }
 
-.setting:last-child{
-border-bottom:0;
+.item:hover,.item.hit{
+border-color:#e1b2ff;
+box-shadow:0 0 15px #a942ff77;
+background:linear-gradient(135deg,#4c2968,#251333);
 }
 
-.setting strong{
+.item.hit .ico{
+animation:shake .4s ease-in-out;
+}
+
+.ico{
+width:49px;
+height:49px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+border:1px solid #9761c0;
+border-radius:12px;
+background:radial-gradient(#59317a,#261435);
+}
+
+.ico svg{
+width:39px;
+height:39px;
+filter:drop-shadow(0 3px 3px #0008);
+}
+
+.words{
+flex:1;
+min-width:0;
+}
+
+.words b{
 display:block;
-font-size:15px;
+font-size:13px;
+margin-bottom:5px;
 }
 
-.setting small{
+.words small{
 display:block;
-margin-top:6px;
-color:#b5a1c9;
-font-size:12px;
+font-size:11px;
+color:#c0a7d4;
 line-height:1.5;
 }
 
-.switch{
-position:relative;
-width:50px;
-height:28px;
+.arrow{
+font-size:25px;
+color:#d49aff;
+}
+
+/* ACMA KAPAMA DUGMELERI */
+
+.toggle{
+width:46px;
+height:26px;
+border:1px solid #795e91;
+border-radius:20px;
+background:#392a47;
+padding:3px;
 flex-shrink:0;
-margin:0;
 }
 
-.switch input{
-position:absolute;
-opacity:0;
-width:100%;
-height:100%;
-margin:0;
-cursor:pointer;
-}
-
-.track{
-position:absolute;
-inset:0;
-border-radius:30px;
-background:#41334f;
-pointer-events:none;
-transition:.3s;
-}
-
-.track::before{
-content:"";
-position:absolute;
-width:20px;
-height:20px;
-left:4px;
-top:4px;
-background:white;
+.toggle span{
+display:block;
+width:18px;
+height:18px;
 border-radius:50%;
-transition:.3s;
+background:linear-gradient(#eee3f8,#8c7a9e);
+transition:transform .25s;
 }
 
-.switch input:checked + .track{
-background:linear-gradient(90deg,#7d27e8,#d943ff);
-box-shadow:0 0 14px #bf35ff88;
+.toggle.on{
+background:#164a36;
+border-color:#53e69b;
+box-shadow:0 0 10px #35ff9455;
 }
 
-.switch input:checked + .track::before{
-transform:translateX(22px);
+.toggle.on span{
+transform:translateX(19px);
+background:linear-gradient(#dbffea,#45dd8a);
+box-shadow:0 0 7px #4cff9b;
 }
 
-.switch input:focus-visible + .track{
-outline:2px solid white;
+/* ALTERNATIF KOYU TEMA */
+
+body[data-night="false"]{
+background:
+radial-gradient(ellipse at top,#392951,transparent 60%),
+#21192d;
 }
 
-.notice{
-padding:14px;
-border:1px solid #7047a0;
-border-radius:13px;
-background:#39205b44;
-color:#d8b8f3;
-font-size:13px;
-line-height:1.6;
+body[data-night="false"] .item{
+background:linear-gradient(135deg,#473659,#2c203a);
 }
 
-.save{
-width:100%;
-margin-top:24px;
-padding:20px;
-border:1px solid #e8a2ff;
-border-radius:16px;
-color:white;
-font-size:18px;
+/* DURUM ISIKLARI */
+
+.dot{
+display:inline-block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#5bffa6;
+box-shadow:0 0 10px #5bffa6;
+animation:blink 1.8s infinite;
+}
+
+.dot.red{
+background:#ff4263;
+box-shadow:0 0 10px #ff4263;
+}
+
+.status{
+font-size:11px;
 font-weight:bold;
-cursor:pointer;
-background:linear-gradient(110deg,#6521e8,#c136f5,#713dff);
-background-size:200% 200%;
-animation:shine 4s ease infinite;
-box-shadow:0 0 25px #a326ff66;
-}
-
-@keyframes shine{
-0%,100%{background-position:0% 50%}
-50%{background-position:100% 50%}
-}
-
-#message{
+letter-spacing:1px;
+color:#83ffba;
 text-align:center;
-color:#a5ffc9;
-line-height:1.6;
+border:1px solid #367d59;
+border-radius:12px;
+background:#10291e;
+padding:14px;
+margin:24px 0;
+}
+
+/* CIKIS BUTONU */
+
+.danger{
+border-color:#9f3b53;
+background:linear-gradient(130deg,#4c172b,#27101c);
+}
+
+.danger .ico{
+border-color:#b74660;
+background:#4a182a;
+}
+
+.danger b,.danger .arrow{
+color:#ff839a;
+}
+
+.danger:hover,.danger.hit{
+border-color:#ff718b;
+background:linear-gradient(130deg,#702039,#32121f);
+box-shadow:0 0 18px #ff365d66;
+}
+
+/* BILGI PENCERESI */
+
+dialog{
+width:calc(100% - 36px);
+max-width:420px;
+padding:24px;
+border:1px solid #ba7ef1;
+border-radius:20px;
+background:linear-gradient(145deg,#42245b,#1b1029);
+color:#f3e7ff;
+box-shadow:0 0 30px #b34bff55;
+}
+
+dialog::backdrop{
+background:#08050cbb;
+backdrop-filter:blur(5px);
+}
+
+dialog h3{
+margin:0 0 15px;
+font-style:italic;
+color:#e6c1ff;
+}
+
+dialog p{
+font-size:13px;
+line-height:1.8;
+color:#d6bce8;
+}
+
+.dialog-actions{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.dialog-actions button{
+flex:1;
+padding:12px;
+border:1px solid #b17bd9;
+border-radius:10px;
+background:#492565;
+font-size:12px;
+}
+
+.dialog-actions .exit-confirm{
+background:#641b31;
+border-color:#e84b68;
+color:#ffb5c3;
+}
+
+[hidden]{
+display:none!important;
+}
+
+/* KAYIT BILDIRIMI */
+
+.toast{
+position:fixed;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+width:max-content;
+max-width:90%;
+z-index:9999;
+padding:13px 20px;
+border:1px solid #4ce69a;
+border-radius:12px;
+background:#123c2b;
+color:#a1ffcb;
+font-size:12px;
+box-shadow:0 0 20px #35ff9444;
+text-align:center;
+}
+
+/* ALT BOLUM */
+
+.demo-note{
+font-size:11px;
+line-height:1.8;
+text-align:center;
+color:#bca6ce;
 }
 
 footer{
 text-align:center;
-padding:30px 10px;
-color:#a994bb;
-font-size:12px;
+border-top:1px solid #75439a;
+padding:25px 15px 110px;
+background:#100919;
 }
 
 footer img{
-width:65px;
-border-radius:15px;
-margin-bottom:12px;
+width:55px;
+height:55px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:14px;
+}
+
+/* ANIMASYONLAR */
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@keyframes neonColor{
+0%,100%{filter:hue-rotate(0deg)}
+33%{filter:hue-rotate(45deg)}
+66%{filter:hue-rotate(-60deg)}
+}
+
+@keyframes crystalPulse{
+0%,100%{
+transform:scale(1);
+filter:brightness(1);
+}
+50%{
+transform:scale(1.12);
+filter:brightness(1.5);
+}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0) rotate(-4deg)}
+50%{transform:translateY(-5px) rotate(4deg)}
+}
+
+@keyframes blink{
+0%,100%{opacity:1}
+50%{opacity:.35}
+}
+
+@keyframes shake{
+0%,100%{transform:rotate(0)}
+25%{transform:rotate(-8deg)}
+75%{transform:rotate(8deg)}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -339,193 +526,893 @@ animation:none!important;
 transition:none!important;
 }
 }
+
 </style>
 </head>
 
-<body>
+<body data-night="true">
+
+<!-- METALIK RENKLER VE SIMGELER -->
+
+<svg width="0" height="0"
+style="position:absolute"
+aria-hidden="true">
+
+<defs>
+
+<linearGradient id="settingsGold" x2="1" y2="1">
+<stop stop-color="#fff6c4"/>
+<stop offset=".28" stop-color="#a86c1c"/>
+<stop offset=".52" stop-color="#ffe7a1"/>
+<stop offset="1" stop-color="#9e681f"/>
+</linearGradient>
+
+<linearGradient id="settingsSilver" x2="1" y2="1">
+<stop stop-color="#fff"/>
+<stop offset=".3" stop-color="#7b718e"/>
+<stop offset=".55" stop-color="#eee6ff"/>
+<stop offset="1" stop-color="#77618d"/>
+</linearGradient>
+
+<linearGradient id="settingsGem" x2="1" y2="1">
+<stop stop-color="#f0c7ff"/>
+<stop offset=".45" stop-color="#b24aff"/>
+<stop offset="1" stop-color="#460a81"/>
+</linearGradient>
+
+<linearGradient id="settingsRed" x2="1" y2="1">
+<stop stop-color="#ffc2c9"/>
+<stop offset=".4" stop-color="#f74765"/>
+<stop offset="1" stop-color="#8e1532"/>
+</linearGradient>
+
+<!-- PROFIL -->
+
+<symbol id="settingsUser" viewBox="0 0 64 64">
+
+<circle cx="32" cy="20" r="12"
+fill="url(#settingsSilver)"
+stroke="#fff"/>
+
+<path d="M9 54Q10 35 32 35T55 54Q32 65 9 54Z"
+fill="url(#settingsSilver)"
+stroke="#f4e8ff"/>
+
+<path d="M32 39L40 47L32 56L24 47Z"
+fill="url(#settingsGem)"/>
+
+</symbol>
+
+<!-- ALTIN KILIT -->
+
+<symbol id="settingsLock" viewBox="0 0 64 64">
+
+<path d="M17 29V18A15 15 0 0 1 47 18V29"
+fill="none"
+stroke="url(#settingsGold)"
+stroke-width="8"/>
+
+<rect x="8" y="26" width="48" height="34" rx="9"
+fill="url(#settingsGold)"
+stroke="#ffedb2"/>
+
+<circle cx="32" cy="39" r="6"
+fill="#41205b"/>
+
+<path d="M32 42V50"
+stroke="#41205b"
+stroke-width="5"/>
+
+</symbol>
+
+<!-- GUVENLIK KALKANI -->
+
+<symbol id="settingsShield" viewBox="0 0 64 64">
+
+<path d="M32 3L59 13L54 40Q49 54 32 62Q15 54 10 40L5 13Z"
+fill="url(#settingsGold)"
+stroke="#fff0b4"/>
+
+<path d="M32 10L51 18L47 39Q43 49 32 54Q21 49 17 39L13 18Z"
+fill="url(#settingsGem)"/>
+
+<path d="M24 29V24A8 8 0 0 1 40 24V29"
+fill="none"
+stroke="#ffe7a1"
+stroke-width="4"/>
+
+<rect x="21" y="28" width="22" height="17" rx="4"
+fill="url(#settingsGold)"/>
+
+<circle cx="32" cy="34" r="3"
+fill="#462061"/>
+
+<path d="M32 35V40"
+stroke="#462061"
+stroke-width="3"/>
+
+</symbol>
+
+<!-- DOGRULANMAMIS PROFIL -->
+
+<symbol id="settingsUnverified" viewBox="0 0 64 64">
+
+<path d="M32 3L59 13L54 40Q49 54 32 62Q15 54 10 40L5 13Z"
+fill="url(#settingsSilver)"
+stroke="#eee1f5"/>
+
+<path d="M32 10L51 18L47 39Q43 49 32 54Q21 49 17 39L13 18Z"
+fill="#351526"/>
+
+<path d="M23 24L41 42M41 24L23 42"
+fill="none"
+stroke="url(#settingsRed)"
+stroke-width="6"
+stroke-linecap="round"/>
+
+</symbol>
+
+<!-- BILDIRIM ZILI -->
+
+<symbol id="settingsBell" viewBox="0 0 64 64">
+
+<path d="M12 44L18 35V22C18 4 46 4 46 22V35L52 44Z"
+fill="url(#settingsGold)"
+stroke="#fff0ad"/>
+
+<ellipse cx="32" cy="44" rx="21" ry="5"
+fill="url(#settingsGold)"/>
+
+<circle cx="32" cy="51" r="6"
+fill="url(#settingsGold)"/>
+
+<circle cx="32" cy="8" r="4"
+fill="url(#settingsGold)"/>
+
+</symbol>
+
+<!-- GECE MODU -->
+
+<symbol id="settingsMoon" viewBox="0 0 64 64">
+
+<path d="M39 4A29 29 0 1 0 60 43Q23 53 39 4Z"
+fill="url(#settingsSilver)"
+stroke="#f6eaff"/>
+
+<path d="M49 5L52 13L61 16L52 19L49 28L46 19L37 16L46 13Z"
+fill="url(#settingsGem)"/>
+
+</symbol>
+
+<!-- GIZLILIK -->
+
+<symbol id="settingsEye" viewBox="0 0 64 64">
+
+<path d="M3 32Q32 -5 61 32Q32 69 3 32Z"
+fill="url(#settingsSilver)"
+stroke="#fff"/>
+
+<circle cx="32" cy="32" r="15"
+fill="url(#settingsGem)"/>
+
+<circle cx="32" cy="32" r="7"
+fill="#160b25"/>
+
+<circle cx="28" cy="27" r="4"
+fill="#fff"/>
+
+</symbol>
+
+<!-- CANLI DESTEK -->
+
+<symbol id="settingsHeadset" viewBox="0 0 64 64">
+
+<path d="M10 34V25A22 22 0 0 1 54 25V34"
+stroke="url(#settingsGold)"
+stroke-width="8"
+fill="none"/>
+
+<rect x="5" y="28" width="15" height="25" rx="6"
+fill="url(#settingsGold)"/>
+
+<rect x="44" y="28" width="15" height="25" rx="6"
+fill="url(#settingsGold)"/>
+
+<path d="M53 50Q53 61 34 59"
+stroke="url(#settingsGold)"
+stroke-width="4"
+fill="none"/>
+
+<rect x="26" y="55" width="14" height="8" rx="4"
+fill="url(#settingsGem)"/>
+
+</symbol>
+
+<!-- CIKIS SIMGESI -->
+
+<symbol id="settingsExit" viewBox="0 0 64 64">
+
+<path d="M8 5H39V59H8Z"
+fill="url(#settingsSilver)"
+stroke="#e6d5ed"/>
+
+<path d="M13 10L31 15V50L13 55Z"
+fill="url(#settingsRed)"/>
+
+<path d="M28 27H46V17L62 32L46 47V37H28Z"
+fill="url(#settingsRed)"
+stroke="#ffadb9"/>
+
+</symbol>
+
+</defs>
+</svg>
+
+<!-- UST MENU -->
 
 <header>
-<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+
+<a href="panel.html"
+class="nav animated-link"
+aria-label="Üye paneline dön">‹</a>
+
 <div class="brand">
+
 <h1>GAMEHAVOX</h1>
-<small>MLBB HESAP PAZARYERİ</small>
+
+<div class="sub">PREMIUM SETTINGS</div>
+
 </div>
+
+<a href="guvenlik.html"
+aria-label="Güvenlik merkezi">
+
+<svg class="header-shield" aria-hidden="true">
+<use href="#settingsShield"/>
+</svg>
+
+</a>
+
 </header>
 
 <main>
 
-<a class="back" href="panel.html">
-‹ Kontrol paneline dön
-</a>
+<div class="sub">
+BAĞIMSIZ PLATFORM • DEMO
+</div>
+
+<!-- ANA AYARLAR KARTI -->
 
 <section class="hero">
-<div class="eyebrow">✦ GAMEHAVOX CONTROL CENTER</div>
-<h2>⚙ Hesap Ayarları</h2>
-<p>Profil görünümünü ve demo tercihlerini kişiselleştir.</p>
 
-<div class="profile">
-<img class="avatar"
+<img class="watermark"
 src="gamehavox_yeni_kare_logo-1.png"
-alt="Demo profil">
+alt="">
 
-<div>
-<h3>Demo Üye</h3>
-<span class="member">♛ Standart Üye</span>
+<div class="hero-content">
+
+<div class="orb">
+
+<div class="ring"></div>
+<div class="ring two"></div>
+
+<svg viewBox="0 0 120 120"
+aria-hidden="true">
+
+<g class="gear">
+
+<path
+d="M50 20H70L73 31L81 35L92 31L103 49L95 58L95 66L103 75L92 93L80 89L72 94L70 105H50L47 94L39 89L28 93L17 75L25 66L25 58L17 49L28 31L39 35L47 31Z"
+fill="url(#settingsGold)"
+stroke="#fff0bb"
+stroke-width="1.5"/>
+
+<circle cx="60" cy="60" r="24"
+fill="#2a153d"
+stroke="#ad7425"
+stroke-width="5"/>
+
+</g>
+
+<g class="gem">
+
+<path d="M60 40L79 60L60 80L41 60Z"
+fill="url(#settingsGem)"
+stroke="#e6b5ff"/>
+
+<path d="M60 40V60H41Z"
+fill="#f1c5ff"/>
+
+<path d="M60 60H79L60 80Z"
+fill="#6321ae"/>
+
+</g>
+
+</svg>
+
 </div>
+
+<div class="sub">
+GAMEHAVOX CONTROL CENTER
 </div>
+
+<h2>AYARLAR MERKEZİ</h2>
+
+<div class="slogan" id="slogan">
+KONTROL TAMAMEN SENDE.
+</div>
+
+<div class="line"></div>
+
+</div>
+
 </section>
 
-<section class="section">
-<h3><span class="icon">♙</span> Profil Bilgileri</h3>
+<!-- HESAP YONETIMI -->
 
-<label for="nickname">Demo kullanıcı adı</label>
-
-<select id="nickname">
-<option>Demo Üye</option>
-<option>Shadow Player</option>
-<option>Legend Player</option>
-<option>Mythic Player</option>
-</select>
-
-<br><br>
-
-<label for="region">Sunucu bölgesi</label>
-
-<select id="region">
-<option>Türkiye</option>
-<option>Avrupa</option>
-<option>Asya</option>
-</select>
-</section>
-
-<section class="section">
-<h3><span class="icon">♧</span> Hesap Güvenliği</h3>
-
-<div class="notice">
-🛡 Bu sayfa demo sürümüdür.
-Gerçek hesap şifresi, e-posta veya doğrulama kodu istenmez.
-Gerçek kimlik doğrulama henüz etkin değildir.
-</div>
-</section>
-
-<section class="section">
-<h3><span class="icon">♢</span> Bildirim Tercihleri</h3>
-
-<div class="setting">
-<div>
-<strong>İlan bildirimleri</strong>
-<small>İlan güncellemeleri</small>
-</div>
-<label class="switch">
-<input type="checkbox" aria-label="İlan bildirimleri" checked>
-<span class="track"></span>
-</label>
+<div class="section">
+01 • HESAP YÖNETİMİ
 </div>
 
-<div class="setting">
-<div>
-<strong>Favori bildirimleri</strong>
-<small>Favori ilan değişiklikleri</small>
-</div>
-<label class="switch">
-<input type="checkbox" aria-label="Favori bildirimleri" checked>
-<span class="track"></span>
-</label>
-</div>
+<button class="item" id="profileInfo">
 
-<div class="setting">
-<div>
-<strong>Kampanya bildirimleri</strong>
-<small>Yeni etkinlik ve duyurular</small>
-</div>
-<label class="switch">
-<input type="checkbox" aria-label="Kampanya bildirimleri">
-<span class="track"></span>
-</label>
-</div>
-</section>
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsUser"/>
+</svg>
+</span>
 
-<section class="section">
-<h3><span class="icon">◈</span> Gizlilik Ayarları</h3>
+<span class="words">
+<b>Profil Bilgilerim</b>
+<small>Demo profil bilgilerini görüntüle</small>
+</span>
 
-<div class="setting">
-<div>
-<strong>Profil görünürlüğü</strong>
-<small>Demo profil görünümü</small>
-</div>
-<label class="switch">
-<input type="checkbox" aria-label="Profil görünürlüğü" checked>
-<span class="track"></span>
-</label>
-</div>
+<span class="arrow">›</span>
 
-<div class="setting">
-<div>
-<strong>Çevrim içi durumu</strong>
-<small>Aktiflik görünümü</small>
-</div>
-<label class="switch">
-<input type="checkbox" aria-label="Çevrim içi durumu">
-<span class="track"></span>
-</label>
-</div>
-</section>
-
-<section class="section">
-<h3><span class="icon">☾</span> Görünüm</h3>
-
-<div class="setting">
-<div>
-<strong>Neon ışık efektleri</strong>
-<small>Animasyonlu premium görünüm</small>
-</div>
-<label class="switch">
-<input id="effects" type="checkbox" aria-label="Neon ışık efektleri" checked>
-<span class="track"></span>
-</label>
-</div>
-</section>
-
-<button class="save" onclick="saveDemo()">
-✦ Demo Ayarlarını Uygula
 </button>
 
-<p id="message" role="status"></p>
+<a class="item animated-link"
+href="guvenlik.html">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsLock"/>
+</svg>
+</span>
+
+<span class="words">
+<b>Hesap Güvenliği</b>
+<small>Güvenlik merkezi</small>
+</span>
+
+<span class="arrow">›</span>
+
+</a>
+
+<button class="item" id="verificationInfo">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsUnverified"/>
+</svg>
+</span>
+
+<span class="words">
+<b>Profil Doğrulama</b>
+<small style="color:#ff758d">
+<span class="dot red"></span>
+&nbsp; Demo profil doğrulanmadı
+</small>
+</span>
+
+<span class="arrow">›</span>
+
+</button>
+
+<!-- KISISEL TERCIHLER -->
+
+<div class="section">
+02 • KİŞİSEL TERCİHLER
+</div>
+
+<div class="item">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsBell"/>
+</svg>
+</span>
+
+<span class="words">
+<b>Bildirimler</b>
+<small>Demo bildirim tercihleri</small>
+</span>
+
+<button class="toggle on"
+data-setting="notifications"
+role="switch"
+aria-checked="true"
+aria-label="Bildirimler">
+
+<span></span>
+
+</button>
+
+</div>
+
+<div class="item">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsMoon"/>
+</svg>
+</span>
+
+<span class="words">
+<b>Gece Modu</b>
+<small>Koyu premium tema</small>
+</span>
+
+<button class="toggle on"
+data-setting="night"
+role="switch"
+aria-checked="true"
+aria-label="Gece modu">
+
+<span></span>
+
+</button>
+
+</div>
+
+<div class="item">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsEye"/>
+</svg>
+</span>
+
+<span class="words">
+<b>Profil Görünürlüğü</b>
+<small>Örnek gizlilik tercihi</small>
+</span>
+
+<button class="toggle"
+data-setting="visibility"
+role="switch"
+aria-checked="false"
+aria-label="Profil görünürlüğü">
+
+<span></span>
+
+</button>
+
+</div>
+
+<!-- DESTEK VE OTURUM -->
+
+<div class="section">
+03 • DESTEK VE OTURUM
+</div>
+
+<a class="item animated-link"
+href="canli-destek.html">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsHeadset"/>
+</svg>
+</span>
+
+<span class="words">
+<b>Canlı Destek</b>
+<small style="color:#79ffb6">
+<span class="dot"></span>
+&nbsp; Demo destek aktif
+</small>
+</span>
+
+<span class="arrow">›</span>
+
+</a>
+
+<button class="item danger" id="logoutButton">
+
+<span class="ico">
+<svg aria-hidden="true">
+<use href="#settingsExit"/>
+</svg>
+</span>
+
+<span class="words">
+<b>ÇIKIŞ YAP</b>
+<small>Demo üye panelinden ayrıl</small>
+</span>
+
+<span class="arrow">›</span>
+
+</button>
+
+<div class="status">
+
+<span class="dot"></span>
+
+&nbsp; DEMO SİSTEM AKTİF
+
+</div>
+
+<p class="demo-note">
+
+Bu sayfa örnek ayarlar merkezidir.
+Tercihler yalnızca bu tarayıcıda saklanır.
+Gerçek hesap, kimlik veya biyometrik veri işlenmez.
+
+</p>
 
 </main>
 
+<!-- BILGI PENCERESI -->
+
+<dialog id="infoDialog">
+
+<h3 id="dialogTitle">GAMEHAVOX</h3>
+
+<p id="dialogText"></p>
+
+<div class="dialog-actions">
+
+<button id="dialogClose">Kapat</button>
+
+<button id="dialogConfirm"
+class="exit-confirm"
+hidden>Çıkış Yap</button>
+
+</div>
+
+</dialog>
+
+<!-- KAYIT BILDIRIMI -->
+
+<div class="toast"
+id="toast"
+role="status"
+hidden></div>
+
+<!-- ALT BOLUM -->
+
 <footer>
-<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
-<br>
-GAMEHAVOX © 2026
-<br><br>
-Bağımsız oyun pazaryeri tasarım demosu
+
+<img src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<h2>GAMEHAVOX</h2>
+
+<div class="sub" style="margin-top:10px">
+BAĞIMSIZ PLATFORM • DEMO
+</div>
+
 </footer>
 
-<style>
-body.no-effects::after,
-body.no-effects .avatar,
-body.no-effects .save{
-animation:none;
-}
-body.no-effects::after{
-opacity:0;
-}
-</style>
-
 <script>
-function saveDemo(){
-document.querySelector('.profile h3').textContent =
-document.getElementById('nickname').value;
 
-document.getElementById('message').textContent =
-'✓ Demo tercihleriniz bu ekranda uygulandı. Bilgiler kaydedilmedi.';
+/* HAREKET TERCIHI */
+
+const reducedMotion=window.matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches;
+
+/* DEMO AYARLARINI SAKLAMA */
+
+const storageKey="gamehavox_demo_settings";
+
+const defaults={
+notifications:true,
+night:true,
+visibility:false
+};
+
+let settings={...defaults};
+
+try{
+
+const saved=JSON.parse(
+localStorage.getItem(storageKey)||"{}"
+);
+
+Object.keys(defaults).forEach(key=>{
+
+if(typeof saved[key]==="boolean"){
+settings[key]=saved[key];
 }
 
-document.getElementById('effects').addEventListener('change',function(){
-document.body.classList.toggle('no-effects',!this.checked);
 });
+
+}catch(error){
+
+settings={...defaults};
+
+}
+
+/* KAYIT MESAJI */
+
+let toastTimer;
+
+function showToast(message){
+
+const toast=document.getElementById("toast");
+
+toast.textContent=message;
+toast.hidden=false;
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+
+toast.hidden=true;
+
+},2200);
+
+}
+
+/* AYARLARI EKRANA UYGULA */
+
+function applySettings(){
+
+document.body.dataset.night=
+String(settings.night);
+
+document.querySelectorAll("[data-setting]")
+.forEach(button=>{
+
+const key=button.dataset.setting;
+const enabled=settings[key];
+
+button.classList.toggle("on",enabled);
+
+button.setAttribute(
+"aria-checked",
+String(enabled)
+);
+
+});
+
+}
+
+applySettings();
+
+/* AYAR DUGMELERI */
+
+document.querySelectorAll("[data-setting]")
+.forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+const key=button.dataset.setting;
+
+settings[key]=!settings[key];
+
+applySettings();
+
+try{
+
+localStorage.setItem(
+storageKey,
+JSON.stringify(settings)
+);
+
+showToast("✓ Demo tercih kaydedildi");
+
+}catch(error){
+
+showToast(
+"Tercih değişti ancak kalıcı kayıt yapılamadı."
+);
+
+}
+
+animateItem(button.closest(".item"));
+
+});
+
+});
+
+/* DOKUNMA ANIMASYONU */
+
+function animateItem(element){
+
+if(!element)return;
+
+element.classList.remove("hit");
+
+void element.offsetWidth;
+
+element.classList.add("hit");
+
+setTimeout(()=>{
+
+element.classList.remove("hit");
+
+},450);
+
+}
+
+/* BILGI PENCERELERI */
+
+const dialog=document.getElementById("infoDialog");
+
+const confirmButton=
+document.getElementById("dialogConfirm");
+
+function openInfo(title,message,confirmExit=false){
+
+document.getElementById("dialogTitle")
+.textContent=title;
+
+document.getElementById("dialogText")
+.textContent=message;
+
+confirmButton.hidden=!confirmExit;
+
+if(!dialog.open){
+
+dialog.showModal();
+
+}
+
+}
+
+/* PROFIL BILGILERI */
+
+document.getElementById("profileInfo")
+.addEventListener("click",function(){
+
+animateItem(this);
+
+openInfo(
+"PROFİL BİLGİLERİM",
+"Kullanıcı adı: Demo Üye • Üyelik seviyesi: Standart • Hesap türü: Demo. Gerçek kişisel bilgi kaydedilmez."
+);
+
+});
+
+/* PROFIL DOGRULAMA BILGISI */
+
+document.getElementById("verificationInfo")
+.addEventListener("click",function(){
+
+animateItem(this);
+
+openInfo(
+"PROFİL DOĞRULANMADI",
+"Bu demo profil doğrulanmamıştır. Profil kalkanı ve parmak izi animasyonları yalnızca görsel önizlemedir. Kimlik veya biyometrik doğrulama yapılmaz."
+);
+
+});
+
+/* CIKIS ONAYI */
+
+document.getElementById("logoutButton")
+.addEventListener("click",function(){
+
+animateItem(this);
+
+openInfo(
+"ÇIKIŞ YAP",
+"Demo üye panelinden ayrılmak istediğine emin misin?",
+true
+);
+
+});
+
+document.getElementById("dialogClose")
+.addEventListener("click",()=>{
+
+dialog.close();
+
+});
+
+confirmButton.addEventListener("click",()=>{
+
+dialog.close();
+
+location.href="index.html";
+
+});
+
+/* SAYFA GECISLERI */
+
+let navigating=false;
+
+document.querySelectorAll(".animated-link")
+.forEach(link=>{
+
+link.addEventListener("click",event=>{
+
+if(
+event.ctrlKey||
+event.metaKey||
+event.shiftKey||
+event.altKey
+)return;
+
+event.preventDefault();
+
+if(navigating)return;
+
+navigating=true;
+
+animateItem(link);
+
+setTimeout(()=>{
+
+location.href=link.href;
+
+},reducedMotion?0:400);
+
+});
+
+});
+
+window.addEventListener("pageshow",()=>{
+
+navigating=false;
+
+});
+
+/* HAREKETLI SLOGAN */
+
+const phrases=[
+
+"KONTROL TAMAMEN SENDE.",
+
+"KENDİ TARZINI YANSIT.",
+
+"OYUN TUTKUNU BİR ÜST SEVİYEYE TAŞI.",
+
+"GAMEHAVOX • PREMIUM SETTINGS"
+
+];
+
+let phraseIndex=0;
+let letterIndex=0;
+
+const slogan=document.getElementById("slogan");
+
+function typeText(){
+
+slogan.textContent=
+phrases[phraseIndex].slice(0,letterIndex);
+
+letterIndex++;
+
+if(letterIndex>phrases[phraseIndex].length){
+
+phraseIndex=(phraseIndex+1)%phrases.length;
+
+letterIndex=0;
+
+setTimeout(typeText,2500);
+
+}else{
+
+setTimeout(typeText,55);
+
+}
+
+}
+
+if(!reducedMotion){
+
+typeText();
+
+}
+
 </script>
+
+<!-- ORTAK MENU VE CANLI DEMO DESTEK -->
+
+<script src="menu.js"></script>
 
 </body>
 </html>
