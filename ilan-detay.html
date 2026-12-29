@@ -1,0 +1,1611 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100719">
+<title>Premium İlan Detayı | GAMEHAVOX</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{
+--sync:2.2s;
+--purple:#b64cff;
+--neon:#ce80ff;
+--gold:#ffd078;
+}
+
+body{
+margin:0;
+min-height:100vh;
+font-family:Arial,sans-serif;
+color:#f4e8ff;
+background:
+radial-gradient(ellipse at 0% 20%,#45116b88,transparent 45%),
+radial-gradient(ellipse at 100% 75%,#54148988,transparent 45%),
+#090610;
+}
+
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* UST MENU */
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:18px 14px;
+background:#10091d;
+border-bottom:1px solid #7434a4;
+}
+
+.brand{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+text-align:center;
+}
+
+.brand img{
+width:38px;
+height:38px;
+border-radius:8px;
+object-fit:cover;
+}
+
+.brand h1{
+margin:0;
+font-size:clamp(18px,5vw,32px);
+font-weight:900;
+font-style:italic;
+background:linear-gradient(
+110deg,#fff,#ad96c5,#fff,#b64cff
+);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.brand small{
+display:block;
+color:#c5afd8;
+font-size:8px;
+letter-spacing:1.5px;
+margin-top:5px;
+}
+
+.menu{
+border:1px solid #a65ed9;
+border-radius:12px;
+padding:10px;
+background:#21132f;
+color:#d8a5ff;
+font-size:20px;
+}
+
+.fav{
+position:relative;
+flex-shrink:0;
+width:46px;
+height:46px;
+padding:5px;
+border:1px solid #a65ed9;
+border-radius:50%;
+background:#21132f;
+animation:pulse var(--sync) infinite;
+}
+
+.fav svg{
+width:100%;
+height:100%;
+animation:shine var(--sync) infinite;
+}
+
+.fav::after,
+.fav::before{
+content:"";
+position:absolute;
+inset:-5px;
+border:2px solid transparent;
+border-top-color:#e7baff;
+border-bottom-color:#9f28e8;
+border-radius:50%;
+animation:spin 4.4s linear infinite;
+pointer-events:none;
+}
+
+.fav::before{
+inset:-9px;
+border-top-color:transparent;
+border-right-color:#ce80ff;
+animation-direction:reverse;
+}
+
+.fav.active{
+background:#7132a0;
+border-color:#f5d5ff;
+box-shadow:0 0 20px #ce80ff;
+}
+
+main{
+max-width:900px;
+margin:auto;
+padding:14px;
+}
+
+.demo{
+text-align:center;
+font-size:10px;
+letter-spacing:1.4px;
+color:#c2a6d7;
+margin:8px 0 16px;
+line-height:1.7;
+}
+
+/* PREMIUM GALERI */
+
+.hero{
+border:1px solid #bd68ff;
+border-radius:22px;
+padding:12px;
+background:linear-gradient(
+145deg,#2e1747,#160d24
+);
+box-shadow:
+0 0 20px #a32aff33,
+inset 0 -3px 16px #a32aff33;
+text-align:center;
+}
+
+.gallery{
+height:285px;
+position:relative;
+overflow:hidden;
+border-radius:15px;
+background:radial-gradient(
+ellipse at center,
+#642e8d,#1c102f 60%,#0e0818
+);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.ring{
+position:absolute;
+width:180px;
+height:180px;
+top:20px;
+border:2px solid transparent;
+border-top-color:#d9a3ff;
+border-bottom-color:#a32aff;
+border-radius:50%;
+animation:spin 4.4s linear infinite;
+pointer-events:none;
+}
+
+.ring.second{
+width:198px;
+height:198px;
+top:11px;
+animation-direction:reverse;
+border-bottom-color:transparent;
+border-right-color:#ce80ff;
+}
+
+.big{
+width:145px;
+height:145px;
+position:relative;
+animation:shine var(--sync) infinite;
+}
+
+.galleryTitle{
+font-size:22px;
+font-weight:900;
+font-style:italic;
+color:#ffd078;
+margin-top:25px;
+}
+
+.sub{
+font-size:9px;
+letter-spacing:1.4px;
+color:#c5afd8;
+margin-top:9px;
+}
+
+.arrow{
+position:absolute;
+top:42%;
+width:34px;
+height:42px;
+border:1px solid #a65ed9;
+border-radius:10px;
+background:#190e29cc;
+color:#fff;
+font-size:28px;
+}
+
+.left{left:8px}
+.right{right:8px}
+
+.count{
+position:absolute;
+bottom:10px;
+right:10px;
+font-size:11px;
+color:#d6b6ef;
+background:#100719;
+padding:6px 10px;
+border-radius:8px;
+}
+
+/* GALERI SECENEKLERI */
+
+.thumbs,.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+}
+
+.thumbs{
+margin:12px 0 20px;
+}
+
+.thumbs button,.stats article{
+background:radial-gradient(
+ellipse at top,#472366,#1b102a
+);
+border:1px solid #8850b5;
+border-radius:14px;
+color:#e9d3ff;
+padding:12px 3px;
+text-align:center;
+}
+
+.thumbs button.selected{
+border-color:#e1b4ff;
+animation:pulse var(--sync) infinite;
+}
+
+.thumbs svg{
+width:52px;
+height:52px;
+display:block;
+margin:auto;
+animation:shine var(--sync) infinite;
+}
+
+.thumbs small{
+display:block;
+font-size:12px;
+margin-top:7px;
+}
+
+.tag{
+display:inline-block;
+color:#ffd078;
+border:1px solid #c99c4d;
+border-radius:20px;
+padding:9px 15px;
+font-size:11px;
+background:#38251d;
+font-weight:bold;
+}
+
+.hero h2{
+font-size:clamp(22px,6vw,32px);
+font-weight:900;
+font-style:italic;
+margin:18px 0 5px;
+}
+
+/* HAREKETLI YAZI */
+
+.ticker{
+min-height:85px;
+display:grid;
+place-items:center;
+font-family:"Arial Black","Trebuchet MS",Arial,sans-serif;
+font-size:clamp(12px,3.5vw,18px);
+font-weight:900;
+font-style:italic;
+letter-spacing:1.5px;
+line-height:1.7;
+padding:10px 4px;
+animation:textGlow var(--sync) infinite;
+}
+
+.line{
+height:2px;
+background:linear-gradient(
+90deg,transparent,#ce80ff,transparent
+);
+margin-bottom:7px;
+}
+
+/* ALTIN FIYAT KARTI */
+
+.price{
+margin:16px 0;
+border:1px solid #dfb665;
+border-radius:18px;
+text-align:center;
+padding:24px 10px;
+background:radial-gradient(
+ellipse at top,#583b21,#21132f 80%
+);
+}
+
+.price small{
+color:#e2c68d;
+font-size:11px;
+letter-spacing:2px;
+}
+
+.price strong{
+display:block;
+font-size:42px;
+font-weight:900;
+font-style:italic;
+background:linear-gradient(
+180deg,#fff4c2,#ffd078,#b17a29
+);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+margin:10px 0;
+filter:drop-shadow(0 3px 2px #0008);
+}
+
+.price div{
+font-size:10px;
+letter-spacing:1px;
+color:#c9b7d4;
+}
+
+/* METALIK ISTATISTIKLER */
+
+.stats article{
+padding:20px 3px;
+}
+
+.stats svg{
+width:65px;
+height:65px;
+max-width:90%;
+animation:shine var(--sync) infinite;
+}
+
+.stats .gold{
+border-color:#dfb665;
+background:radial-gradient(
+ellipse at top,#50351d,#1e122a 75%
+);
+}
+
+.stats b{
+display:block;
+font-size:30px;
+font-weight:900;
+font-style:italic;
+margin:10px 0;
+}
+
+.gold b{color:#ffd078}
+
+.stats small{
+font-size:12px;
+color:#d0b8e4;
+}
+
+/* HESAP BILGILERI */
+
+h3{
+font-size:13px;
+letter-spacing:1.5px;
+color:#d6b8ef;
+margin:25px 0 12px;
+}
+
+.details,.description,.seller{
+border:1px solid #7846a3;
+border-radius:15px;
+background:#1d112b;
+padding:14px;
+}
+
+.details div{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+border-bottom:1px solid #63348a55;
+padding:14px 0;
+font-size:13px;
+color:#cdb4df;
+}
+
+.details div:last-child{border:0}
+
+.details b{
+color:#f2e7ff;
+text-align:right;
+}
+
+/* SATICI PROFILI */
+
+.seller{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.avatar{
+width:62px;
+height:62px;
+flex-shrink:0;
+object-fit:cover;
+border:2px solid #ce80ff;
+border-radius:50%;
+background:#3b175d;
+animation:pulse var(--sync) infinite;
+}
+
+.seller small,.stars{
+display:block;
+font-size:11px;
+margin-top:6px;
+color:#c5afd8;
+}
+
+.stars{
+color:#ffd078;
+font-size:22px;
+letter-spacing:2px;
+}
+
+.seller button{
+margin-left:auto;
+border:0;
+background:transparent;
+color:#ce80ff;
+font-size:30px;
+}
+
+.description,.security p{
+font-size:13px;
+line-height:1.8;
+color:#d8c6e6;
+}
+
+/* GUVENLIK UYARISI */
+
+.security{
+border:1px solid #c99c4d;
+border-radius:15px;
+background:linear-gradient(
+135deg,#38251d,#21132f
+);
+padding:16px;
+margin-top:18px;
+color:#ffd078;
+font-size:13px;
+}
+
+.security p{margin-bottom:0}
+
+/* ISLEM BUTONLARI */
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:18px;
+}
+
+.actions button{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:16px 5px;
+border:1px solid #ce80ff;
+border-radius:14px;
+background:linear-gradient(
+135deg,#7132b3,#3a155b
+);
+color:#fff;
+font-size:12px;
+font-weight:900;
+}
+
+.actions button:last-child{
+background:linear-gradient(
+135deg,#ffe4a0,#c78b35,#f6cc72
+);
+border-color:#ffe7ad;
+color:#38220e;
+}
+
+.actions svg{
+width:36px;
+height:36px;
+}
+
+.actions button:active{
+transform:scale(.97);
+}
+
+/* ALT LOGO */
+
+footer{
+text-align:center;
+padding:25px 10px;
+border-top:1px solid #7337a1;
+background:radial-gradient(
+ellipse at bottom,#401166,transparent 75%
+);
+}
+
+footer img{
+width:70px;
+height:70px;
+object-fit:contain;
+border-radius:50%;
+}
+
+footer h2{
+font-weight:900;
+font-style:italic;
+background:linear-gradient(
+110deg,#fff,#b9a8d4,#fff,#ba36ff
+);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+margin:8px 0;
+}
+
+footer p{
+font-size:10px;
+letter-spacing:2px;
+color:#bba2cf;
+}
+
+/* DEMO ISLEM PENCERESI */
+
+dialog{
+width:calc(100% - 30px);
+max-width:440px;
+padding:22px;
+border:1px solid #ce80ff;
+border-radius:18px;
+background:#21132f;
+color:#f2e7ff;
+box-shadow:0 0 30px #a32aff66;
+}
+
+dialog::backdrop{
+background:#090610cc;
+}
+
+dialog h2{
+color:#ffd078;
+font-size:20px;
+font-style:italic;
+}
+
+dialog p{
+font-size:14px;
+line-height:1.7;
+color:#d8c6e6;
+}
+
+.close{
+width:100%;
+padding:13px;
+border:1px solid #ce80ff;
+border-radius:12px;
+background:linear-gradient(
+135deg,#7132b3,#a829d5
+);
+}
+
+#toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:max-content;
+max-width:90%;
+padding:13px 18px;
+border:1px solid #ce77ff;
+border-radius:12px;
+background:#32174c;
+box-shadow:0 0 20px #b22aff55;
+font-size:13px;
+z-index:30;
+}
+
+[hidden]{display:none!important}
+
+/* SENKRONIZE MOR ISIKLAR */
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@keyframes pulse{
+0%,50%,100%{
+box-shadow:0 0 4px #a32aff;
+}
+15%,35%{
+box-shadow:
+0 0 15px #ce80ff,
+0 0 25px #a32aff;
+}
+}
+
+@keyframes shine{
+0%,50%,100%{
+filter:brightness(1)
+drop-shadow(0 4px 3px #0008);
+}
+15%,35%{
+filter:brightness(1.22)
+drop-shadow(0 0 8px #b64cff88);
+}
+}
+
+@keyframes textGlow{
+0%,50%,100%{
+color:#b67ce2;
+}
+15%,35%{
+color:#f0d8ff;
+text-shadow:
+0 0 8px #ce80ff,
+0 0 18px #a32aff;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PREMIUM METALIK SVG SIMGELERI -->
+
+<svg width="0" height="0"
+style="position:absolute"
+aria-hidden="true">
+
+<defs>
+
+<linearGradient id="g" x2=".8" y2="1">
+<stop stop-color="#fff8d5"/>
+<stop offset=".27" stop-color="#f8d17b"/>
+<stop offset=".5" stop-color="#98601c"/>
+<stop offset=".76" stop-color="#ffe4a0"/>
+<stop offset="1" stop-color="#a36c22"/>
+</linearGradient>
+
+<linearGradient id="s" x2=".8" y2="1">
+<stop stop-color="#fff"/>
+<stop offset=".3" stop-color="#c6bdd9"/>
+<stop offset=".58" stop-color="#534961"/>
+<stop offset=".8" stop-color="#eee6ff"/>
+<stop offset="1" stop-color="#81738f"/>
+</linearGradient>
+
+<linearGradient id="p" x2=".8" y2="1">
+<stop stop-color="#f7d6ff"/>
+<stop offset=".3" stop-color="#ce76ff"/>
+<stop offset=".55" stop-color="#7b23c7"/>
+<stop offset="1" stop-color="#290b54"/>
+</linearGradient>
+
+<!-- ALTIN RUTBE ARMASI -->
+
+<symbol id="rankIcon" viewBox="0 0 100 100">
+
+<path
+d="M50 8L72 25L94 20L83 52L91 66L50 97L9 66L17 52L6 20L28 25Z"
+fill="#57341b"
+stroke="#d9a64f"
+stroke-width="2"/>
+
+<path
+d="M50 3L72 20L94 15L80 48L87 61L50 91L13 61L20 48L6 15L28 20Z"
+fill="url(#g)"
+stroke="#fff0bc"
+stroke-width="1.5"/>
+
+<path
+d="M50 15L75 38L70 65L50 83L30 65L25 38Z"
+fill="#32144c"
+stroke="#f5d27d"
+stroke-width="2"/>
+
+<path
+d="M50 21L70 43L50 74L30 43Z"
+fill="url(#p)"
+stroke="#f2c9ff"/>
+
+<path
+d="M50 21L50 46L30 43Z"
+fill="#eecaff"/>
+
+<path
+d="M50 46L70 43L50 74Z"
+fill="#53108e"/>
+
+<path
+d="M24 8L37 20L50 4L63 20L76 8L70 29H30Z"
+fill="url(#g)"
+stroke="#ffe6a1"/>
+
+</symbol>
+
+<!-- GUMUS CAPRAZ KILICLAR -->
+
+<symbol id="heroIcon" viewBox="0 0 100 100">
+
+<path
+d="M50 9L81 25L88 65L50 94L12 65L19 25Z"
+fill="#25113b"
+stroke="#a95de0"
+stroke-width="3"/>
+
+<path
+d="M13 9L32 15L79 70L88 69L93 76L81 87L73 82L73 75L20 28Z"
+fill="url(#s)"
+stroke="#e8dcff"/>
+
+<path
+d="M87 9L68 15L21 70L12 69L7 76L19 87L27 82L27 75L80 28Z"
+fill="url(#s)"
+stroke="#e8dcff"/>
+
+<path
+d="M87 9L23 76L21 70L68 15Z"
+fill="#fff"
+opacity=".45"/>
+
+<path
+d="M13 9L77 76L79 70L32 15Z"
+fill="#fff"
+opacity=".45"/>
+
+<path
+d="M12 64L36 85L30 92L6 71ZM88 64L64 85L70 92L94 71Z"
+fill="url(#g)"
+stroke="#ffe2a0"/>
+
+<path
+d="M50 32L65 50L50 68L35 50Z"
+fill="url(#p)"
+stroke="#edcaff"
+stroke-width="2"/>
+
+</symbol>
+
+<!-- MOR KRISTAL KOSTUM -->
+
+<symbol id="skinIcon" viewBox="0 0 100 100">
+
+<path
+d="M50 5L91 30L83 77L50 97L17 77L9 30Z"
+fill="url(#s)"
+stroke="#e8d5ff"
+stroke-width="2"/>
+
+<path
+d="M50 14L81 34L75 71L50 87L25 71L19 34Z"
+fill="#21102e"
+stroke="#b66aff"/>
+
+<path
+d="M50 20L77 39L50 82L23 39Z"
+fill="url(#p)"
+stroke="#f1c9ff"
+stroke-width="1.5"/>
+
+<path
+d="M50 20L50 42L23 39Z"
+fill="#f0c5ff"/>
+
+<path
+d="M50 42L77 39L50 82Z"
+fill="#5717a1"/>
+
+<path
+d="M50 42L23 39L50 82Z"
+fill="#aa4af1"/>
+
+<path
+d="M82 8V28M72 18H92"
+stroke="#f5dcff"
+stroke-width="2.5"
+stroke-linecap="round"/>
+
+</symbol>
+
+<!-- METALIK KRISTAL KALP -->
+
+<symbol id="favIcon" viewBox="0 0 100 100">
+
+<path
+d="M50 88L12 49C-10 18 30 1 50 28C70 1 110 18 88 49Z"
+fill="url(#s)"
+stroke="#f6eaff"
+stroke-width="2"/>
+
+<path
+d="M50 76L20 45C4 23 34 12 50 40C66 12 96 23 80 45Z"
+fill="url(#p)"
+stroke="#e8b2ff"
+stroke-width="2"/>
+
+<path
+d="M50 40L20 45L50 76Z"
+fill="#c36bff"
+opacity=".6"/>
+
+<path
+d="M50 40L80 45L50 76Z"
+fill="#4c0c83"
+opacity=".6"/>
+
+<path
+d="M19 24L26 24M22.5 20V28"
+stroke="#fff"
+stroke-width="2"
+stroke-linecap="round"/>
+
+</symbol>
+
+<!-- ALTIN MESAJ SIMGESI -->
+
+<symbol id="messageIcon" viewBox="0 0 100 100">
+
+<rect x="8" y="23"
+width="84" height="61" rx="9"
+fill="#80501b"/>
+
+<rect x="6" y="17"
+width="84" height="61" rx="9"
+fill="url(#g)"
+stroke="#fff0bc"
+stroke-width="2"/>
+
+<path
+d="M8 73L38 45M88 73L58 45"
+fill="none"
+stroke="#92601d"
+stroke-width="2"/>
+
+<path
+d="M8 22L42 52Q48 58 54 52L88 22"
+fill="url(#g)"
+stroke="#ffe7ac"
+stroke-width="2"/>
+
+</symbol>
+
+<!-- ALTIN ALISVERIS CANTASI -->
+
+<symbol id="bagIcon" viewBox="0 0 100 100">
+
+<path
+d="M33 32V23Q33 6 50 6Q67 6 67 23V32"
+fill="none"
+stroke="#93601e"
+stroke-width="9"/>
+
+<path
+d="M33 32V23Q33 6 50 6Q67 6 67 23V32"
+fill="none"
+stroke="#ffe4a2"
+stroke-width="5"/>
+
+<path
+d="M17 28H82L92 88L26 95L9 83Z"
+fill="#78501b"/>
+
+<path
+d="M17 28H78L85 87H9Z"
+fill="url(#g)"
+stroke="#ffe9ae"
+stroke-width="2"/>
+
+<circle cx="47" cy="58" r="18"
+fill="#43274d"
+stroke="#ffe3a1"
+stroke-width="2"/>
+
+<path
+d="M37 58L44 65L58 49"
+fill="none"
+stroke="#ffda7c"
+stroke-width="5"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
+</symbol>
+
+</defs>
+</svg>
+
+<!-- UST MENU -->
+
+<header>
+
+<a href="panel.html"
+class="menu"
+aria-label="Üye paneline dön">
+☰
+</a>
+
+<div class="brand">
+
+<img
+src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<div>
+<h1>GAMEHAVOX</h1>
+<small>MLBB HESAP PAZARYERİ</small>
+</div>
+
+</div>
+
+<button
+id="favButton"
+class="fav"
+aria-label="Demo favorilere ekle"
+aria-pressed="false">
+
+<svg viewBox="0 0 100 100">
+<use href="#favIcon"/>
+</svg>
+
+</button>
+
+</header>
+
+<main>
+
+<p class="demo">
+BAĞIMSIZ PLATFORM • DEMO İLAN
+</p>
+
+<!-- ANA ILAN GALERISI -->
+
+<section class="hero">
+
+<div class="gallery" id="gallery">
+
+<div class="ring"></div>
+<div class="ring second"></div>
+
+<svg class="big" viewBox="0 0 100 100">
+<use id="mainIcon" href="#rankIcon"/>
+</svg>
+
+<div class="galleryTitle" id="galleryTitle">
+MYTHICAL GLORY
+</div>
+
+<small class="sub">
+PREMIUM KOLEKSİYON • TEMSİLİ SİMGE
+</small>
+
+<button
+class="arrow left"
+id="prev"
+aria-label="Önceki görsel">
+‹
+</button>
+
+<button
+class="arrow right"
+id="next"
+aria-label="Sonraki görsel">
+›
+</button>
+
+<span id="count" class="count">
+1 / 3
+</span>
+
+</div>
+
+<!-- GALERI BUTONLARI -->
+
+<div class="thumbs">
+
+<button data-i="0"
+aria-label="Rütbe görseli">
+
+<svg viewBox="0 0 100 100">
+<use href="#rankIcon"/>
+</svg>
+
+<small>Rütbe</small>
+
+</button>
+
+<button data-i="1"
+aria-label="Kahraman görseli">
+
+<svg viewBox="0 0 100 100">
+<use href="#heroIcon"/>
+</svg>
+
+<small>Kahraman</small>
+
+</button>
+
+<button data-i="2"
+aria-label="Kostüm görseli">
+
+<svg viewBox="0 0 100 100">
+<use href="#skinIcon"/>
+</svg>
+
+<small>Kostüm</small>
+
+</button>
+
+</div>
+
+<div class="tag">
+♛ PREMIUM KOLEKSİYON
+</div>
+
+<h2>
+MLBB PREMIUM MİSTİK HESAP
+</h2>
+
+<div class="ticker" id="ticker">
+EFSANEVİ KOLEKSİYONU KEŞFEDİN.
+</div>
+
+<div class="line"></div>
+
+</section>
+
+<!-- PREMIUM FIYAT -->
+
+<section class="price">
+
+<small>ÖRNEK İLAN FİYATI</small>
+
+<strong>8.500 ₺</strong>
+
+<div>
+GERÇEK SATIŞA AÇIK DEĞİLDİR
+</div>
+
+</section>
+
+<!-- HESAP ISTATISTIKLERI -->
+
+<section class="stats">
+
+<article>
+
+<svg viewBox="0 0 100 100">
+<use href="#heroIcon"/>
+</svg>
+
+<b>125</b>
+
+<small>Kahraman</small>
+
+</article>
+
+<article>
+
+<svg viewBox="0 0 100 100">
+<use href="#skinIcon"/>
+</svg>
+
+<b>350</b>
+
+<small>Kostüm</small>
+
+</article>
+
+<article class="gold">
+
+<svg viewBox="0 0 100 100">
+<use href="#rankIcon"/>
+</svg>
+
+<b>60</b>
+
+<small>Mistik yıldız</small>
+
+</article>
+
+</section>
+
+<!-- HESAP OZELLIKLERI -->
+
+<h3>HESAP ÖZELLİKLERİ</h3>
+
+<section class="details">
+
+<div>
+<span>Oyun</span>
+<b>Mobile Legends</b>
+</div>
+
+<div>
+<span>Sunucu</span>
+<b>Türkiye</b>
+</div>
+
+<div>
+<span>Rütbe</span>
+<b>Mythical Glory</b>
+</div>
+
+<div>
+<span>Kahraman sayısı</span>
+<b>125</b>
+</div>
+
+<div>
+<span>Kostüm sayısı</span>
+<b>350</b>
+</div>
+
+<div>
+<span>Legend kostüm</span>
+<b>5</b>
+</div>
+
+<div>
+<span>İlan durumu</span>
+<b>Demo</b>
+</div>
+
+</section>
+
+<!-- SATICI PROFILI -->
+
+<h3>SATICI PROFİLİ</h3>
+
+<section class="seller">
+
+<img
+class="avatar"
+src="gamehavox_yeni_kare_logo-1.png"
+alt="Demo satıcı">
+
+<div>
+
+<b>Demo Satıcı</b>
+
+<small>
+Standart Üye • Örnek profil
+</small>
+
+<span class="stars">
+☆☆☆☆☆
+</span>
+
+</div>
+
+<button
+id="profile"
+aria-label="Satıcı bilgileri">
+›
+</button>
+
+</section>
+
+<!-- ILAN ACIKLAMASI -->
+
+<h3>İLAN AÇIKLAMASI</h3>
+
+<div class="description">
+
+Geniş kahraman ve kostüm koleksiyonuna
+sahip örnek Mobile Legends hesabı.
+
+<br><br>
+
+Bu ilan GAMEHAVOX premium ilan
+tasarımını test etmek amacıyla
+hazırlanmıştır.
+
+Hesap özellikleri, fiyat ve satıcı
+bilgileri temsilidir.
+
+</div>
+
+<!-- ALTIN GUVENLIK UYARISI -->
+
+<section class="security">
+
+<b>⚠ GÜVENLİ ALIŞVERİŞ</b>
+
+<p>
+Şifrenizi, doğrulama kodlarınızı ve
+kişisel hesap bilgilerinizi kimseyle
+paylaşmayın.
+</p>
+
+<p>
+Bu demo üzerinden gerçek ödeme,
+hesap satışı veya hesap teslimatı
+yapılmaz.
+</p>
+
+</section>
+
+<!-- ISLEM BUTONLARI -->
+
+<div class="actions">
+
+<button id="message">
+
+<svg viewBox="0 0 100 100">
+<use href="#messageIcon"/>
+</svg>
+
+SATICIYA MESAJ
+
+</button>
+
+<button id="purchase">
+
+<svg viewBox="0 0 100 100">
+<use href="#bagIcon"/>
+</svg>
+
+SATIN AL · DEMO
+
+</button>
+
+</div>
+
+<p class="demo">
+GAMEHAVOX • PREMIUM İLAN MERKEZİ
+</p>
+
+</main>
+
+<!-- DEMO ISLEM PENCERESI -->
+
+<dialog id="demoDialog">
+
+<h2 id="dialogTitle">
+DEMO İŞLEM
+</h2>
+
+<p id="dialogText"></p>
+
+<button
+class="close"
+onclick="document.getElementById('demoDialog').close()">
+Kapat
+</button>
+
+</dialog>
+
+<!-- ALT LOGO -->
+
+<footer>
+
+<img
+src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<h2>GAMEHAVOX</h2>
+
+<p>MLBB HESAP PAZARYERİ</p>
+
+<p>BAĞIMSIZ PLATFORM • DEMO</p>
+
+</footer>
+
+<div id="toast"
+role="status"
+hidden></div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+/* GALERI BILGILERI */
+
+const slides=[
+
+["rankIcon","MYTHICAL GLORY"],
+
+["heroIcon","125 KAHRAMAN"],
+
+["skinIcon","350 KOSTÜM"]
+
+];
+
+let currentSlide=0;
+
+function renderGallery(){
+
+$("mainIcon").setAttribute(
+"href",
+"#"+slides[currentSlide][0]
+);
+
+$("galleryTitle").textContent=
+slides[currentSlide][1];
+
+$("count").textContent=
+(currentSlide+1)+" / "+slides.length;
+
+document.querySelectorAll("[data-i]")
+.forEach(button=>{
+
+const selected=
+Number(button.dataset.i)===currentSlide;
+
+button.classList.toggle(
+"selected",selected
+);
+
+button.setAttribute(
+"aria-pressed",String(selected)
+);
+
+});
+
+}
+
+/* GALERI OKLARI */
+
+$("prev").onclick=()=>{
+
+currentSlide=
+(currentSlide+slides.length-1)
+%slides.length;
+
+renderGallery();
+
+};
+
+$("next").onclick=()=>{
+
+currentSlide=
+(currentSlide+1)%slides.length;
+
+renderGallery();
+
+};
+
+document.querySelectorAll("[data-i]")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+currentSlide=Number(button.dataset.i);
+
+renderGallery();
+
+};
+
+});
+
+/* TELEFONDA KAYDIRMA */
+
+let touchStart=0;
+
+$("gallery").addEventListener(
+"touchstart",
+event=>{
+
+touchStart=event.changedTouches[0].clientX;
+
+},
+{passive:true}
+);
+
+$("gallery").addEventListener(
+"touchend",
+event=>{
+
+const distance=
+event.changedTouches[0].clientX-touchStart;
+
+if(Math.abs(distance)<45)return;
+
+if(distance<0){
+
+currentSlide=
+(currentSlide+1)%slides.length;
+
+}else{
+
+currentSlide=
+(currentSlide+slides.length-1)
+%slides.length;
+
+}
+
+renderGallery();
+
+},
+{passive:true}
+);
+
+/* FAVORI KALBI */
+
+let favorite=false;
+
+$("favButton").onclick=()=>{
+
+favorite=!favorite;
+
+$("favButton").classList.toggle(
+"active",favorite
+);
+
+$("favButton").setAttribute(
+"aria-pressed",String(favorite)
+);
+
+$("favButton").setAttribute(
+"aria-label",
+favorite
+?"Demo favorilerden kaldır"
+:"Demo favorilere ekle"
+);
+
+toast(
+favorite
+?"Demo favorilere eklendi."
+:"Demo favorilerden kaldırıldı."
+);
+
+};
+
+/* DEMO PENCERELERI */
+
+function showDialog(title,text){
+
+$("dialogTitle").textContent=title;
+
+$("dialogText").textContent=text;
+
+$("demoDialog").showModal();
+
+}
+
+$("profile").onclick=()=>{
+
+showDialog(
+"♛ DEMO SATICI",
+"Standart üye. Henüz değerlendirme bulunmuyor. Bu satıcı profili temsilidir."
+);
+
+};
+
+$("message").onclick=()=>{
+
+showDialog(
+"✉ DEMO MESAJLAŞMA",
+"Satıcıya mesaj gönderme ön izlemesi. Gerçek bir kullanıcıya mesaj gönderilmez."
+);
+
+};
+
+$("purchase").onclick=()=>{
+
+showDialog(
+"DEMO SATIN ALMA",
+"Örnek ilan fiyatı 8.500 TL. Bu işlem yalnızca tasarım testidir. Ödeme alınmaz ve sipariş oluşturulmaz."
+);
+
+};
+
+/* PREMIUM HAREKETLI YAZI */
+
+const phrases=[
+
+"EFSANEVİ KOLEKSİYONU KEŞFEDİN.",
+
+"OYUN TARZINIZI BİR ÜST SEVİYEYE TAŞIYIN.",
+
+"GAMEHAVOX PREMIUM İLAN MERKEZİ."
+
+];
+
+let phraseIndex=0;
+let letterIndex=0;
+
+function typeMessage(){
+
+if(matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches){
+
+$("ticker").textContent=phrases[0];
+
+return;
+
+}
+
+const text=phrases[phraseIndex];
+
+$("ticker").textContent=
+text.slice(0,letterIndex);
+
+if(letterIndex<text.length){
+
+letterIndex++;
+
+setTimeout(typeMessage,135);
+
+}else{
+
+phraseIndex=
+(phraseIndex+1)%phrases.length;
+
+letterIndex=0;
+
+setTimeout(typeMessage,4800);
+
+}
+
+}
+
+/* ALT BILDIRIM */
+
+let toastTimer;
+
+function toast(text){
+
+$("toast").textContent=text;
+
+$("toast").hidden=false;
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+
+$("toast").hidden=true;
+
+},2500);
+
+}
+
+renderGallery();
+
+typeMessage();
+
+</script>
+
+</body>
+</html>
