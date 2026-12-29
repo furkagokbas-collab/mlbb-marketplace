@@ -1,0 +1,1217 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100719">
+<title>Güvenlik Merkezi | GAMEHAVOX</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+--purple:#b64cff;
+--neon:#ce80ff;
+--gold:#ffd078;
+--green:#65ffac;
+}
+
+body{
+margin:0;
+min-height:100vh;
+font-family:Arial,sans-serif;
+color:#f4e8ff;
+background:
+radial-gradient(ellipse at 0% 20%,#45116b88,transparent 45%),
+radial-gradient(ellipse at 100% 75%,#54148988,transparent 45%),
+#090610;
+}
+
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:18px 14px;
+background:#10091d;
+border-bottom:1px solid #7434a4;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:8px;
+text-align:center;
+}
+
+.brand img{
+width:38px;
+height:38px;
+border-radius:8px;
+}
+
+.brand h1,footer h2{
+margin:0;
+font-size:clamp(18px,5vw,32px);
+font-weight:900;
+font-style:italic;
+background:linear-gradient(110deg,#fff,#ad96c5,#fff,#b64cff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.brand small{
+display:block;
+font-size:8px;
+letter-spacing:1.5px;
+color:#c5afd8;
+margin-top:5px;
+}
+
+.menu{
+padding:10px;
+font-size:22px;
+border:1px solid #a65ed9;
+border-radius:12px;
+background:#21132f;
+color:#d8a5ff;
+}
+
+.top-icon{
+width:44px;
+height:44px;
+position:relative;
+border:1px solid #b66aff;
+border-radius:50%;
+background:#21132f;
+display:grid;
+place-items:center;
+box-shadow:0 0 10px #a32aff66;
+}
+
+.top-icon svg{
+width:34px;
+height:34px;
+filter:drop-shadow(0 3px 4px #0008);
+}
+
+.top-icon:before,.top-icon:after{
+content:"";
+position:absolute;
+inset:-5px;
+border:2px solid transparent;
+border-top-color:#dfb1ff;
+border-bottom-color:#a32aff;
+border-radius:50%;
+pointer-events:none;
+}
+
+.top-icon:after{
+inset:-9px;
+border-bottom-color:transparent;
+border-right-color:#ce80ff;
+}
+
+main{
+max-width:950px;
+margin:auto;
+padding:14px;
+}
+
+.demo{
+text-align:center;
+color:#bba2cf;
+font-size:10px;
+letter-spacing:1.5px;
+line-height:1.8;
+margin:16px 0;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+border:1px solid #bd68ff;
+border-radius:22px;
+padding:35px 12px 18px;
+text-align:center;
+background:radial-gradient(ellipse at top,#48216c,#190e29 70%);
+box-shadow:0 0 25px #a32aff33,inset 0 -4px 18px #a32aff33;
+}
+
+.logo-area{
+position:relative;
+width:150px;
+height:150px;
+margin:10px auto 35px;
+}
+
+.logo-area img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+border:3px solid #ce80ff;
+animation:purpleGlow 2.8s ease-in-out infinite;
+}
+
+.energy{
+position:absolute;
+inset:-9px;
+border:2px solid transparent;
+border-top-color:#e1b4ff;
+border-bottom-color:#a32aff;
+border-radius:50%;
+animation:spin 4.4s linear infinite;
+pointer-events:none;
+}
+
+.energy.second{
+inset:-18px;
+border-top-color:transparent;
+border-right-color:#ce80ff;
+animation-direction:reverse;
+}
+
+.hero-icon{
+position:absolute;
+right:-14px;
+bottom:-14px;
+width:78px;
+height:78px;
+filter:drop-shadow(0 5px 5px #0009);
+}
+
+.hero h2{
+font-family:"Arial Black",Arial,sans-serif;
+font-size:clamp(23px,6vw,36px);
+font-weight:900;
+font-style:italic;
+margin:10px 0;
+}
+
+.subtitle{
+font-size:10px;
+letter-spacing:2px;
+color:#c5afd8;
+}
+
+.ticker{
+min-height:85px;
+display:grid;
+place-items:center;
+font-family:"Arial Black",Arial,sans-serif;
+font-size:15px;
+font-style:italic;
+font-weight:900;
+letter-spacing:1.5px;
+line-height:1.7;
+color:#d7a0ff;
+animation:textGlow 2.8s ease-in-out infinite;
+}
+
+.line{
+height:2px;
+background:linear-gradient(90deg,transparent,#ce80ff,transparent);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+margin:16px 0;
+}
+
+.stat{
+position:relative;
+min-width:0;
+padding:18px 5px;
+text-align:center;
+border:1px solid #8850b5;
+border-radius:15px;
+background:radial-gradient(ellipse at top,#472366,#1b102a 75%);
+}
+
+.stat svg{
+width:55px;
+height:55px;
+max-width:90%;
+filter:drop-shadow(0 4px 4px #0008);
+}
+
+.stat strong{
+display:block;
+font-size:29px;
+font-weight:900;
+font-style:italic;
+margin:10px 0;
+}
+
+.stat small{
+font-size:11px;
+color:#d0b8e4;
+}
+
+.stat.gold{
+border-color:#dfb665;
+background:radial-gradient(ellipse at top,#50351d,#1e122a 75%);
+}
+
+.gold strong{color:var(--gold)}
+
+.led{
+position:absolute;
+top:11px;
+right:11px;
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--green);
+animation:greenPulse 1.8s ease-in-out infinite;
+}
+
+.warning{
+border:1px solid #c99c4d;
+border-radius:15px;
+background:linear-gradient(135deg,#38251d,#21132f);
+padding:16px;
+margin:20px 0;
+animation:safeGlow 2.2s ease-in-out infinite;
+}
+
+.warning strong{
+color:var(--gold);
+font-size:13px;
+letter-spacing:1px;
+}
+
+.warning p{
+font-size:12px;
+line-height:1.8;
+color:#d8c6e6;
+margin-bottom:0;
+}
+
+.warning-light{
+display:inline-block;
+width:8px;
+height:8px;
+margin-right:7px;
+border-radius:50%;
+background:var(--gold);
+animation:goldPulse 2.2s ease-in-out infinite;
+}
+
+h3{
+font-size:13px;
+letter-spacing:1.5px;
+color:#d6b8ef;
+margin:25px 0 12px;
+}
+
+.security-card{
+display:flex;
+align-items:center;
+gap:12px;
+border:1px solid #8850b5;
+border-radius:15px;
+background:linear-gradient(145deg,#29163e,#160d24);
+padding:15px;
+margin:10px 0;
+}
+
+.card-icon{
+flex-shrink:0;
+width:53px;
+height:53px;
+padding:7px;
+border:1px solid #8850b5;
+border-radius:13px;
+background:radial-gradient(#4b246a,#21132f);
+}
+
+.card-icon svg{
+width:100%;
+height:100%;
+}
+
+.card-text{flex:1;min-width:0}
+
+.card-text strong{
+font-size:13px;
+line-height:1.5;
+}
+
+.card-text p{
+font-size:11px;
+color:#c5afd8;
+line-height:1.6;
+margin:6px 0 0;
+}
+
+.status{
+color:var(--green);
+font-size:9px;
+font-weight:bold;
+letter-spacing:.5px;
+}
+
+.dot{
+display:inline-block;
+width:7px;
+height:7px;
+margin-right:5px;
+border-radius:50%;
+background:var(--green);
+animation:greenPulse 1.8s infinite;
+}
+
+.primary{
+display:block;
+width:100%;
+text-align:center;
+padding:15px 10px;
+border:1px solid #ce80ff;
+border-radius:13px;
+background:linear-gradient(135deg,#7132b3,#a32acc);
+font-size:13px;
+font-weight:900;
+box-shadow:0 0 15px #a32aff44;
+}
+
+.detail{
+display:block;
+width:100%;
+text-align:center;
+padding:12px;
+margin-top:12px;
+border:1px solid #b66aff;
+border-radius:10px;
+background:linear-gradient(135deg,#7132b3,#3a155b);
+font-size:12px;
+font-weight:bold;
+}
+
+.faq{
+border:1px solid #8850b5;
+border-radius:13px;
+background:linear-gradient(135deg,#29163e,#160d24);
+padding:15px;
+margin:10px 0;
+}
+
+.faq summary{
+cursor:pointer;
+font-size:13px;
+font-weight:bold;
+line-height:1.6;
+color:#e2c8f5;
+}
+
+.faq[open]{
+border-color:#ce80ff;
+box-shadow:0 0 12px #a32aff33;
+}
+
+.faq p{
+font-size:12px;
+line-height:1.8;
+color:#c5afd8;
+}
+
+.history{
+border:1px solid #8850b5;
+border-radius:15px;
+background:#1b102a;
+padding:15px;
+margin:10px 0;
+}
+
+.history strong{
+font-size:13px;
+}
+
+.history p{
+font-size:11px;
+color:#c5afd8;
+margin:8px 0 0;
+line-height:1.7;
+}
+
+dialog{
+width:calc(100% - 30px);
+max-width:420px;
+padding:22px;
+border:1px solid #ce80ff;
+border-radius:18px;
+background:#21132f;
+color:#f4e8ff;
+}
+
+dialog::backdrop{
+background:#090610dd;
+}
+
+dialog p{
+line-height:1.8;
+font-size:13px;
+color:#d0b8e4;
+}
+
+.check-item{
+display:flex;
+align-items:flex-start;
+gap:10px;
+padding:13px 0;
+border-bottom:1px solid #8850b544;
+font-size:13px;
+line-height:1.6;
+}
+
+.check-item input{
+accent-color:#b64cff;
+width:18px;
+height:18px;
+flex-shrink:0;
+}
+
+.progress{
+height:8px;
+border-radius:10px;
+background:#11091c;
+overflow:hidden;
+margin:18px 0;
+}
+
+.progress span{
+display:block;
+width:0;
+height:100%;
+background:linear-gradient(90deg,#7132b3,#ce80ff);
+transition:width .4s;
+}
+
+footer{
+text-align:center;
+padding:25px 10px;
+border-top:1px solid #7337a1;
+background:radial-gradient(ellipse at bottom,#401166,transparent 75%);
+}
+
+footer img{
+width:70px;
+height:70px;
+border-radius:50%;
+margin-bottom:10px;
+}
+
+footer p{
+font-size:10px;
+letter-spacing:2px;
+color:#bba2cf;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@keyframes purpleGlow{
+0%,100%{box-shadow:0 0 8px #a32aff66}
+50%{box-shadow:0 0 25px #b64cffbb,0 0 40px #a32aff55}
+}
+
+@keyframes textGlow{
+0%,100%{
+color:#c88aef;
+text-shadow:0 0 4px #b64cff44;
+}
+50%{
+color:#f0ceff;
+text-shadow:0 0 12px #ce80ff;
+}
+}
+
+@keyframes greenPulse{
+0%,100%{
+opacity:.35;
+box-shadow:0 0 3px #65ffac;
+}
+50%{
+opacity:1;
+box-shadow:0 0 8px #65ffac,0 0 18px #28ed88;
+}
+}
+
+@keyframes goldPulse{
+0%,100%{opacity:.4}
+50%{
+opacity:1;
+box-shadow:0 0 8px #ffd078,0 0 15px #ffd078;
+}
+}
+
+@keyframes safeGlow{
+0%,100%{
+border-color:#9b7537;
+box-shadow:0 0 3px #dba54833;
+}
+50%{
+border-color:#ffe5a2;
+box-shadow:0 0 15px #ffd07866;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+transition:none!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PREMIUM METALIK SIMGELER -->
+
+<svg width="0" height="0"
+style="position:absolute" aria-hidden="true">
+
+<defs>
+
+<linearGradient id="gold" x2=".8" y2="1">
+<stop stop-color="#fff8d5"/>
+<stop offset=".27" stop-color="#f8d17b"/>
+<stop offset=".5" stop-color="#98601c"/>
+<stop offset=".76" stop-color="#ffe4a0"/>
+<stop offset="1" stop-color="#a36c22"/>
+</linearGradient>
+
+<linearGradient id="silver" x2=".8" y2="1">
+<stop stop-color="#fff"/>
+<stop offset=".3" stop-color="#c6bdd9"/>
+<stop offset=".58" stop-color="#534961"/>
+<stop offset=".8" stop-color="#eee6ff"/>
+<stop offset="1" stop-color="#81738f"/>
+</linearGradient>
+
+<linearGradient id="purple" x2=".8" y2="1">
+<stop stop-color="#f7d6ff"/>
+<stop offset=".3" stop-color="#ce76ff"/>
+<stop offset=".55" stop-color="#7b23c7"/>
+<stop offset="1" stop-color="#290b54"/>
+</linearGradient>
+
+<!-- ALTIN GUVENLIK KALKANI -->
+
+<symbol id="shield" viewBox="0 0 100 100">
+
+<path d="M50 4L94 20L85 65Q75 87 50 98Q25 87 15 65L6 20Z"
+fill="#76501b"/>
+
+<path d="M50 2L92 18L83 63Q73 85 50 95Q27 85 17 63L8 18Z"
+fill="url(#gold)"
+stroke="#fff1bd" stroke-width="2"/>
+
+<path d="M50 14L80 26L73 60Q66 76 50 84Q34 76 27 60L20 26Z"
+fill="url(#purple)"
+stroke="#eac8ff" stroke-width="2"/>
+
+<path d="M31 48L45 62L69 33"
+fill="none"
+stroke="#ffe6a0"
+stroke-width="10"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
+<path d="M12 20L50 6L88 20"
+fill="none"
+stroke="#fff8d5" stroke-width="2"/>
+
+</symbol>
+
+<!-- METALIK ALTIN KILIT -->
+
+<symbol id="lock" viewBox="0 0 100 100">
+
+<path d="M26 44V27A24 24 0 0 1 74 27V44"
+fill="none"
+stroke="#78501b" stroke-width="15"/>
+
+<path d="M26 44V27A24 24 0 0 1 74 27V44"
+fill="none"
+stroke="url(#gold)" stroke-width="11"/>
+
+<rect x="12" y="42" width="76" height="55"
+rx="12" fill="#78501b"/>
+
+<rect x="12" y="38" width="76" height="55"
+rx="12" fill="url(#gold)"
+stroke="#fff0bc" stroke-width="2"/>
+
+<rect x="21" y="46" width="58" height="39"
+rx="8" fill="url(#purple)"
+stroke="#ffe4a1" stroke-width="2"/>
+
+<circle cx="50" cy="60" r="8"
+fill="#ffe5a2"/>
+
+<path d="M50 64V76"
+stroke="#ffe5a2" stroke-width="8"
+stroke-linecap="round"/>
+
+</symbol>
+
+<!-- ALTIN UYARI SIMGESI -->
+
+<symbol id="alert" viewBox="0 0 100 100">
+
+<path d="M43 10Q50 0 57 10L96 82Q100 93 88 93H12Q0 93 4 82Z"
+fill="url(#gold)"
+stroke="#fff0bc" stroke-width="2"/>
+
+<path d="M50 19L84 81H16Z"
+fill="#321749"
+stroke="#ffe4a1" stroke-width="2"/>
+
+<path d="M50 37V57"
+stroke="#ffd078"
+stroke-width="9"
+stroke-linecap="round"/>
+
+<circle cx="50" cy="70" r="5"
+fill="#ffd078"/>
+
+</symbol>
+
+<!-- CIHAZ SIMGESI -->
+
+<symbol id="device" viewBox="0 0 100 100">
+
+<rect x="24" y="4" width="52" height="92"
+rx="10" fill="url(#silver)"
+stroke="#fff" stroke-width="2"/>
+
+<rect x="30" y="14" width="40" height="65"
+rx="5" fill="url(#purple)"/>
+
+<path d="M40 44L48 52L61 35"
+fill="none" stroke="#ffe5a2"
+stroke-width="6"
+stroke-linecap="round"/>
+
+<circle cx="50" cy="87" r="4"
+fill="#342149"/>
+
+</symbol>
+
+</defs>
+</svg>
+
+<header>
+
+<a href="panel.html" class="menu"
+aria-label="Üye paneline dön">☰</a>
+
+<div class="brand">
+
+<img src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<div>
+<h1>GAMEHAVOX</h1>
+<small>MLBB HESAP PAZARYERİ</small>
+</div>
+
+</div>
+
+<button class="top-icon" id="topSecurity"
+aria-label="Güvenlik kontrol listesi">
+
+<svg viewBox="0 0 100 100">
+<use href="#lock"/>
+</svg>
+
+</button>
+
+</header>
+
+<main>
+
+<p class="demo">
+BAĞIMSIZ PLATFORM • DEMO GÜVENLİK MERKEZİ
+</p>
+
+<section class="hero">
+
+<div class="logo-area">
+
+<div class="energy"></div>
+<div class="energy second"></div>
+
+<img src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<svg class="hero-icon" viewBox="0 0 100 100">
+<use href="#shield"/>
+</svg>
+
+</div>
+
+<h2>GÜVENLİK MERKEZİ</h2>
+
+<div class="subtitle">
+— PREMIUM SECURITY CENTER —
+</div>
+
+<div class="ticker" id="ticker">
+GÜVENLİĞİNİZ HER ŞEYDEN ÖNCE GELİR.
+</div>
+
+<div class="line"></div>
+
+</section>
+
+<p class="demo">
+GAMEHAVOX • DEMO GÜVENLİK SİSTEMİ
+</p>
+
+<section class="stats">
+
+<article class="stat">
+
+<span class="led"></span>
+
+<svg viewBox="0 0 100 100">
+<use href="#shield"/>
+</svg>
+
+<strong>3</strong>
+<small>Kontroller</small>
+
+</article>
+
+<article class="stat gold">
+
+<svg viewBox="0 0 100 100">
+<use href="#lock"/>
+</svg>
+
+<strong>1</strong>
+<small>Örnek oturum</small>
+
+</article>
+
+<article class="stat">
+
+<svg viewBox="0 0 100 100">
+<use href="#alert"/>
+</svg>
+
+<strong>0</strong>
+<small>Demo uyarı</small>
+
+</article>
+
+</section>
+
+<section class="warning">
+
+<strong>
+<span class="warning-light"></span>
+⚠ ÖNEMLİ GÜVENLİK UYARISI
+</strong>
+
+<p>
+Şifrenizi, doğrulama kodlarınızı ve
+kişisel hesap bilgilerinizi kimseyle
+paylaşmayın. Bu sayfa yalnızca eğitim
+ve arayüz demosudur. Gerçek hesabınızın
+güvenlik durumunu ölçmez.
+</p>
+
+</section>
+
+<h3>GÜVENLİK KONTROLLERİ</h3>
+
+<article class="security-card">
+
+<div class="card-icon">
+<svg viewBox="0 0 100 100">
+<use href="#shield"/>
+</svg>
+</div>
+
+<div class="card-text">
+
+<strong>Hesap güvenliği</strong>
+
+<p>
+Güçlü ve benzersiz şifre kullanımı.
+</p>
+
+</div>
+
+<span class="status">REHBER</span>
+
+</article>
+
+<article class="security-card">
+
+<div class="card-icon">
+<svg viewBox="0 0 100 100">
+<use href="#lock"/>
+</svg>
+</div>
+
+<div class="card-text">
+
+<strong>İki adımlı doğrulama</strong>
+
+<p>
+Resmî hesap ayarlarınızdan etkinleştirin.
+</p>
+
+</div>
+
+<span class="status">REHBER</span>
+
+</article>
+
+<article class="security-card">
+
+<div class="card-icon">
+<svg viewBox="0 0 100 100">
+<use href="#device"/>
+</svg>
+</div>
+
+<div class="card-text">
+
+<strong>Cihaz ve oturum güvenliği</strong>
+
+<p>
+Tanımadığınız oturumları kontrol edin.
+</p>
+
+</div>
+
+<span class="status">REHBER</span>
+
+</article>
+
+<button class="primary" id="startCheck">
+GÜVENLİK KONTROL LİSTESİ
+</button>
+
+<h3>ÖRNEK OTURUM BİLGİLERİ</h3>
+
+<article class="security-card">
+
+<div class="card-icon">
+
+<svg viewBox="0 0 100 100">
+<use href="#device"/>
+</svg>
+
+</div>
+
+<div class="card-text">
+
+<strong>Demo mobil cihaz</strong>
+
+<p>
+Temsili oturum • Gerçek cihaz kaydı değil
+</p>
+
+</div>
+
+<span class="status">
+<span class="dot"></span>DEMO
+</span>
+
+</article>
+
+<h3>ÖRNEK GÜVENLİK GEÇMİŞİ</h3>
+
+<article class="history">
+
+<strong>
+<span class="dot"></span>
+Örnek güvenlik kontrolü
+</strong>
+
+<p>
+DEMO KAYIT • Temsili etkinlik
+</p>
+
+</article>
+
+<article class="history">
+
+<strong>
+<span class="dot"></span>
+Demo oturum görüntülendi
+</strong>
+
+<p>
+DEMO KAYIT • Temsili etkinlik
+</p>
+
+</article>
+
+<h3>DOLANDIRICILIKTAN KORUNMA REHBERİ</h3>
+
+<details class="faq">
+
+<summary>
+Sahte internet sitelerini nasıl anlarım?
+</summary>
+
+<p>
+İnternet adresini dikkatlice kontrol edin.
+Benzer isimli alan adlarına güvenmeyin.
+HTTPS işareti tek başına bir sitenin
+güvenilir olduğunu göstermez.
+</p>
+
+</details>
+
+<details class="faq">
+
+<summary>
+Doğrulama kodumu paylaşmalı mıyım?
+</summary>
+
+<p>
+Hayır. Şifrelerinizi, SMS kodlarınızı
+ve iki adımlı doğrulama kodlarınızı
+başka kişilerle paylaşmayın.
+</p>
+
+</details>
+
+<details class="faq">
+
+<summary>
+Şüpheli bağlantıya tıklarsam ne yapmalıyım?
+</summary>
+
+<p>
+Bilgi girmeden sayfayı kapatın.
+Bilgi paylaştıysanız ilgili hizmetin
+resmî sitesinden şifrenizi değiştirin
+ve aktif oturumlarınızı kontrol edin.
+</p>
+
+</details>
+
+<details class="faq">
+
+<summary>
+Güvenli bir şifre nasıl oluşturulur?
+</summary>
+
+<p>
+Uzun, benzersiz şifreler kullanın.
+Her hesap için farklı şifre belirleyin
+ve mümkünse bir şifre yöneticisi kullanın.
+</p>
+
+</details>
+
+<details class="faq">
+
+<summary>
+Bu güvenlik merkezi gerçek hesabımı koruyor mu?
+</summary>
+
+<p>
+Hayır. Bu sayfa eğitim amaçlı bağımsız
+bir arayüz demosudur. Gerçek hesaplara,
+oturumlara veya güvenlik ayarlarına
+erişmez.
+</p>
+
+</details>
+
+<section class="warning">
+
+<strong>⚠ ŞÜPHELİ BİR DURUMLA MI KARŞILAŞTINIZ?</strong>
+
+<p>
+İlgili hizmetin resmî destek kanallarına
+başvurun. GAMEHAVOX destek demosunda
+kişisel bilgi paylaşmanız gerekmez.
+</p>
+
+<a class="detail" href="destek.html">
+DEMO DESTEK MERKEZİ ›
+</a>
+
+</section>
+
+<a href="panel.html" class="detail">
+ÜYE PANELİNE DÖN ›
+</a>
+
+</main>
+
+<!-- GUVENLIK KONTROL PENCERESI -->
+
+<dialog id="checkDialog">
+
+<h3>GÜVENLİK KONTROL LİSTESİ</h3>
+
+<p>
+Kendi güvenlik alışkanlıklarınızı
+değerlendirmek için maddeleri işaretleyin.
+Bu liste gerçek hesabınızı incelemez.
+</p>
+
+<label class="check-item">
+<input type="checkbox" class="check">
+<span>Her hesap için farklı şifre kullanıyorum.</span>
+</label>
+
+<label class="check-item">
+<input type="checkbox" class="check">
+<span>Doğrulama kodlarımı paylaşmıyorum.</span>
+</label>
+
+<label class="check-item">
+<input type="checkbox" class="check">
+<span>Bağlantıların alan adını kontrol ediyorum.</span>
+</label>
+
+<label class="check-item">
+<input type="checkbox" class="check">
+<span>İki adımlı doğrulama kullanıyorum.</span>
+</label>
+
+<div class="progress">
+<span id="progressBar"></span>
+</div>
+
+<p id="checkResult" role="status">
+0 / 4 madde işaretlendi.
+</p>
+
+<button class="detail" id="closeCheck">
+KAPAT
+</button>
+
+</dialog>
+
+<footer>
+
+<img src="gamehavox_yeni_kare_logo-1.png"
+alt="GAMEHAVOX">
+
+<h2>GAMEHAVOX</h2>
+
+<p>MLBB HESAP PAZARYERİ</p>
+<p>BAĞIMSIZ PLATFORM • DEMO</p>
+
+</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+/* GUVENLIK KONTROL LISTESI */
+
+function openCheck(){
+$("checkDialog").showModal();
+}
+
+$("topSecurity").onclick=openCheck;
+$("startCheck").onclick=openCheck;
+
+$("closeCheck").onclick=()=>{
+$("checkDialog").close();
+};
+
+const checks=document.querySelectorAll(".check");
+
+function updateCheck(){
+
+const completed=
+Array.from(checks).filter(item=>item.checked).length;
+
+$("progressBar").style.width=
+(completed/checks.length*100)+"%";
+
+$("checkResult").textContent=
+completed+" / "+checks.length+
+" madde işaretlendi.";
+
+if(completed===checks.length){
+
+$("checkResult").textContent=
+"4 / 4 • Kontrol listenizi tamamladınız.";
+
+}
+
+}
+
+checks.forEach(item=>{
+item.addEventListener("change",updateCheck);
+});
+
+/* SPORTIF IMLECSIZ KAYAN YAZI */
+
+const phrases=[
+"GÜVENLİĞİNİZ HER ŞEYDEN ÖNCE GELİR.",
+"HESAP BİLGİLERİNİZİ KORUYUN.",
+"BİLİNÇLİ OLUN, GÜVENDE KALIN."
+];
+
+let phraseIndex=0;
+let letterIndex=0;
+
+function typeMessage(){
+
+if(matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches){
+
+$("ticker").textContent=phrases[0];
+return;
+
+}
+
+const text=phrases[phraseIndex];
+
+$("ticker").textContent=
+text.slice(0,letterIndex);
+
+if(letterIndex<text.length){
+
+letterIndex++;
+setTimeout(typeMessage,135);
+
+}else{
+
+phraseIndex=
+(phraseIndex+1)%phrases.length;
+
+letterIndex=0;
+
+setTimeout(typeMessage,4800);
+
+}
+
+}
+
+typeMessage();
+
+</script>
+
+</body>
+</html>
