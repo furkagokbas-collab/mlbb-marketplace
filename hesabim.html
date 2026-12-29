@@ -50,8 +50,18 @@ a{color:#b58aff;text-decoration:none}
 <p>GAMEHAVOX üyelik sistemi</p>
 <p>Geliştirme ve test sürümü</p>
 
-<button disabled>Giriş Yap</button>
-<button disabled>Üye Ol</button>
+<label for="email">E-posta adresiniz</label>
+
+<input id="email" type="email"
+placeholder="E-posta adresiniz"
+autocomplete="email"
+style="width:100%;box-sizing:border-box;padding:15px;margin-top:12px;border-radius:12px;background:#090811;color:white;border:1px solid #302843;">
+
+<button id="login" disabled>
+Giriş bağlantısı gönder
+</button>
+
+<p id="message" role="status"></p>
 
 <p>Üyelik altyapısı test aşamasındadır.</p>
 <p>GAMEHAVOX, oyun hesabı şifrenizi veya doğrulama kodunuzu istemez.</p>
