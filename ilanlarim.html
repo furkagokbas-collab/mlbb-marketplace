@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İlanlarım | GAMEHAVOX</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:#fff;
+background:#09060f;
+min-height:100vh;
+}
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(#0b0610dd,#100619dd),
+url('gamehavox_yeni_kare_logo-1.png')
+center/cover no-repeat;
+z-index:-1;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:14px;
+padding:22px 10px;
+background:#130d20ee;
+border-bottom:1px solid #a855f7;
+}
+header img{
+width:58px;
+border-radius:12px;
+}
+.brand{
+font-size:27px;
+font-weight:900;
+font-style:italic;
+color:#d69aff;
+text-shadow:0 0 20px #a855f7;
+}
+.subtitle{
+font-size:12px;
+letter-spacing:1px;
+color:#c0b0ce;
+margin-top:6px;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:18px;
+}
+a{
+color:#d8a5ff;
+text-decoration:none;
+}
+.panel{
+margin-top:24px;
+padding:20px;
+border:1px solid #ad5af7;
+border-radius:22px;
+background:linear-gradient(135deg,#29113eeb,#15101dec);
+box-shadow:0 0 25px #9b32ed35;
+}
+h1{
+font-size:28px;
+margin:0 0 12px;
+}
+p{
+color:#c5b5d5;
+line-height:1.6;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin:24px 0;
+}
+.stat{
+text-align:center;
+padding:16px 5px;
+background:#100a19;
+border:1px solid #8140ac;
+border-radius:15px;
+}
+.stat strong{
+display:block;
+font-size:27px;
+margin:8px 0;
+}
+.stat small{
+color:#c9b6d9;
+font-size:11px;
+}
+.icon{
+color:#d18aff;
+font-size:24px;
+}
+input,select{
+width:100%;
+padding:14px;
+color:white;
+background:#0d0914;
+border:1px solid #8140ac;
+border-radius:12px;
+font-size:15px;
+}
+.filters{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:8px;
+}
+.listing{
+margin-top:22px;
+padding:16px;
+background:#100a1a;
+border:1px solid #9143d0;
+border-radius:18px;
+}
+.listing img{
+width:95px;
+border-radius:15px;
+border:2px solid #bc5cff;
+box-shadow:0 0 18px #a855f755;
+}
+.details{
+display:flex;
+align-items:center;
+gap:14px;
+}
+h3{
+font-size:17px;
+margin:8px 0;
+}
+.tag{
+display:inline-block;
+padding:6px 9px;
+border:1px solid #9743d4;
+border-radius:8px;
+font-size:11px;
+margin:4px 2px;
+color:#e1bcff;
+}
+.price{
+font-size:24px;
+font-weight:bold;
+color:#d99aff;
+margin-top:12px;
+}
+button,.new{
+border:1px solid #c87bff;
+border-radius:12px;
+padding:14px;
+font-size:15px;
+font-weight:bold;
+color:white;
+background:linear-gradient(120deg,#7025c9,#b444f5);
+cursor:pointer;
+}
+.actions{
+display:flex;
+gap:10px;
+margin-top:16px;
+}
+.actions button{
+flex:1;
+}
+.delete{
+background:#351021;
+border-color:#b94875;
+}
+.new{
+display:block;
+text-align:center;
+margin-top:22px;
+box-shadow:0 0 20px #a855f755;
+}
+footer{
+text-align:center;
+padding:30px;
+color:#ad9fba;
+font-size:13px;
+}
+footer img{
+width:75px;
+border-radius:15px;
+margin-bottom:12px;
+}
+.notice{
+font-size:12px;
+color:#ad9fba;
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<div>
+<div class="brand">GAMEHAVOX</div>
+<div class="subtitle">MLBB HESAP PAZARYERİ</div>
+</div>
+</header>
+
+<main>
+
+<a href="panel.html">‹ Kontrol paneline dön</a>
+
+<section class="panel">
+
+<h1>▤ İlanlarım</h1>
+<p>Örnek ilanlarını görüntüle ve yönet.</p>
+
+<div class="stats">
+<div class="stat">
+<div class="icon">▤</div>
+<strong id="total">1</strong>
+<small>Toplam ilan</small>
+</div>
+
+<div class="stat">
+<div class="icon">✓</div>
+<strong>0</strong>
+<small>Yayındaki ilan</small>
+</div>
+
+<div class="stat">
+<div class="icon">◷</div>
+<strong id="draft">1</strong>
+<small>Taslak ilan</small>
+</div>
+</div>
+
+<div class="filters">
+<input id="search" placeholder="İlanlarda ara...">
+<select id="filter">
+<option value="all">Tümü</option>
+<option value="draft">Taslak</option>
+<option value="active">Yayında</option>
+</select>
+</div>
+
+<div class="listing" id="listing">
+
+<div class="details">
+<img src="gamehavox_yeni_kare_logo-1.png" alt="Örnek ilan">
+<div>
+<span class="tag">DEMO TASLAK</span>
+<h3>350 Kostümlü Mistik MLBB Hesabı</h3>
+<span class="tag">125 Kahraman</span>
+<span class="tag">350 Kostüm</span>
+<span class="tag">Türkiye</span>
+<div class="price">5.000 TL</div>
+</div>
+</div>
+
+<div class="actions">
+<button onclick="document.getElementById('detail').hidden=!document.getElementById('detail').hidden">
+Görüntüle
+</button>
+<button class="delete" id="remove">
+Sil
+</button>
+</div>
+
+<p id="detail" hidden>
+350 kostüm ve 125 kahraman.
+Mistik rütbe, Türkiye sunucusu.
+Örnek demo ilanıdır.
+</p>
+
+</div>
+
+<a class="new" href="ilan-olustur.html">
+＋ Yeni İlan Oluştur
+</a>
+
+<p class="notice">
+GAMEHAVOX demo sürümü. Örnek ilanlar
+yayınlanmaz ve sunucuya kaydedilmez.
+</p>
+
+</section>
+</main>
+
+<footer>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<div>GAMEHAVOX © 2026</div>
+</footer>
+
+<script>
+const listing=document.getElementById("listing");
+const search=document.getElementById("search");
+const filter=document.getElementById("filter");
+let removed=false;
+
+function update(){
+const match=listing.textContent
+.toLocaleLowerCase("tr")
+.includes(search.value.toLocaleLowerCase("tr"));
+
+listing.style.display=
+!removed && match && filter.value!=="active"
+?"block":"none";
+}
+
+search.addEventListener("input",update);
+filter.addEventListener("change",update);
+
+document.getElementById("remove").onclick=()=>{
+if(confirm("Örnek ilan silinsin mi?")){
+removed=true;
+document.getElementById("total").textContent="0";
+document.getElementById("draft").textContent="0";
+update();
+}
+};
+</script>
+
+</body>
+</html>
