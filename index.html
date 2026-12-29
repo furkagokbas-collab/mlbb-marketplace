@@ -11,4 +11,16 @@
 <article class="card" data-rank="Epic" data-price="950" data-search="epic mlbb başlangıç hesap"><div class="cover"><span class="tag">ÖRNEK İLAN</span><span class="heroicon">💎</span></div><div class="cardbody"><div class="cardtitle">Başlangıç koleksiyon hesabı</div><div class="meta"><span>Epic</span><span>65 kahraman</span><span>35 kostüm</span></div><div class="price-row"><span class="price">950 ₺</span><span class="detail">Demo detay</span></div></div></article></div><div class="empty" id="empty">Aramana uygun örnek ilan bulunamadı.</div></section>
 <section class="section wrap" id="guven" style="padding-top:0"><div class="kicker">ÖNCE GÜVEN</div><h2>Alışverişte dikkat edilmesi gerekenler</h2><div class="trust"><div class="trustbox"><div>🔎</div><b>İlanı doğrula</b><p>Hesap bilgilerini, bağlantıları ve ekran görüntülerini ödeme öncesinde kontrol et.</p></div><div class="trustbox"><div>🤝</div><b>Satıcıyı tanı</b><p>Satıcıyla açık ve kayıtlı iletişim kur. Şüpheli bağlantılara girme.</p></div><div class="trustbox"><div>🔐</div><b>Bilgilerini koru</b><p>Şifre, doğrulama kodu veya e-posta erişimini tanımadığın kişilerle paylaşma.</p></div></div></section></main>
 <footer id="hakkinda"><div class="wrap foot"><b style="color:#eee">GAMEHAVOX</b><span>© <span id="year"></span> GAMEHAVOX</span></div><div class="wrap notice">Bu sürüm tasarım demosudur. İlanlar örnektir; gerçek kullanıcı, ödeme, üyelik veya doğrulama sistemi henüz bağlı değildir. Gerçek işlemler açılmadan önce güvenlik, moderasyon, kullanıcı sözleşmesi ve ödeme süreçleri kurulmalıdır.</div></footer>
-<script>const s=document.getElementById('search'),r=document.getElementById('rank'),o=document.getElementById('sort'),g=document.getElementById('cards'),e=document.getElementById('empty');function update(){let a=[...g.querySelectorAll('.card')],q=s.value.trim().toLocaleLowerCase('tr');a.forEach(c=>c.hidden=!!((q&&!c.dataset.search.includes(q)&&!c.innerText.toLocaleLowerCase('tr').includes(q))||(r.value&&c.dataset.rank!==r.value)));let v=a.filter(c=>!c.hidden);v.sort((x,y)=>o.value==='low'?+x.dataset.price- +y.dataset.price:o.value==='high'?+y.dataset.price- +x.dataset.price:0).forEach(c=>g.appendChild(c));e.style.display=v.length?'none':'block'}[s,r,o].forEach(x=>x.addEventListener('input',update));document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+<script>const s=document.getElementById('search'),r=document.getElementById('rank'),o=document.getElementById('sort'),g=document.getElementById('cards'),e=document.getElementById('empty');function update(){let a=[...g.querySelectorAll('.card')],q=s.value.trim().toLocaleLowerCase('tr');a.forEach(c=>c.hidden=!!((q&&!c.dataset.search.includes(q)&&!c.innerText.toLocaleLowerCase('tr').includes(q))||(r.value&&c.dataset.rank!==r.value)));let v=a.filter(c=>!c.hidden);v.sort((x,y)=>o.value==='low'?+x.dataset.price- +y.dataset.price:o.value==='high'?+y.dataset.price- +x.dataset.price:0).forEach(c=>g.appendChild(c));e.style.display=v.length?'none':'block'}[s,r,o].forEach(x=>x.addEventListener('input',update));document.getElementById('year').textContent=new Date().getFullYear();</script>
+<section class="section wrap" id="uyelik">
+  <div class="kicker">GAMEHAVOX ÜYELİK</div>
+  <h2>Hesabım</h2>
+  <p>Üyelik sistemi hazırlanıyor.</p>
+  <button class="btn primary" disabled>
+    Giriş Yap
+  </button>
+  <button class="btn" disabled>
+    Üye Ol
+  </button>
+</section>
+</body></html>
