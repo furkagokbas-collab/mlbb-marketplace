@@ -3,644 +3,760 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>GAMEHAVOX | Canlı Destek</title>
 
 <style>
+
 *{box-sizing:border-box}
 
-:root{
-  --purple:#b65cff;
-  --gold:#ffda83;
-  --green:#65efb1;
-}
-
 body{
-  margin:0;
-  color:#f7edff;
-  font-family:Arial,sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 20%,#35134f,transparent 55%),
-    radial-gradient(ellipse at 90% 80%,#260d40,transparent 55%),
-    #0c0813;
-  min-height:100vh;
+margin:0;
+min-height:100vh;
+font-family:Arial,sans-serif;
+color:#f4e8ff;
+background:
+radial-gradient(ellipse at top,#51266d,transparent 55%),
+#110919;
 }
 
-button,a{
-  -webkit-tap-highlight-color:transparent;
+a{
+color:inherit;
+text-decoration:none;
 }
 
 button{
-  font:inherit;
-  cursor:pointer;
-  color:inherit;
+font:inherit;
+color:inherit;
+cursor:pointer;
 }
+
+button,a,select{
+-webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,a:focus-visible,select:focus-visible{
+outline:2px solid #dfaaff;
+outline-offset:4px;
+}
+
+/* UST MENU */
 
 header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:18px 14px;
-  border-bottom:1px solid #77469b;
-  background:#140c20;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:22px 16px;
+background:#160c23;
+border-bottom:1px solid #8d53b5;
 }
 
-.menu{
-  color:#d6a1ff;
-  border:1px solid #9b59d0;
-  border-radius:13px;
-  padding:12px;
-  background:#21132f;
-  text-decoration:none;
-  font-size:23px;
+.brand{text-align:center}
+
+.brand h1,footer h2{
+font-size:clamp(21px,5.5vw,29px);
+font-style:italic;
+font-weight:1000;
+margin:0;
+background:linear-gradient(
+115deg,#fff,#9685ae,#f5dcff,#bd6aff
+);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:9px;
+.sub{
+font-size:9px;
+letter-spacing:1.7px;
+color:#c9acdf;
+text-align:center;
 }
 
-.brand img{
-  width:36px;
-  border-radius:8px;
+.nav{
+width:44px;
+height:44px;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,#48265f,#21112f);
+border:1px solid #ac74d5;
+border-radius:12px;
+font-size:30px;
+flex-shrink:0;
+box-shadow:0 0 12px #ad43ff44;
 }
 
-.brand strong{
-  font-size:21px;
-  font-style:italic;
-  font-weight:1000;
-  background:linear-gradient(110deg,#fff,#c5a9dd,#c46aff);
-  -webkit-background-clip:text;
-  color:transparent;
+.top-message{
+width:45px;
+height:45px;
+animation:floatIcon 3s ease-in-out infinite;
+filter:drop-shadow(0 0 7px #bd70ff);
 }
 
-.brand small{
-  display:block;
-  font-size:8px;
-  letter-spacing:2px;
-  margin-top:5px;
-  color:#c9b2db;
+.message-dot{
+animation:blink 1.8s infinite;
 }
 
-.head-icon{
-  position:relative;
-  width:49px;
-  height:49px;
-  border:1px solid #c17aff;
-  border-radius:50%;
-  background:#28123d;
-  box-shadow:0 0 20px #a23aff;
-  display:grid;
-  place-items:center;
+.message-dot:nth-child(2){
+animation-delay:.2s;
 }
 
-.head-icon::before{
-  content:"";
-  position:absolute;
-  inset:-6px;
-  border:2px solid transparent;
-  border-top-color:#dba5ff;
-  border-bottom-color:#9e35ff;
-  border-radius:50%;
-  animation:spin 6s linear infinite;
-  pointer-events:none;
+.message-dot:nth-child(3){
+animation-delay:.4s;
 }
 
-.head-icon svg{width:34px}
+/* ANA ALAN */
 
 main{
-  max-width:800px;
-  margin:auto;
-  padding:14px;
-}
-
-.eyebrow{
-  text-align:center;
-  font-size:10px;
-  letter-spacing:2px;
-  color:#c4afd8;
-  margin:20px 0;
+max-width:850px;
+margin:auto;
+padding:22px 14px 35px;
 }
 
 .hero{
-  border:1px solid #a25bd8;
-  border-radius:24px;
-  padding:45px 15px 22px;
-  text-align:center;
-  background:radial-gradient(
-    ellipse at top,#3b2058,#1a1029 65%
-  );
-  box-shadow:
-    inset 0 0 25px #8e32d51c,
-    0 0 22px #9b32ff22;
+position:relative;
+overflow:hidden;
+margin:22px 0;
+padding:32px 12px 24px;
+border:1px solid #ac72d8;
+border-radius:24px;
+text-align:center;
+background:
+radial-gradient(ellipse at top,#532c70,#20112d 80%);
+box-shadow:0 0 24px #ad43ff33;
 }
 
-.emblem{
-  position:relative;
-  width:175px;
-  height:175px;
-  margin:10px auto 42px;
+.watermark{
+position:absolute;
+width:100%;
+top:0;
+left:0;
+opacity:.04;
+pointer-events:none;
 }
 
-.emblem img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border:3px solid #c06bff;
-  border-radius:50%;
-  animation:purpleGlow 2.8s ease-in-out infinite;
+.hero-content{
+position:relative;
+z-index:1;
+}
+
+/* KRALIYET KULAKLIGI */
+
+.orb{
+width:150px;
+height:150px;
+border:2px solid #ce93ff;
+border-radius:50%;
+position:relative;
+margin:12px auto 35px;
+display:grid;
+place-items:center;
+background:radial-gradient(#703c98,#241233);
+box-shadow:0 0 28px #aa40ff;
 }
 
 .ring{
-  position:absolute;
-  inset:-13px;
-  border:2px solid transparent;
-  border-top-color:#e0aaff;
-  border-bottom-color:#8c24ec;
-  border-radius:50%;
-  animation:spin 6s linear infinite;
-  pointer-events:none;
+position:absolute;
+inset:-10px;
+border:2px solid transparent;
+border-top-color:#f0baff;
+border-bottom-color:#a53aff;
+border-radius:50%;
+animation:
+spin 5s linear infinite,
+neonColor 9s linear infinite;
+pointer-events:none;
 }
 
-.ring.second{
-  inset:-23px;
-  border-top-color:#9d3aff;
-  border-bottom-color:#d7a0ff;
-  animation:spin 9s linear infinite reverse;
+.ring.two{
+inset:-18px;
+border-top-color:transparent;
+border-bottom-color:transparent;
+border-left-color:#b976ff;
+border-right-color:#6a43ff;
+animation:
+spin 8s linear infinite reverse,
+neonColor 9s linear infinite;
 }
 
-.headset{
-  position:absolute;
-  width:88px;
-  right:-12px;
-  bottom:-12px;
-  filter:drop-shadow(0 5px 7px #0009);
-  transform-origin:50% 15%;
-  animation:swing 2.8s ease-in-out infinite;
+.large-headset{
+width:112px;
+height:124px;
+animation:floatIcon 3s ease-in-out infinite;
+filter:drop-shadow(0 5px 5px #000);
 }
 
-h1{
-  font-size:clamp(23px,6vw,36px);
-  font-style:italic;
-  font-weight:1000;
-  margin:0;
+.gem{
+transform-box:fill-box;
+transform-origin:center;
+animation:crystalPulse 2.5s infinite;
 }
 
-.subtitle{
-  color:#c4aed6;
-  font-size:10px;
-  letter-spacing:3px;
-  margin:15px 0;
+.online-orb{
+position:absolute;
+right:-3px;
+bottom:0;
+width:27px;
+height:27px;
+border:3px solid #b9ffce;
+border-radius:50%;
+background:radial-gradient(#baffd7,#18a65b);
+box-shadow:0 0 15px #38ff8d;
+animation:crystalPulse 2s infinite;
 }
 
-/* SENKRONİZE YEŞİL NEON */
-
-.online{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  border:1px solid #387e60;
-  background:#143128;
-  border-radius:30px;
-  padding:10px 17px;
-  font-size:11px;
-  font-weight:bold;
-  color:var(--green);
-  animation:activeSupport 2.4s ease-in-out infinite;
+.hero h2{
+font-size:25px;
+font-style:italic;
+margin:16px 0;
 }
 
 .dot{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  display:inline-block;
-  animation:greenPulse 2.4s ease-in-out infinite;
+display:inline-block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#6affad;
+box-shadow:0 0 9px #6affad;
+animation:blink 1.7s infinite;
+}
+
+.online{
+font-size:10px;
+font-weight:bold;
+color:#91ffc1;
+padding:11px 14px;
+border:1px solid #42885e;
+border-radius:11px;
+background:#153728;
+display:inline-flex;
+align-items:center;
+gap:8px;
 }
 
 .slogan{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:85px;
-  color:#dca6ff;
-  font-size:17px;
-  font-weight:1000;
-  font-style:italic;
-  letter-spacing:1px;
-  line-height:1.6;
-  animation:textGlow 2.8s ease-in-out infinite;
+font-size:12px;
+font-weight:bold;
+font-style:italic;
+color:#dfaaff;
+margin-top:20px;
+min-height:38px;
+line-height:1.7;
+text-shadow:0 0 10px #b74aff;
 }
 
-.energy-line{
-  height:2px;
-  background:linear-gradient(
-    90deg,transparent,#d08aff,transparent
-  );
-  animation:purpleGlow 2.8s ease-in-out infinite;
+.line{
+height:2px;
+background:linear-gradient(
+90deg,transparent,#d393ff,transparent
+);
+box-shadow:0 0 10px #bb4bff;
 }
 
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
+/* DESTEK KATEGORILERI */
+
+.section{
+font-size:11px;
+letter-spacing:1.5px;
+font-weight:bold;
+font-style:italic;
+color:#d6b8e9;
+margin:28px 0 14px;
 }
 
-.stat{
-  position:relative;
-  padding:24px 5px;
-  text-align:center;
-  border:1px solid #8751ac;
-  border-radius:17px;
-  background:radial-gradient(
-    ellipse at top,#38204f,#1a1028
-  );
+.topics{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px;
 }
 
-.stat svg{
-  width:48px;
-  height:48px;
-  margin-bottom:12px;
+.topic{
+min-height:112px;
+border:1px solid #8b58b2;
+border-radius:15px;
+background:linear-gradient(145deg,#402356,#1b1129);
+padding:15px 7px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+font-size:12px;
+font-weight:bold;
+transition:.25s;
 }
 
-.stat strong{
-  display:block;
-  font-size:21px;
-  font-weight:1000;
-  font-style:italic;
-  margin:7px 0 12px;
+.topic svg{
+width:43px;
+height:43px;
+animation:floatIcon 3.5s ease-in-out infinite;
+filter:drop-shadow(0 3px 4px #0008);
 }
 
-.stat small{
-  color:#cbb8d9;
-  font-size:11px;
+.topic:nth-child(2) svg{
+animation-delay:.5s;
 }
 
-.stat.gold{
-  border-color:#c49b55;
-  background:radial-gradient(
-    ellipse at top,#493323,#201426
-  );
+.topic:nth-child(3) svg{
+animation-delay:1s;
 }
 
-.stat.gold strong{
-  color:var(--gold);
+.topic:nth-child(4) svg{
+animation-delay:1.5s;
 }
 
-/* SOL DEMO DESTEK KARTI */
-
-.stat.active{
-  border-color:#65efb1;
-  background:radial-gradient(
-    ellipse at top,#204637,#1b1429 75%
-  );
-  animation:activeSupport 2.4s ease-in-out infinite;
+.topic:hover,.topic.hit,.topic.selected{
+border-color:#e1b1ff;
+box-shadow:0 0 18px #ae48ff88;
+background:linear-gradient(145deg,#5b3179,#281436);
 }
 
-.stat.active strong{
-  color:#65efb1;
-  animation:activeText 2.4s ease-in-out infinite;
+.topic.hit svg{
+animation:shake .5s;
 }
 
-.stat.active small{
-  color:#9debc4;
-  animation:activeText 2.4s ease-in-out infinite;
+.topic.selected{
+border-color:#e2ba73;
 }
 
-.stat.active svg{
-  animation:headsetGlow 2.4s ease-in-out infinite;
+/* SOHBET EKRANI */
+
+.chat{
+border:1px solid #a16bca;
+border-radius:19px;
+background:#170d23;
+box-shadow:0 0 18px #9b3cff33;
 }
 
-.stat.active .status-light{
-  position:absolute;
-  right:12px;
-  top:12px;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#65efb1;
-  animation:greenPulse 2.4s ease-in-out infinite;
+.chathead{
+display:flex;
+align-items:center;
+gap:13px;
+background:linear-gradient(135deg,#4a2765,#281435);
+padding:17px 13px;
+border-bottom:1px solid #9760bc;
+border-radius:18px 18px 0 0;
 }
 
-.notice{
-  margin:18px 0;
-  padding:18px;
-  border:1px solid #d2aa63;
-  border-radius:16px;
-  background:linear-gradient(
-    120deg,#35251d,#21152d
-  );
+/* HAREKETLI KUCUK KULAKLIK */
+
+.avatar{
+position:relative;
+display:grid;
+place-items:center;
+width:49px;
+height:49px;
+flex-shrink:0;
+border-radius:50%;
+border:1px solid #e2b35c;
+background:radial-gradient(#6d3a91,#261435);
+box-shadow:0 0 10px #d6a14c66;
 }
 
-.notice h3{
-  margin:0 0 10px;
-  color:var(--gold);
-  font-size:13px;
-  letter-spacing:1px;
+.avatar::before{
+content:"";
+position:absolute;
+inset:-4px;
+border:1.5px solid transparent;
+border-top-color:#d6a1ff;
+border-bottom-color:#ffda8b;
+border-radius:50%;
+animation:
+spin 4s linear infinite,
+neonColor 9s linear infinite;
 }
 
-.notice p{
-  color:#d6c8de;
-  font-size:13px;
-  line-height:1.7;
-  margin:0;
+.avatar svg{
+width:34px;
+height:38px;
+animation:floatIcon 2.7s ease-in-out infinite;
+filter:drop-shadow(0 0 5px #e8b753);
 }
 
-.gold-dot{
-  display:inline-block;
-  width:8px;
-  height:8px;
-  background:var(--gold);
-  border-radius:50%;
-  margin-right:8px;
-  animation:goldPulse 2.4s ease-in-out infinite;
+.avatar .dot{
+position:absolute;
+bottom:0;
+right:0;
+width:10px;
+height:10px;
 }
 
-.action{
-  width:100%;
-  border:1px solid #d99aff;
-  border-radius:15px;
-  padding:17px;
-  background:linear-gradient(
-    120deg,#6625a3,#9c31d6
-  );
-  font-weight:bold;
-  box-shadow:0 0 20px #a332ff55;
+.chathead b{
+font-size:13px;
 }
 
-.section-title{
-  font-size:13px;
-  letter-spacing:2px;
-  color:#d8bce9;
-  margin:27px 0 13px;
+.chathead small{
+display:block;
+font-size:10px;
+color:#85ffb9;
+margin-top:6px;
 }
 
-details{
-  border:1px solid #654080;
-  border-radius:13px;
-  background:#1d122b;
-  padding:15px;
-  margin-bottom:10px;
+/* MESAJ BALONLARI */
+
+.messages{
+position:relative;
+padding:16px 12px;
+min-height:230px;
+max-height:360px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:13px;
+scroll-behavior:smooth;
 }
 
-summary{
-  cursor:pointer;
-  font-size:14px;
-}
-
-details p{
-  font-size:13px;
-  line-height:1.7;
-  color:#cdbbdc;
-}
-
-footer{
-  text-align:center;
-  padding:35px 0 90px;
-}
-
-footer img{
-  width:60px;
-  border-radius:12px;
-}
-
-footer h2{
-  font-size:21px;
-  font-style:italic;
-}
-
-footer p{
-  color:#b49bc8;
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-.floating{
-  position:fixed;
-  right:18px;
-  bottom:20px;
-  width:65px;
-  height:65px;
-  border-radius:50%;
-  border:2px solid #c477ff;
-  background:radial-gradient(#482067,#1a1029);
-  box-shadow:0 0 22px #ad40ff;
-  animation:purpleGlow 2.8s infinite;
-  z-index:10;
-}
-
-.floating svg{
-  width:43px;
-}
-
-.floating .dot{
-  position:absolute;
-  right:3px;
-  top:3px;
-}
-
-dialog{
-  width:min(94%,410px);
-  max-height:85vh;
-  padding:0;
-  color:#f7edff;
-  background:#170d24;
-  border:1px solid #ba6cff;
-  border-radius:20px;
-  box-shadow:0 0 35px #9b2aff66;
-}
-
-dialog::backdrop{
-  background:#07040dcc;
-}
-
-.chat-header{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:16px;
-  background:linear-gradient(
-    120deg,#482066,#21122f
-  );
-  border-bottom:1px solid #9c53cc;
-}
-
-.chat-header img{
-  width:45px;
-  border-radius:50%;
-  border:1px solid #bc70ff;
-}
-
-.chat-header strong{
-  font-size:14px;
-}
-
-.chat-header small{
-  display:block;
-  color:var(--green);
-  font-size:10px;
-  margin-top:5px;
-}
-
-.close{
-  margin-left:auto;
-  border:0;
-  background:transparent;
-  font-size:25px;
-}
-
-.chat-body{
-  height:250px;
-  overflow-y:auto;
-  padding:16px;
+.date{
+text-align:center;
+color:#b299c7;
+font-size:9px;
+letter-spacing:1px;
+margin-bottom:5px;
 }
 
 .bubble{
-  background:#30203e;
-  border:1px solid #714590;
-  padding:12px;
-  border-radius:3px 14px 14px 14px;
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:12px;
+max-width:88%;
+padding:12px;
+font-size:12px;
+line-height:1.7;
+background:linear-gradient(135deg,#3b2152,#271535);
+border:1px solid #8150a7;
+border-radius:14px 14px 14px 3px;
+align-self:flex-start;
+animation:appear .3s ease-out;
+overflow-wrap:anywhere;
 }
 
 .bubble.user{
-  margin-left:25px;
-  background:#55247b;
-  border-radius:14px 3px 14px 14px;
+align-self:flex-end;
+background:linear-gradient(135deg,#654824,#37261b);
+border-color:#bf9650;
+color:#fff0c9;
+border-radius:14px 14px 3px 14px;
 }
 
-.options{
-  padding:12px;
-  border-top:1px solid #603681;
-  display:grid;
-  gap:8px;
+.sender{
+font-size:9px;
+color:#ffda8b;
+font-weight:bold;
+margin-bottom:6px;
 }
 
-.options button{
-  border:1px solid #9855c5;
-  border-radius:10px;
-  padding:11px;
-  background:#29143d;
-  font-size:12px;
+.time{
+font-size:9px;
+color:#bca8cd;
+text-align:right;
+margin-top:7px;
 }
 
-.chat-note{
-  text-align:center;
-  font-size:10px;
-  color:#bda6d0;
-  padding:0 12px 12px;
+/* MESAJ YAZMA ANIMASYONU */
+
+.typing{
+display:flex;
+align-items:center;
+gap:5px;
+padding:15px;
 }
 
-/* ANİMASYONLAR */
-
-@keyframes activeSupport{
-  0%,100%{
-    border-color:#387e60;
-    box-shadow:
-      0 0 4px #65efb133,
-      inset 0 0 5px #65efb111;
-    text-shadow:0 0 2px #65efb144;
-  }
-
-  50%{
-    border-color:#65efb1;
-    box-shadow:
-      0 0 12px #65efb177,
-      0 0 24px #65efb144,
-      inset 0 0 15px #65efb122;
-    text-shadow:0 0 10px #65efb1;
-  }
+.typing i{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#d6a1ff;
+box-shadow:0 0 5px #b84aff;
+animation:bounce 1s infinite;
 }
 
-@keyframes activeText{
-  0%,100%{
-    color:#65efb1;
-    text-shadow:0 0 2px #65efb144;
-  }
-
-  50%{
-    color:#c5ffe2;
-    text-shadow:
-      0 0 8px #65efb1,
-      0 0 16px #65efb1;
-  }
+.typing i:nth-child(2){
+animation-delay:.15s;
 }
 
-@keyframes headsetGlow{
-  0%,100%{
-    filter:drop-shadow(0 0 2px #65efb133);
-  }
+.typing i:nth-child(3){
+animation-delay:.3s;
+}
 
-  50%{
-    filter:
-      drop-shadow(0 0 6px #65efb1)
-      drop-shadow(0 0 12px #65efb177);
-  }
+/* MESAJ GONDERME ALANI */
+
+.compose{
+position:relative;
+display:flex;
+align-items:center;
+gap:9px;
+padding:12px;
+border-top:1px solid #8050a5;
+background:#241431;
+border-radius:0 0 18px 18px;
+}
+
+.compose select{
+flex:1;
+min-width:0;
+padding:13px 8px;
+background:#1a1026;
+border:1px solid #9362b7;
+border-radius:10px;
+color:#e7d3f5;
+font-size:11px;
+}
+
+.send{
+position:relative;
+width:47px;
+height:47px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border:1px solid #f1ce83;
+border-radius:12px;
+background:linear-gradient(145deg,#805a2b,#392419);
+box-shadow:0 0 12px #f3b64b55;
+overflow:visible;
+}
+
+.send svg{
+width:30px;
+height:30px;
+animation:planeReady 3s ease-in-out infinite;
+}
+
+.send.flying{
+z-index:10;
+animation:buttonGlow 1.6s ease-out;
+}
+
+.send.flying svg{
+animation:planeLaunch 1.6s ease-in-out forwards;
+}
+
+.send:disabled{
+cursor:default;
+}
+
+.send-hint{
+min-height:15px;
+font-size:10px;
+text-align:center;
+color:#e9c5ff;
+padding:5px 10px;
+}
+
+/* ALT BILGILER */
+
+.notice{
+font-size:11px;
+line-height:1.8;
+color:#c5aed8;
+padding:15px;
+border:1px solid #77509a;
+border-radius:12px;
+background:#21142e;
+margin:22px 0;
+}
+
+.security-link{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:14px;
+border:1px solid #9b67c4;
+border-radius:12px;
+background:linear-gradient(145deg,#402356,#21132e);
+font-size:12px;
+font-weight:bold;
+}
+
+.security-link svg{
+width:28px;
+height:28px;
+animation:floatIcon 3s ease-in-out infinite;
+}
+
+footer{
+text-align:center;
+padding:25px 15px 110px;
+border-top:1px solid #75439a;
+background:#110919;
+}
+
+footer img{
+width:55px;
+height:55px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:14px;
+}
+
+/* ANIMASYONLAR */
+
+@keyframes floatIcon{
+
+0%,100%{
+transform:translateY(0) rotate(-4deg);
+}
+
+50%{
+transform:translateY(-5px) rotate(4deg);
+}
+
 }
 
 @keyframes spin{
-  to{transform:rotate(360deg)}
+to{transform:rotate(360deg)}
 }
 
-@keyframes swing{
-  0%,100%{transform:rotate(-5deg)}
-  50%{transform:rotate(5deg)}
+@keyframes neonColor{
+
+0%,100%{filter:hue-rotate(0deg)}
+33%{filter:hue-rotate(45deg)}
+66%{filter:hue-rotate(-60deg)}
+
 }
 
-@keyframes purpleGlow{
-  0%,100%{
-    box-shadow:0 0 8px #a43bff66;
-  }
-  50%{
-    box-shadow:0 0 27px #bb50ff;
-  }
+@keyframes blink{
+
+0%,100%{opacity:1}
+50%{opacity:.4}
+
 }
 
-@keyframes textGlow{
-  0%,100%{
-    color:#b67ce0;
-    text-shadow:0 0 4px #b84bff55;
-  }
-  50%{
-    color:#f0cfff;
-    text-shadow:0 0 15px #b84bff;
-  }
+@keyframes crystalPulse{
+
+0%,100%{
+transform:scale(1);
+filter:brightness(1);
 }
 
-@keyframes greenPulse{
-  0%,100%{
-    opacity:.45;
-    box-shadow:0 0 3px #65efb1;
-  }
-  50%{
-    opacity:1;
-    box-shadow:0 0 13px #65efb1;
-  }
+50%{
+transform:scale(1.12);
+filter:brightness(1.5);
 }
 
-@keyframes goldPulse{
-  0%,100%{
-    opacity:.45;
-    box-shadow:0 0 3px #ffda83;
-  }
-  50%{
-    opacity:1;
-    box-shadow:0 0 15px #ffda83;
-  }
+}
+
+@keyframes shake{
+
+0%,100%{transform:rotate(0)}
+25%{transform:rotate(-10deg)}
+75%{transform:rotate(10deg)}
+
+}
+
+/* UCAGIN BEKLEME HAREKETI */
+
+@keyframes planeReady{
+
+0%,100%{
+transform:translate(0,0);
+}
+
+50%{
+transform:translate(-2px,2px) rotate(-5deg);
+filter:drop-shadow(0 0 6px #ffda80);
+}
+
+}
+
+/* 1.6 SANIYELIK YAVAS UCUS */
+
+@keyframes planeLaunch{
+
+0%{
+transform:translate(0,0) scale(1);
+opacity:1;
+}
+
+15%{
+transform:translate(-7px,7px) rotate(-8deg);
+opacity:1;
+}
+
+40%{
+transform:translate(3px,-35px) rotate(5deg) scale(.9);
+opacity:1;
+filter:drop-shadow(0 8px 5px #d18bff);
+}
+
+65%{
+transform:translate(14px,-90px) rotate(5deg) scale(.65);
+opacity:1;
+filter:drop-shadow(0 15px 6px #d18bff);
+}
+
+80%{
+transform:translate(18px,-130px) scale(.2);
+opacity:0;
+}
+
+81%{
+transform:translate(0,0) scale(.2);
+opacity:0;
+}
+
+100%{
+transform:translate(0,0) scale(1);
+opacity:1;
+}
+
+}
+
+@keyframes buttonGlow{
+
+25%{
+box-shadow:0 0 25px #ffcf70;
+background:#a47734;
+}
+
+100%{
+box-shadow:0 0 12px #f3b64b55;
+}
+
+}
+
+@keyframes bounce{
+
+0%,60%,100%{
+transform:translateY(0);
+}
+
+30%{
+transform:translateY(-5px);
+}
+
+}
+
+@keyframes appear{
+
+from{
+opacity:0;
+transform:translateY(5px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation:none!important;
-  }
+
+*,*::before,*::after{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
 }
+
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- METALIK RENKLER -->
 
 <svg width="0" height="0"
 style="position:absolute"
@@ -648,437 +764,847 @@ aria-hidden="true">
 
 <defs>
 
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-<stop stop-color="#fff7cf"/>
-<stop offset=".25" stop-color="#e8bd65"/>
-<stop offset=".45" stop-color="#96611b"/>
-<stop offset=".65" stop-color="#ffe8a1"/>
-<stop offset="1" stop-color="#b7832c"/>
+<linearGradient id="supportGold" x2="1" y2="1">
+<stop stop-color="#fff9d7"/>
+<stop offset=".26" stop-color="#aa7024"/>
+<stop offset=".5" stop-color="#ffe9a5"/>
+<stop offset=".76" stop-color="#d2a34c"/>
+<stop offset="1" stop-color="#855219"/>
 </linearGradient>
 
-<linearGradient id="violet" x2="1" y2="1">
-<stop stop-color="#e6b5ff"/>
-<stop offset=".5" stop-color="#9d37e7"/>
-<stop offset="1" stop-color="#451278"/>
+<linearGradient id="supportSilver" x2="1" y2="1">
+<stop stop-color="#fff"/>
+<stop offset=".3" stop-color="#82758f"/>
+<stop offset=".55" stop-color="#f3eaff"/>
+<stop offset="1" stop-color="#69567d"/>
 </linearGradient>
 
-<symbol id="headphones" viewBox="0 0 100 100">
+<linearGradient id="supportGem" x2="1" y2="1">
+<stop stop-color="#f3ccff"/>
+<stop offset=".35" stop-color="#b05bff"/>
+<stop offset="1" stop-color="#440a80"/>
+</linearGradient>
 
-<path d="M13 55V39A37 37 0 0 1 87 39V55"
-fill="none"
-stroke="url(#gold)"
-stroke-width="13"/>
+<!-- KRALIYET KULAKLIGI -->
 
-<path d="M19 37A31 31 0 0 1 81 37"
+<symbol id="supportHeadset" viewBox="0 0 100 110">
+
+<path
+d="M13 57V43A37 37 0 0 1 87 43V57"
 fill="none"
+stroke="#382442"
+stroke-width="15"/>
+
+<path
+d="M13 57V43A37 37 0 0 1 87 43V57"
+fill="none"
+stroke="url(#supportGold)"
+stroke-width="11"/>
+
+<path
+d="M23 37Q50 0 77 37"
+fill="none"
+stroke="url(#supportSilver)"
+stroke-width="4"/>
+
+<rect x="3" y="44" width="27" height="42" rx="10"
+fill="url(#supportGold)"
+stroke="#fff0b8"/>
+
+<rect x="70" y="44" width="27" height="42" rx="10"
+fill="url(#supportGold)"
+stroke="#fff0b8"/>
+
+<rect x="9" y="51" width="15" height="28" rx="6"
+fill="url(#supportGem)"
+stroke="#d9a3ff"/>
+
+<rect x="76" y="51" width="15" height="28" rx="6"
+fill="url(#supportGem)"
+stroke="#d9a3ff"/>
+
+<path
+d="M84 83Q84 101 58 99"
+fill="none"
+stroke="url(#supportSilver)"
+stroke-width="6"/>
+
+<rect x="40" y="92" width="24" height="13" rx="6"
+fill="url(#supportGold)"/>
+
+<g class="gem">
+
+<path
+d="M50 35L65 52L50 70L35 52Z"
+fill="url(#supportGem)"
+stroke="#f1c5ff"/>
+
+<path
+d="M50 35V52H35Z"
+fill="#efc8ff"/>
+
+<path
+d="M50 52H65L50 70Z"
+fill="#6625ae"/>
+
+</g>
+
+</symbol>
+
+<!-- METALIK MESAJ SIMGESI -->
+
+<symbol id="supportMessage" viewBox="0 0 64 64">
+
+<path
+d="M8 5H56Q62 5 62 13V40Q62 48 54 48H26L9 60V48Q2 48 2 40V13Q2 5 8 5Z"
+fill="url(#supportSilver)"
+stroke="#fff"/>
+
+<g fill="url(#supportGem)">
+
+<circle class="message-dot" cx="17" cy="27" r="5"/>
+
+<circle class="message-dot" cx="32" cy="27" r="5"/>
+
+<circle class="message-dot" cx="47" cy="27" r="5"/>
+
+</g>
+
+</symbol>
+
+<!-- SIPARIS KUTUSU -->
+
+<symbol id="supportBox" viewBox="0 0 64 64">
+
+<path
+d="M32 3L60 17V46L32 61L4 46V17Z"
+fill="url(#supportGold)"
+stroke="#fff1b8"/>
+
+<path
+d="M4 17L32 32L60 17M32 32V61"
+fill="none"
+stroke="#76501f"
+stroke-width="3"/>
+
+<path
+d="M18 10L46 25V36L38 40V29L10 14Z"
+fill="url(#supportSilver)"/>
+
+</symbol>
+
+<!-- GUVENLIK KALKANI -->
+
+<symbol id="supportShield" viewBox="0 0 64 64">
+
+<path
+d="M32 3L59 13L54 40Q49 54 32 62Q15 54 10 40L5 13Z"
+fill="url(#supportGold)"
+stroke="#fff0b4"/>
+
+<path
+d="M32 10L51 18L47 39Q43 49 32 54Q21 49 17 39L13 18Z"
+fill="url(#supportGem)"/>
+
+<path
+d="M24 28V24A8 8 0 0 1 40 24V28"
+fill="none"
+stroke="#ffe6a2"
+stroke-width="4"/>
+
+<rect x="21" y="28" width="22" height="17" rx="4"
+fill="url(#supportGold)"/>
+
+</symbol>
+
+<!-- ALTIN CUZDAN -->
+
+<symbol id="supportWallet" viewBox="0 0 64 64">
+
+<rect x="5" y="11" width="53" height="45" rx="8"
+fill="url(#supportGold)"
+stroke="#fff0b4"/>
+
+<rect x="34" y="26" width="27" height="17" rx="5"
+fill="url(#supportSilver)"/>
+
+<circle cx="43" cy="34" r="4"
+fill="url(#supportGem)"/>
+
+<path
+d="M10 19H48"
 stroke="#fff0b4"
 stroke-width="2"/>
 
-<rect x="5" y="45" width="26" height="39" rx="9"
-fill="url(#gold)"
-stroke="#ffeab3"/>
-
-<rect x="22" y="49" width="12" height="31" rx="6"
-fill="url(#violet)"/>
-
-<rect x="69" y="45" width="26" height="39" rx="9"
-fill="url(#gold)"
-stroke="#ffeab3"/>
-
-<rect x="66" y="49" width="12" height="31" rx="6"
-fill="url(#violet)"/>
-
-<path d="M85 79Q85 94 59 94"
-stroke="url(#gold)"
-stroke-width="7"
-fill="none"/>
-
-<rect x="42" y="87" width="23" height="12" rx="6"
-fill="url(#violet)"
-stroke="#ffda83"
-stroke-width="2"/>
-
 </symbol>
 
-<symbol id="shield" viewBox="0 0 100 100">
+<!-- ALTIN MESAJ UCAGI -->
 
-<path d="M50 5L90 20L84 61Q75 85 50 97Q25 85 16 61L10 20Z"
-fill="url(#gold)"
-stroke="#fff2b5"
+<symbol id="supportPlane" viewBox="0 0 64 64">
+
+<path
+d="M3 25L60 3L42 61L29 36Z"
+fill="url(#supportGold)"
+stroke="#fff3c5"
 stroke-width="2"/>
 
-<path d="M50 16L78 27L73 59Q66 76 50 85Q34 76 27 59L22 27Z"
-fill="url(#violet)"/>
-
-<path d="M33 49L46 62L68 36"
-fill="none"
-stroke="#ffe09b"
-stroke-width="9"
-stroke-linecap="round"
-stroke-linejoin="round"/>
-
-</symbol>
-
-<symbol id="chat" viewBox="0 0 100 100">
-
-<path d="M10 10H90V73H48L23 94V73H10Z"
-fill="url(#violet)"
-stroke="#eed3ff"
-stroke-width="4"
-stroke-linejoin="round"/>
-
-<circle cx="29" cy="42" r="5" fill="white"/>
-<circle cx="50" cy="42" r="5" fill="white"/>
-<circle cx="71" cy="42" r="5" fill="white"/>
+<path
+d="M29 36L60 3L20 29Z"
+fill="url(#supportGem)"/>
 
 </symbol>
 
 </defs>
+
 </svg>
+
+<!-- UST MENU -->
 
 <header>
 
-<a class="menu" href="panel.html"
-aria-label="Üye paneli">☰</a>
+<a href="panel.html"
+class="nav"
+aria-label="Üye paneline dön">‹</a>
 
 <div class="brand">
 
-<img src="gamehavox_yeni_kare_logo-1.png"
-alt="GAMEHAVOX">
+<h1>GAMEHAVOX</h1>
 
-<div>
-<strong>GAMEHAVOX</strong>
-<small>MLBB HESAP PAZARYERİ</small>
-</div>
+<div class="sub">PREMIUM SUPPORT</div>
 
 </div>
 
-<button class="head-icon"
-onclick="openChat()"
-aria-label="Demo destek">
-
-<svg viewBox="0 0 100 100">
-<use href="#headphones"/>
+<svg class="top-message" aria-hidden="true">
+<use href="#supportMessage"/>
 </svg>
-
-</button>
 
 </header>
 
 <main>
 
-<p class="eyebrow">
-BAĞIMSIZ PLATFORM • DEMO CANLI DESTEK
-</p>
+<div class="sub">
+BAĞIMSIZ PLATFORM • DEMO
+</div>
+
+<!-- ANA DESTEK KARTI -->
 
 <section class="hero">
 
-<div class="emblem">
+<img
+class="watermark"
+src="gamehavox_yeni_kare_logo-1.png"
+alt="">
+
+<div class="hero-content">
+
+<div class="orb">
 
 <div class="ring"></div>
-<div class="ring second"></div>
+<div class="ring two"></div>
 
-<img src="gamehavox_yeni_kare_logo-1.png"
-alt="GAMEHAVOX logosu">
+<svg class="large-headset"
+viewBox="0 0 100 110"
+aria-hidden="true">
 
-<svg class="headset" viewBox="0 0 100 100">
-<use href="#headphones"/>
+<use href="#supportHeadset"/>
+
 </svg>
+
+<div class="online-orb"></div>
 
 </div>
 
-<h1>CANLI DESTEK MERKEZİ</h1>
+<div class="sub">
+GAMEHAVOX SUPPORT CENTER
+</div>
 
-<p class="subtitle">
-— PREMIUM LIVE SUPPORT —
-</p>
+<h2>CANLI DESTEK</h2>
 
 <div class="online">
+
 <span class="dot"></span>
-DEMO DESTEK AKTİF
-</div>
 
-<div class="slogan" id="slogan">
-SORULARINIZA ÇÖZÜM BULUN.
-</div>
-
-<div class="energy-line"></div>
-
-</section>
-
-<p class="eyebrow">
-GAMEHAVOX • DEMO DESTEK SİSTEMİ
-</p>
-
-<section class="stats">
-
-<div class="stat active">
-
-<span class="status-light"></span>
-
-<svg viewBox="0 0 100 100">
-<use href="#headphones"/>
-</svg>
-
-<strong>Aktif</strong>
-<small>Demo destek</small>
+OTOMATİK DEMO DESTEK AKTİF
 
 </div>
 
-<div class="stat gold">
+<div class="slogan" id="supportSlogan">
 
-<svg viewBox="0 0 100 100">
-<use href="#chat"/>
-</svg>
-
-<strong>3</strong>
-<small>Destek konusu</small>
+HER ADIMDA YANINDAYIZ.
 
 </div>
 
-<div class="stat">
-
-<svg viewBox="0 0 100 100">
-<use href="#shield"/>
-</svg>
-
-<strong>Demo</strong>
-<small>Güvenli kullanım</small>
+<div class="line"></div>
 
 </div>
 
 </section>
 
-<section class="notice">
+<!-- DESTEK KONULARI -->
 
-<h3>
-<span class="gold-dot"></span>
-⚠ GÜVENLİ DESTEK
-</h3>
+<div class="section">
 
-<p>
-Şifrenizi, doğrulama kodlarınızı,
-banka ve kişisel hesap bilgilerinizi
-kimseyle paylaşmayın.
-Bu destek merkezi yalnızca arayüz demosudur.
-</p>
+01 • DESTEK KONUSU SEÇ
 
-</section>
+</div>
 
-<button class="action" onclick="openChat()">
-✦ DEMO DESTEK SOHBETİNİ BAŞLAT
+<div class="topics">
+
+<button class="topic"
+data-key="orders"
+aria-pressed="false">
+
+<svg aria-hidden="true">
+<use href="#supportBox"/>
+</svg>
+
+Sipariş İşlemleri
+
 </button>
 
-<h3 class="section-title">
-SIKÇA SORULAN SORULAR
-</h3>
+<button class="topic"
+data-key="security"
+aria-pressed="false">
 
-<details>
-<summary>Nasıl ilan oluşturabilirim?</summary>
-<p>
-Üye panelinden yeni ilan oluşturma
-bölümüne ulaşabilirsiniz.
-İlanlar bu sürümde örnek amaçlıdır.
-</p>
-</details>
+<svg aria-hidden="true">
+<use href="#supportShield"/>
+</svg>
 
-<details>
-<summary>Siparişlerimi nereden görebilirim?</summary>
-<p>
-Sipariş merkezinden örnek sipariş
-durumlarını inceleyebilirsiniz.
-</p>
-</details>
+Hesap Güvenliği
 
-<details>
-<summary>Gerçek destek temsilcisine bağlanıyor muyum?</summary>
-<p>
-Hayır. Bu sayfa otomatik örnek cevaplar
-gösteren bir tasarım demosudur.
-</p>
-</details>
+</button>
+
+<button class="topic"
+data-key="wallet"
+aria-pressed="false">
+
+<svg aria-hidden="true">
+<use href="#supportWallet"/>
+</svg>
+
+Cüzdan İşlemleri
+
+</button>
+
+<button class="topic"
+data-key="general"
+aria-pressed="false">
+
+<svg aria-hidden="true">
+<use href="#supportMessage"/>
+</svg>
+
+Genel Destek
+
+</button>
+
+</div>
+
+<!-- DEMO DESTEK SOHBETI -->
+
+<div class="section">
+
+02 • DEMO DESTEK SOHBETİ
+
+</div>
+
+<div class="chat" id="supportChat">
+
+<div class="chathead">
+
+<div class="avatar">
+
+<svg viewBox="0 0 100 110"
+aria-hidden="true">
+
+<use href="#supportHeadset"/>
+
+</svg>
+
+<span class="dot"></span>
+
+</div>
+
+<div>
+
+<b>GAMEHAVOX DESTEK EKİBİ</b>
+
+<small>
+Otomatik demo asistanı
+</small>
+
+</div>
+
+</div>
+
+<!-- MESAJLAR -->
+
+<div class="messages"
+id="supportMessages"
+role="log"
+aria-live="polite">
+
+<div class="date">
+
+DEMO SOHBET BAŞLANGICI
+
+</div>
+
+<div class="bubble">
+
+<div class="sender">
+
+GAMEHAVOX • DEMO ASİSTAN
+
+</div>
+
+Merhaba! 👋 GAMEHAVOX destek merkezine hoş geldin.
+Sana nasıl yardımcı olabiliriz?
+
+<div class="time">Şimdi</div>
+
+</div>
+
+<div class="bubble">
+
+Yukarıdaki destek konularından birini seç
+ve altın mesaj uçağına dokun.
+
+<div class="time">Şimdi</div>
+
+</div>
+
+</div>
+
+<!-- MESAJ GONDERME -->
+
+<div class="compose">
+
+<select id="supportChoice"
+aria-label="Demo destek konusu">
+
+<option value="">
+Destek konusu seç...
+</option>
+
+<option value="orders">
+Siparişlerim hakkında
+</option>
+
+<option value="security">
+Hesap güvenliği hakkında
+</option>
+
+<option value="wallet">
+Cüzdan hakkında
+</option>
+
+<option value="general">
+Genel bilgi almak istiyorum
+</option>
+
+</select>
+
+<button class="send"
+id="supportSend"
+aria-label="Örnek mesajı gönder">
+
+<svg aria-hidden="true">
+<use href="#supportPlane"/>
+</svg>
+
+</button>
+
+</div>
+
+<div class="send-hint"
+id="sendHint"
+role="status"></div>
+
+</div>
+
+<!-- GUVENLIK BILGILERI -->
+
+<div class="notice">
+
+Bu sohbet otomatik bir demodur.
+Gerçek operatöre bağlanmaz.
+Mesajlar sunucuya gönderilmez.
+Parola, doğrulama kodu, kimlik veya
+ödeme bilgisi istenmez.
+
+</div>
+
+<a href="guvenlik.html"
+class="security-link">
+
+<svg aria-hidden="true">
+<use href="#supportShield"/>
+</svg>
+
+Güvenlik Merkezi
+
+</a>
+
+</main>
+
+<!-- ALT BOLUM -->
 
 <footer>
 
-<img src="gamehavox_yeni_kare_logo-1.png"
+<img
+src="gamehavox_yeni_kare_logo-1.png"
 alt="GAMEHAVOX">
 
 <h2>GAMEHAVOX</h2>
 
-<p>PREMIUM GAMING MARKETPLACE</p>
-<p>BAĞIMSIZ PLATFORM • DEMO</p>
+<div class="sub" style="margin-top:10px">
+
+BAĞIMSIZ PLATFORM • DEMO
+
+</div>
 
 </footer>
 
-</main>
-
-<button class="floating"
-onclick="openChat()"
-aria-label="Demo sohbeti aç">
-
-<svg viewBox="0 0 100 100">
-<use href="#headphones"/>
-</svg>
-
-<span class="dot"></span>
-
-</button>
-
-<dialog id="chatDialog" aria-label="Demo destek sohbeti">
-
-<div class="chat-header">
-
-<img src="gamehavox_yeni_kare_logo-1.png"
-alt="">
-
-<div>
-<strong>GAMEHAVOX DESTEK</strong>
-<small>● Otomatik demo asistanı</small>
-</div>
-
-<button class="close"
-onclick="closeChat()"
-aria-label="Kapat">×</button>
-
-</div>
-
-<div class="chat-body"
-id="chatBody"
-aria-live="polite">
-
-<div class="bubble">
-GAMEHAVOX demo destek merkezine
-hoş geldiniz. İncelemek istediğiniz
-konuyu aşağıdan seçebilirsiniz.
-</div>
-
-</div>
-
-<div class="options">
-
-<button onclick="reply(0)">
-İlan işlemleri
-</button>
-
-<button onclick="reply(1)">
-Sipariş işlemleri
-</button>
-
-<button onclick="reply(2)">
-Hesap güvenliği
-</button>
-
-</div>
-
-<p class="chat-note">
-DEMO • Gerçek mesaj veya kişisel bilgi gönderilmez.
-</p>
-
-</dialog>
-
 <script>
 
-const dialog =
-document.getElementById("chatDialog");
+/* HAREKET TERCIHI */
 
-const chatBody =
-document.getElementById("chatBody");
+const supportReducedMotion=window.matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches;
 
-function openChat(){
-  if(!dialog.open){
-    dialog.showModal();
-  }
+/* SOHBET ELEMANLARI */
+
+const supportMessages=
+document.getElementById("supportMessages");
+
+const supportChoice=
+document.getElementById("supportChoice");
+
+const supportSend=
+document.getElementById("supportSend");
+
+const sendHint=
+document.getElementById("sendHint");
+
+let supportBusy=false;
+
+/* HAZIR DEMO MESAJLARI */
+
+const supportReplies={
+
+orders:[
+
+"Siparişlerim hakkında bilgi almak istiyorum.",
+
+"Demo siparişlerini Siparişlerim bölümünden inceleyebilirsin. Bu örnek platformda gerçek sipariş veya teslimat işlemi yapılmaz."
+
+],
+
+security:[
+
+"Hesap güvenliği hakkında bilgi almak istiyorum.",
+
+"Güvenlik Merkezi bölümünden hesap güvenliği önerilerini inceleyebilirsin. Parolanı ve doğrulama kodlarını hiç kimseyle paylaşma."
+
+],
+
+wallet:[
+
+"Cüzdan işlemleri hakkında bilgi almak istiyorum.",
+
+"Cüzdan bölümünde örnek bakiye gösterilir. GAMEHAVOX demosunda gerçek para yatırma, çekme veya ödeme işlemi yapılmaz."
+
+],
+
+general:[
+
+"Genel bilgi almak istiyorum.",
+
+"GAMEHAVOX destek merkezine hoş geldin! Bu bağımsız pazaryeri demosundaki örnek sayfaları menü üzerinden inceleyebilirsin."
+
+]
+
+};
+
+/* SOHBETI ASAGI KAYDIR */
+
+function scrollSupport(){
+
+supportMessages.scrollTop=
+supportMessages.scrollHeight;
+
 }
 
-function closeChat(){
-  dialog.close();
+/* MESAJ OLUSTUR */
+
+function addSupportBubble(message,isUser=false){
+
+const bubble=document.createElement("div");
+
+bubble.className=
+"bubble"+(isUser?" user":"");
+
+if(!isUser){
+
+const sender=document.createElement("div");
+
+sender.className="sender";
+
+sender.textContent=
+"GAMEHAVOX • DEMO ASİSTAN";
+
+bubble.append(sender);
+
 }
 
-const topics=[
-  "İlan işlemleri",
-  "Sipariş işlemleri",
-  "Hesap güvenliği"
+const content=document.createElement("div");
+
+content.textContent=message;
+
+bubble.append(content);
+
+const time=document.createElement("div");
+
+time.className="time";
+
+time.textContent=isUser
+?"Şimdi • Örnek mesaj"
+:"Şimdi";
+
+bubble.append(time);
+
+supportMessages.append(bubble);
+
+scrollSupport();
+
+}
+
+/* KATEGORI SECIMI */
+
+function selectSupportTopic(key){
+
+supportChoice.value=key;
+
+document.querySelectorAll(".topic")
+.forEach(button=>{
+
+const selected=button.dataset.key===key;
+
+button.classList.toggle("selected",selected);
+
+button.setAttribute(
+"aria-pressed",
+String(selected)
+);
+
+});
+
+sendHint.textContent=key
+?"Örnek mesaj hazır. Gönderme tuşuna dokun."
+:"";
+
+}
+
+document.querySelectorAll(".topic")
+.forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+if(supportBusy)return;
+
+selectSupportTopic(button.dataset.key);
+
+button.classList.remove("hit");
+
+void button.offsetWidth;
+
+button.classList.add("hit");
+
+setTimeout(()=>{
+
+button.classList.remove("hit");
+
+},500);
+
+});
+
+});
+
+supportChoice.addEventListener("change",()=>{
+
+selectSupportTopic(supportChoice.value);
+
+});
+
+/* UCAN MESAJ GONDERME ANIMASYONU */
+
+supportSend.addEventListener("click",()=>{
+
+if(supportBusy)return;
+
+const key=supportChoice.value;
+
+if(!Object.hasOwn(supportReplies,key)){
+
+sendHint.textContent=
+"Önce bir destek konusu seçmelisin.";
+
+supportChoice.focus();
+
+return;
+
+}
+
+supportBusy=true;
+
+supportSend.disabled=true;
+
+supportChoice.disabled=true;
+
+document.querySelectorAll(".topic")
+.forEach(button=>button.disabled=true);
+
+supportSend.classList.remove("flying");
+
+void supportSend.offsetWidth;
+
+supportSend.classList.add("flying");
+
+sendHint.textContent=
+"Örnek mesaj hazırlanıyor...";
+
+/* UCUS BASLADIKTAN SONRA MESAJ */
+
+setTimeout(()=>{
+
+addSupportBubble(
+supportReplies[key][0],
+true
+);
+
+sendHint.textContent=
+"Örnek mesaj gösterildi.";
+
+/* UC NOKTALI YANIT ANIMASYONU */
+
+const typing=document.createElement("div");
+
+typing.className="bubble typing";
+
+typing.setAttribute(
+"aria-label",
+"Demo yanıt hazırlanıyor"
+);
+
+for(let i=0;i<3;i++){
+
+typing.append(
+document.createElement("i")
+);
+
+}
+
+supportMessages.append(typing);
+
+scrollSupport();
+
+/* OTOMATIK DEMO YANITI */
+
+setTimeout(()=>{
+
+typing.remove();
+
+addSupportBubble(
+supportReplies[key][1]
+);
+
+supportBusy=false;
+
+supportSend.disabled=false;
+
+supportChoice.disabled=false;
+
+document.querySelectorAll(".topic")
+.forEach(button=>button.disabled=false);
+
+sendHint.textContent="";
+
+},supportReducedMotion?0:1200);
+
+},supportReducedMotion?0:850);
+
+/* UCAGIN YENIDEN OLUSMASI */
+
+setTimeout(()=>{
+
+supportSend.classList.remove("flying");
+
+},supportReducedMotion?0:1600);
+
+});
+
+/* HARF HARF YAZILAN SLOGAN */
+
+const supportPhrases=[
+
+"HER ADIMDA YANINDAYIZ.",
+
+"OYUNUNA ODAKLAN.",
+
+"DESTEK HER ZAMAN BİR ADIM YAKINDA.",
+
+"GAMEHAVOX • PREMIUM SUPPORT"
+
 ];
 
-const answers=[
-  "Örnek ilan oluşturma işlemleri için üye panelindeki Yeni ilan oluştur bölümünü inceleyebilirsiniz.",
+let supportPhraseIndex=0;
 
-  "Örnek siparişlerinizi Sipariş Merkezi üzerinden görüntüleyebilirsiniz. Gerçek işlem yapılmaz.",
+let supportLetterIndex=0;
 
-  "Hesap şifrenizi ve doğrulama kodlarınızı paylaşmayın. Şüpheli bağlantılardan uzak durun."
-];
+const supportSlogan=
+document.getElementById("supportSlogan");
 
-function addBubble(message,user){
+function typeSupportSlogan(){
 
-  const bubble=document.createElement("div");
+supportSlogan.textContent=
+supportPhrases[supportPhraseIndex]
+.slice(0,supportLetterIndex);
 
-  bubble.className=user
-    ?"bubble user"
-    :"bubble";
+supportLetterIndex++;
 
-  bubble.textContent=message;
+if(
+supportLetterIndex>
+supportPhrases[supportPhraseIndex].length
+){
 
-  chatBody.appendChild(bubble);
+supportPhraseIndex=
+(supportPhraseIndex+1)%supportPhrases.length;
 
-  chatBody.scrollTop=chatBody.scrollHeight;
+supportLetterIndex=0;
+
+setTimeout(typeSupportSlogan,2500);
+
+}else{
+
+setTimeout(typeSupportSlogan,55);
+
 }
 
-function reply(index){
-
-  addBubble(topics[index],true);
-
-  setTimeout(function(){
-    addBubble(answers[index],false);
-  },650);
-
 }
 
-const phrases=[
-  "SORULARINIZA ÇÖZÜM BULUN.",
-  "DESTEK MERKEZİNİ KEŞFEDİN.",
-  "GÜVENLİĞİNİZİ HER ZAMAN KORUYUN."
-];
+if(!supportReducedMotion){
 
-let phraseIndex=0;
-let letterIndex=0;
+typeSupportSlogan();
 
-const slogan=
-document.getElementById("slogan");
-
-function typeText(){
-
-  slogan.textContent=
-  phrases[phraseIndex].slice(0,letterIndex);
-
-  if(letterIndex<phrases[phraseIndex].length){
-
-    letterIndex++;
-
-    setTimeout(typeText,85);
-
-  }else{
-
-    setTimeout(function(){
-
-      phraseIndex=
-      (phraseIndex+1)%phrases.length;
-
-      letterIndex=0;
-
-      typeText();
-
-    },3000);
-
-  }
-}
-
-if(!window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches){
-  typeText();
 }
 
 </script>
+
+<!-- ORTAK GAMEHAVOX MENU -->
+
+<script src="menu.js"></script>
 
 </body>
 </html>
