@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hesap Ayarları | GAMEHAVOX</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+:root{
+color-scheme:dark;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:#fff;
+background:#080510;
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+linear-gradient(rgba(9,4,19,.78),rgba(9,4,19,.85)),
+url('gamehavox_yeni_kare_logo-1.png') center/cover no-repeat;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(circle at 10% 20%,#a020f044,transparent 45%),
+radial-gradient(circle at 90% 70%,#0055ff44,transparent 45%),
+radial-gradient(circle at 80% 10%,#ff00aa33,transparent 40%);
+animation:ambient 6s ease-in-out infinite alternate;
+pointer-events:none;
+}
+
+@keyframes ambient{
+from{opacity:.45}
+to{opacity:1}
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:14px;
+padding:22px 12px;
+background:#10091ddd;
+border-bottom:2px solid #b344ff;
+box-shadow:0 0 25px #9d00ff66;
+}
+
+header img{
+width:56px;
+border-radius:14px;
+box-shadow:0 0 18px #b800ff88;
+}
+
+.brand h1{
+font-size:27px;
+font-style:italic;
+margin:0;
+background:linear-gradient(90deg,#fff,#d38aff,#ff69df);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.brand small{
+font-size:10px;
+letter-spacing:2px;
+color:#d4b5f5;
+}
+
+main{
+max-width:650px;
+margin:auto;
+padding:18px;
+}
+
+.back{
+display:inline-block;
+color:#d6a5ff;
+text-decoration:none;
+margin:8px 0 24px;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:25px 18px;
+border:1px solid #d16aff;
+border-radius:24px;
+background:linear-gradient(135deg,#39105bde,#14102aee,#251045dd);
+box-shadow:0 0 28px #a600ff44;
+}
+
+.hero h2{
+margin:8px 0;
+font-size:29px;
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:3px;
+color:#e4a2ff;
+}
+
+.hero p{
+color:#c9b4dc;
+line-height:1.6;
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:17px;
+margin-top:20px;
+}
+
+.avatar{
+width:92px;
+height:92px;
+object-fit:cover;
+border-radius:50%;
+border:3px solid #e38bff;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 12px #a200ff}
+to{box-shadow:0 0 30px #e04cff}
+}
+
+.profile h3{
+font-size:24px;
+margin:0 0 8px;
+}
+
+.member{
+display:inline-block;
+padding:7px 12px;
+font-size:12px;
+border:1px solid #e9b95d;
+border-radius:30px;
+color:#ffda88;
+background:#6b451a55;
+}
+
+.section{
+margin-top:22px;
+padding:20px;
+border:1px solid #7840a8;
+border-radius:22px;
+background:linear-gradient(145deg,#1e142cee,#100c19ee);
+box-shadow:0 8px 30px #0005;
+backdrop-filter:blur(12px);
+}
+
+.section h3{
+display:flex;
+align-items:center;
+gap:10px;
+margin:0 0 20px;
+color:#dfa5ff;
+font-size:20px;
+}
+
+.icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:38px;
+height:38px;
+border-radius:12px;
+background:linear-gradient(135deg,#6d20b6,#bd38ef);
+box-shadow:0 0 15px #a52cff55;
+color:white;
+}
+
+label{
+display:block;
+font-size:14px;
+margin-bottom:10px;
+}
+
+select{
+width:100%;
+padding:15px;
+border:1px solid #704b99;
+border-radius:13px;
+background:#0c0914;
+color:white;
+font-size:15px;
+}
+
+.setting{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:16px 0;
+border-bottom:1px solid #ffffff12;
+}
+
+.setting:last-child{
+border-bottom:0;
+}
+
+.setting strong{
+display:block;
+font-size:15px;
+}
+
+.setting small{
+display:block;
+margin-top:6px;
+color:#b5a1c9;
+font-size:12px;
+line-height:1.5;
+}
+
+.switch{
+position:relative;
+width:50px;
+height:28px;
+flex-shrink:0;
+margin:0;
+}
+
+.switch input{
+position:absolute;
+opacity:0;
+width:100%;
+height:100%;
+margin:0;
+cursor:pointer;
+}
+
+.track{
+position:absolute;
+inset:0;
+border-radius:30px;
+background:#41334f;
+pointer-events:none;
+transition:.3s;
+}
+
+.track::before{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+left:4px;
+top:4px;
+background:white;
+border-radius:50%;
+transition:.3s;
+}
+
+.switch input:checked + .track{
+background:linear-gradient(90deg,#7d27e8,#d943ff);
+box-shadow:0 0 14px #bf35ff88;
+}
+
+.switch input:checked + .track::before{
+transform:translateX(22px);
+}
+
+.switch input:focus-visible + .track{
+outline:2px solid white;
+}
+
+.notice{
+padding:14px;
+border:1px solid #7047a0;
+border-radius:13px;
+background:#39205b44;
+color:#d8b8f3;
+font-size:13px;
+line-height:1.6;
+}
+
+.save{
+width:100%;
+margin-top:24px;
+padding:20px;
+border:1px solid #e8a2ff;
+border-radius:16px;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(110deg,#6521e8,#c136f5,#713dff);
+background-size:200% 200%;
+animation:shine 4s ease infinite;
+box-shadow:0 0 25px #a326ff66;
+}
+
+@keyframes shine{
+0%,100%{background-position:0% 50%}
+50%{background-position:100% 50%}
+}
+
+#message{
+text-align:center;
+color:#a5ffc9;
+line-height:1.6;
+}
+
+footer{
+text-align:center;
+padding:30px 10px;
+color:#a994bb;
+font-size:12px;
+}
+
+footer img{
+width:65px;
+border-radius:15px;
+margin-bottom:12px;
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+transition:none!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<div class="brand">
+<h1>GAMEHAVOX</h1>
+<small>MLBB HESAP PAZARYERİ</small>
+</div>
+</header>
+
+<main>
+
+<a class="back" href="panel.html">
+‹ Kontrol paneline dön
+</a>
+
+<section class="hero">
+<div class="eyebrow">✦ GAMEHAVOX CONTROL CENTER</div>
+<h2>⚙ Hesap Ayarları</h2>
+<p>Profil görünümünü ve demo tercihlerini kişiselleştir.</p>
+
+<div class="profile">
+<img class="avatar"
+src="gamehavox_yeni_kare_logo-1.png"
+alt="Demo profil">
+
+<div>
+<h3>Demo Üye</h3>
+<span class="member">♛ Standart Üye</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h3><span class="icon">♙</span> Profil Bilgileri</h3>
+
+<label for="nickname">Demo kullanıcı adı</label>
+
+<select id="nickname">
+<option>Demo Üye</option>
+<option>Shadow Player</option>
+<option>Legend Player</option>
+<option>Mythic Player</option>
+</select>
+
+<br><br>
+
+<label for="region">Sunucu bölgesi</label>
+
+<select id="region">
+<option>Türkiye</option>
+<option>Avrupa</option>
+<option>Asya</option>
+</select>
+</section>
+
+<section class="section">
+<h3><span class="icon">♧</span> Hesap Güvenliği</h3>
+
+<div class="notice">
+🛡 Bu sayfa demo sürümüdür.
+Gerçek hesap şifresi, e-posta veya doğrulama kodu istenmez.
+Gerçek kimlik doğrulama henüz etkin değildir.
+</div>
+</section>
+
+<section class="section">
+<h3><span class="icon">♢</span> Bildirim Tercihleri</h3>
+
+<div class="setting">
+<div>
+<strong>İlan bildirimleri</strong>
+<small>İlan güncellemeleri</small>
+</div>
+<label class="switch">
+<input type="checkbox" aria-label="İlan bildirimleri" checked>
+<span class="track"></span>
+</label>
+</div>
+
+<div class="setting">
+<div>
+<strong>Favori bildirimleri</strong>
+<small>Favori ilan değişiklikleri</small>
+</div>
+<label class="switch">
+<input type="checkbox" aria-label="Favori bildirimleri" checked>
+<span class="track"></span>
+</label>
+</div>
+
+<div class="setting">
+<div>
+<strong>Kampanya bildirimleri</strong>
+<small>Yeni etkinlik ve duyurular</small>
+</div>
+<label class="switch">
+<input type="checkbox" aria-label="Kampanya bildirimleri">
+<span class="track"></span>
+</label>
+</div>
+</section>
+
+<section class="section">
+<h3><span class="icon">◈</span> Gizlilik Ayarları</h3>
+
+<div class="setting">
+<div>
+<strong>Profil görünürlüğü</strong>
+<small>Demo profil görünümü</small>
+</div>
+<label class="switch">
+<input type="checkbox" aria-label="Profil görünürlüğü" checked>
+<span class="track"></span>
+</label>
+</div>
+
+<div class="setting">
+<div>
+<strong>Çevrim içi durumu</strong>
+<small>Aktiflik görünümü</small>
+</div>
+<label class="switch">
+<input type="checkbox" aria-label="Çevrim içi durumu">
+<span class="track"></span>
+</label>
+</div>
+</section>
+
+<section class="section">
+<h3><span class="icon">☾</span> Görünüm</h3>
+
+<div class="setting">
+<div>
+<strong>Neon ışık efektleri</strong>
+<small>Animasyonlu premium görünüm</small>
+</div>
+<label class="switch">
+<input id="effects" type="checkbox" aria-label="Neon ışık efektleri" checked>
+<span class="track"></span>
+</label>
+</div>
+</section>
+
+<button class="save" onclick="saveDemo()">
+✦ Demo Ayarlarını Uygula
+</button>
+
+<p id="message" role="status"></p>
+
+</main>
+
+<footer>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<br>
+GAMEHAVOX © 2026
+<br><br>
+Bağımsız oyun pazaryeri tasarım demosu
+</footer>
+
+<style>
+body.no-effects::after,
+body.no-effects .avatar,
+body.no-effects .save{
+animation:none;
+}
+body.no-effects::after{
+opacity:0;
+}
+</style>
+
+<script>
+function saveDemo(){
+document.querySelector('.profile h3').textContent =
+document.getElementById('nickname').value;
+
+document.getElementById('message').textContent =
+'✓ Demo tercihleriniz bu ekranda uygulandı. Bilgiler kaydedilmedi.';
+}
+
+document.getElementById('effects').addEventListener('change',function(){
+document.body.classList.toggle('no-effects',!this.checked);
+});
+</script>
+
+</body>
+</html>
