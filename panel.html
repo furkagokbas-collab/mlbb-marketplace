@@ -7,7 +7,10 @@
 <title>GAMEHAVOX | Üye Paneli</title>
 
 <style>
-*{box-sizing:border-box}
+
+*{
+box-sizing:border-box;
+}
 
 body{
 margin:0;
@@ -32,6 +35,8 @@ cursor:pointer;
 -webkit-tap-highlight-color:transparent;
 }
 
+/* UST MENU */
+
 header{
 display:flex;
 align-items:center;
@@ -42,14 +47,18 @@ background:#160c23;
 border-bottom:1px solid #8050a5;
 }
 
-.brand{text-align:center}
+.brand{
+text-align:center;
+}
 
 .brand h1{
 margin:0;
 font-size:clamp(18px,5.5vw,29px);
 font-style:italic;
 font-weight:1000;
-background:linear-gradient(115deg,#fff,#9586ab,#f7e7ff,#bd69ff);
+background:linear-gradient(
+115deg,#fff,#9586ab,#f7e7ff,#bd69ff
+);
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
@@ -71,7 +80,7 @@ font-size:25px;
 box-shadow:0 0 12px #a343ff44;
 }
 
-/* KRALIYET PROFIL SIMGESI */
+/* KRALIYET PROFILI */
 
 .royal-profile{
 position:relative;
@@ -99,7 +108,8 @@ border:2px solid transparent;
 inset:-5px;
 border-top-color:#e1a6ff;
 border-bottom-color:#a132ff;
-animation:spin 4s linear infinite,
+animation:
+spin 4s linear infinite,
 neonColor 9s linear infinite;
 }
 
@@ -107,7 +117,8 @@ neonColor 9s linear infinite;
 inset:-9px;
 border-left-color:#b76aff;
 border-right-color:#7431cd;
-animation:spin 7s linear infinite reverse,
+animation:
+spin 7s linear infinite reverse,
 neonColor 9s linear infinite;
 }
 
@@ -134,21 +145,6 @@ animation:crownMove 2.8s ease-in-out infinite;
 animation:gemGlow 2.8s ease-in-out infinite;
 }
 
-@keyframes personFloat{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-3px)}
-}
-
-@keyframes crownMove{
-0%,100%{transform:translateY(0) rotate(-5deg)}
-50%{transform:translateY(-5px) rotate(5deg)}
-}
-
-@keyframes gemGlow{
-0%,100%{opacity:.65}
-50%{opacity:1;filter:brightness(1.5)}
-}
-
 .royal-profile:hover,
 .royal-profile.pressed{
 background:radial-gradient(#9561ad,#3a174d);
@@ -158,6 +154,34 @@ border-color:#ffe3a0;
 
 .royal-profile.pressed svg{
 animation:shake .4s ease-in-out;
+}
+
+@keyframes personFloat{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-3px);
+}
+}
+
+@keyframes crownMove{
+0%,100%{
+transform:translateY(0) rotate(-5deg);
+}
+50%{
+transform:translateY(-5px) rotate(5deg);
+}
+}
+
+@keyframes gemGlow{
+0%,100%{
+opacity:.65;
+}
+50%{
+opacity:1;
+filter:brightness(1.5);
+}
 }
 
 /* ANA PANEL */
@@ -197,6 +221,8 @@ opacity:.035;
 pointer-events:none;
 }
 
+/* ANA LOGO */
+
 .logo-orb{
 position:relative;
 width:165px;
@@ -220,7 +246,8 @@ border:2px solid transparent;
 border-top-color:#e2a7ff;
 border-bottom-color:#9b32ff;
 border-radius:50%;
-animation:spin 5s linear infinite,
+animation:
+spin 5s linear infinite,
 neonColor 9s linear infinite;
 pointer-events:none;
 }
@@ -231,9 +258,12 @@ border-top-color:transparent;
 border-bottom-color:transparent;
 border-left-color:#d39aff;
 border-right-color:#963aff;
-animation:spin 8s linear infinite reverse,
+animation:
+spin 8s linear infinite reverse,
 neonColor 9s linear infinite;
 }
+
+/* HAREKETLI ALTIN KALKAN */
 
 .member-shield{
 position:absolute;
@@ -241,8 +271,71 @@ right:-10px;
 bottom:-8px;
 width:64px;
 height:64px;
-filter:drop-shadow(0 4px 5px #000);
+z-index:5;
+overflow:visible;
+transform-origin:center;
+animation:
+shieldFloat 3s ease-in-out infinite,
+shieldGlow 3s ease-in-out infinite;
 }
+
+.shield-check{
+transform-box:fill-box;
+transform-origin:center;
+animation:checkPulse 3s ease-in-out infinite;
+}
+
+.shield-crystal{
+animation:crystalGlow 4s ease-in-out infinite;
+}
+
+@keyframes shieldFloat{
+0%,100%{
+transform:translateY(0) rotate(-5deg);
+}
+50%{
+transform:translateY(-8px) rotate(5deg);
+}
+}
+
+@keyframes shieldGlow{
+0%,100%{
+filter:
+drop-shadow(0 4px 5px #000)
+drop-shadow(0 0 5px #dba541);
+}
+50%{
+filter:
+drop-shadow(0 4px 5px #000)
+drop-shadow(0 0 15px #ffdc76)
+drop-shadow(0 0 22px #a94dff);
+}
+}
+
+@keyframes checkPulse{
+0%,100%{
+transform:scale(1);
+filter:brightness(1);
+}
+50%{
+transform:scale(1.15);
+filter:brightness(1.5);
+}
+}
+
+@keyframes crystalGlow{
+0%,100%{
+filter:hue-rotate(0deg);
+}
+33%{
+filter:hue-rotate(35deg);
+}
+66%{
+filter:hue-rotate(-55deg);
+}
+}
+
+/* KARSILAMA ALANI */
 
 .welcome{
 font-size:11px;
@@ -286,7 +379,9 @@ animation:neonColor 9s linear infinite;
 .hero-line{
 height:2px;
 margin-top:15px;
-background:linear-gradient(90deg,transparent,#c87aff,transparent);
+background:linear-gradient(
+90deg,transparent,#c87aff,transparent
+);
 box-shadow:0 0 12px #b44cff;
 }
 
@@ -310,8 +405,12 @@ gap:12px;
 position:relative;
 border:1px solid #8153a5;
 border-radius:17px;
-background:radial-gradient(ellipse at top,#38204e,#1b1128 80%);
-transition:background .25s,box-shadow .25s,border-color .25s;
+background:
+radial-gradient(ellipse at top,#38204e,#1b1128 80%);
+transition:
+background .25s,
+box-shadow .25s,
+border-color .25s;
 }
 
 .tile{
@@ -337,7 +436,8 @@ color:#d6c2e5;
 }
 
 .tile.gold{
-background:radial-gradient(ellipse at top,#503b24,#20132b 80%);
+background:
+radial-gradient(ellipse at top,#503b24,#20132b 80%);
 border-color:#b9904c;
 }
 
@@ -351,6 +451,8 @@ height:43px;
 flex-shrink:0;
 filter:drop-shadow(0 4px 3px #0008);
 }
+
+/* HIZLI ISLEMLER */
 
 .quick-title{
 font-size:15px;
@@ -395,7 +497,8 @@ font-size:23px;
 color:#d39aff;
 }
 
-.tile.pressed,.action.pressed{
+.tile.pressed,
+.action.pressed{
 background:linear-gradient(120deg,#7132a6,#321448);
 border-color:#e5b3ff;
 box-shadow:0 0 20px #b94cff99;
@@ -404,17 +507,24 @@ animation:shake .4s ease-in-out;
 
 .tile.pressed .ico,
 .action.pressed .ico{
-filter:brightness(1.3) drop-shadow(0 0 8px #ffd675);
+filter:
+brightness(1.3)
+drop-shadow(0 0 8px #ffd675);
 }
 
 @media(hover:hover){
-.tile:hover,.action:hover{
+
+.tile:hover,
+.action:hover{
 background:linear-gradient(120deg,#663098,#301344);
 border-color:#dba1ff;
 box-shadow:0 0 18px #b94cff88;
 animation:shake .4s ease-in-out;
 }
+
 }
+
+/* DEMO SISTEM DURUMU */
 
 .online-dot{
 width:9px;
@@ -440,6 +550,15 @@ font-size:11px;
 font-weight:bold;
 letter-spacing:1px;
 }
+
+#panelMessage{
+text-align:center;
+font-size:12px;
+color:#d8b7f2;
+line-height:1.6;
+}
+
+/* ALT BOLUM */
 
 footer{
 text-align:center;
@@ -468,23 +587,39 @@ letter-spacing:2px;
 color:#ac94c0;
 }
 
-/* ANIMASYONLAR */
+/* GENEL ANIMASYONLAR */
 
 @keyframes spin{
-to{transform:rotate(360deg)}
+to{
+transform:rotate(360deg);
+}
 }
 
 @keyframes neonColor{
-0%,100%{filter:hue-rotate(0deg)}
-33%{filter:hue-rotate(40deg)}
-66%{filter:hue-rotate(-65deg)}
+0%,100%{
+filter:hue-rotate(0deg);
+}
+33%{
+filter:hue-rotate(40deg);
+}
+66%{
+filter:hue-rotate(-65deg);
+}
 }
 
 @keyframes shake{
-0%,100%{transform:translateX(0)}
-25%{transform:translateX(-3px) rotate(-1deg)}
-50%{transform:translateX(3px) rotate(1deg)}
-75%{transform:translateX(-2px)}
+0%,100%{
+transform:translateX(0);
+}
+25%{
+transform:translateX(-3px) rotate(-1deg);
+}
+50%{
+transform:translateX(3px) rotate(1deg);
+}
+75%{
+transform:translateX(-2px);
+}
 }
 
 @keyframes greenPulse{
@@ -494,16 +629,21 @@ box-shadow:0 0 4px #65ffb1;
 }
 50%{
 opacity:1;
-box-shadow:0 0 10px #65ffb1,0 0 18px #35ff94;
+box-shadow:
+0 0 10px #65ffb1,
+0 0 18px #35ff94;
 }
 }
 
 @media(prefers-reduced-motion:reduce){
+
 *,*::before,*::after{
 animation:none!important;
 transition:none!important;
 }
+
 }
+
 </style>
 </head>
 
@@ -512,7 +652,9 @@ transition:none!important;
 <!-- METALIK SVG SIMGELER -->
 
 <svg width="0" height="0"
-style="position:absolute" aria-hidden="true">
+style="position:absolute"
+aria-hidden="true">
+
 <defs>
 
 <linearGradient id="panelGold" x2="1" y2="1">
@@ -537,145 +679,252 @@ style="position:absolute" aria-hidden="true">
 <stop offset="1" stop-color="#310758"/>
 </linearGradient>
 
+<!-- ILAN SIMGESI -->
+
 <symbol id="files" viewBox="0 0 64 64">
+
 <rect x="19" y="6" width="35" height="49" rx="6"
 transform="rotate(10 36 30)"
 fill="url(#panelGem)" stroke="#dfb1ff"/>
+
 <rect x="7" y="8" width="39" height="49" rx="6"
 fill="url(#panelSilver)"/>
+
 <rect x="12" y="14" width="29" height="21" rx="3"
 fill="#29113f"/>
+
 <path d="M26 16L36 25L26 34L16 25Z"
 fill="url(#panelGem)"/>
+
 <path d="M14 42H36M14 49H31"
 stroke="#68517e" stroke-width="3"/>
+
 </symbol>
 
+<!-- FAVORI SIMGESI -->
+
 <symbol id="heart" viewBox="0 0 64 64">
+
 <path d="M32 57L7 32C-6 12 17 0 32 18C47 0 70 12 57 32Z"
 fill="url(#panelGem)"
 stroke="url(#panelSilver)" stroke-width="4"/>
+
 <path d="M32 18L10 29L32 53Z"
 fill="#dda1ff" opacity=".7"/>
+
 <path d="M32 18L54 29L32 53Z"
 fill="#6923b4"/>
+
 </symbol>
+
+<!-- PAZARYERI SIMGESI -->
 
 <symbol id="bag" viewBox="0 0 64 64">
+
 <path d="M21 23V15A11 11 0 0 1 43 15V23"
-fill="none" stroke="url(#panelGold)" stroke-width="6"/>
+fill="none"
+stroke="url(#panelGold)"
+stroke-width="6"/>
+
 <path d="M13 22H51L58 58H6Z"
 fill="url(#panelGold)" stroke="#ffe8a0"/>
-<path d="M13 22L20 58H6Z" fill="#91621e"/>
+
+<path d="M13 22L20 58H6Z"
+fill="#91621e"/>
+
 <circle cx="32" cy="39" r="12"
 fill="url(#panelGem)" stroke="#ffe8a0"/>
+
 <path d="M25 39L30 44L41 33"
-fill="none" stroke="#ffe7a0" stroke-width="4"/>
+fill="none"
+stroke="#ffe7a0"
+stroke-width="4"/>
+
 </symbol>
 
+<!-- CUZDAN SIMGESI -->
+
 <symbol id="wallet" viewBox="0 0 64 64">
+
 <rect x="8" y="7" width="45" height="38" rx="7"
 transform="rotate(-10 30 28)"
 fill="url(#panelGold)"/>
+
 <rect x="4" y="17" width="53" height="40" rx="9"
 fill="url(#panelGold)" stroke="#ffe9a4"/>
+
 <rect x="8" y="21" width="45" height="32" rx="6"
-fill="none" stroke="#fff0b6" stroke-dasharray="2 3"/>
+fill="none"
+stroke="#fff0b6"
+stroke-dasharray="2 3"/>
+
 <rect x="36" y="29" width="25" height="18" rx="5"
 fill="url(#panelGem)" stroke="#e9c6ff"/>
-<circle cx="44" cy="38" r="4" fill="#ffe5a0"/>
+
+<circle cx="44" cy="38" r="4"
+fill="#ffe5a0"/>
+
 </symbol>
+
+<!-- GUVENLIK SIMGESI -->
 
 <symbol id="shield" viewBox="0 0 64 64">
+
 <path d="M32 3L59 13L54 40Q49 54 32 62Q15 54 10 40L5 13Z"
-fill="url(#panelGold)" stroke="#fff0b4"/>
+fill="url(#panelGold)"
+stroke="#fff0b4"/>
+
 <path d="M32 10L51 18L47 39Q43 49 32 54Q21 49 17 39L13 18Z"
 fill="url(#panelGem)"/>
+
 <path d="M20 30L29 39L45 20"
-stroke="#ffe7a1" stroke-width="6"
-fill="none" stroke-linecap="round"/>
+stroke="#ffe7a1"
+stroke-width="6"
+fill="none"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
 </symbol>
+
+<!-- SIPARIS SIMGESI -->
 
 <symbol id="package" viewBox="0 0 64 64">
+
 <path d="M3 17L32 3L61 17L32 33Z"
-fill="url(#panelGold)" stroke="#ffe6a0"/>
+fill="url(#panelGold)"
+stroke="#ffe6a0"/>
+
 <path d="M3 17L32 33V61L3 44Z"
-fill="#b88228" stroke="#ffe6a0"/>
+fill="#b88228"
+stroke="#ffe6a0"/>
+
 <path d="M32 33L61 17V44L32 61Z"
-fill="url(#panelGold)" stroke="#ffe6a0"/>
+fill="url(#panelGold)"
+stroke="#ffe6a0"/>
+
 <path d="M14 11L44 27V44L51 40V23L22 7Z"
 fill="url(#panelGem)"/>
+
 </symbol>
+
+<!-- MESAJ SIMGESI -->
 
 <symbol id="message" viewBox="0 0 64 64">
+
 <rect x="4" y="12" width="56" height="42" rx="7"
-fill="url(#panelGold)" stroke="#fff0bd"/>
+fill="url(#panelGold)"
+stroke="#fff0bd"/>
+
 <path d="M5 49L25 30H39L59 49"
-fill="url(#panelGold)" stroke="#95631f"/>
+fill="url(#panelGold)"
+stroke="#95631f"/>
+
 <path d="M5 15L28 37Q32 41 36 37L59 15Z"
-fill="url(#panelGold)" stroke="#fff2c1"/>
+fill="url(#panelGold)"
+stroke="#fff2c1"/>
+
 </symbol>
+
+<!-- BILDIRIM SIMGESI -->
 
 <symbol id="bell" viewBox="0 0 64 64">
+
 <path d="M12 44L18 35V22C18 4 46 4 46 22V35L52 44Z"
-fill="url(#panelGold)" stroke="#fff0ad"/>
+fill="url(#panelGold)"
+stroke="#fff0ad"/>
+
 <ellipse cx="32" cy="44" rx="21" ry="5"
 fill="url(#panelGold)"/>
-<circle cx="32" cy="51" r="6" fill="url(#panelGold)"/>
-<circle cx="32" cy="8" r="4" fill="url(#panelGold)"/>
+
+<circle cx="32" cy="51" r="6"
+fill="url(#panelGold)"/>
+
+<circle cx="32" cy="8" r="4"
+fill="url(#panelGold)"/>
+
 </symbol>
 
+<!-- CANLI DESTEK SIMGESI -->
+
 <symbol id="headset" viewBox="0 0 64 64">
+
 <path d="M10 34V25A22 22 0 0 1 54 25V34"
-stroke="url(#panelGold)" stroke-width="8" fill="none"/>
+stroke="url(#panelGold)"
+stroke-width="8"
+fill="none"/>
+
 <rect x="5" y="28" width="15" height="25" rx="6"
 fill="url(#panelGold)"/>
+
 <rect x="44" y="28" width="15" height="25" rx="6"
 fill="url(#panelGold)"/>
+
 <rect x="15" y="32" width="8" height="17" rx="4"
 fill="url(#panelGem)"/>
+
 <rect x="41" y="32" width="8" height="17" rx="4"
 fill="url(#panelGem)"/>
+
 <path d="M53 50Q53 61 34 59"
-stroke="url(#panelGold)" stroke-width="4" fill="none"/>
+stroke="url(#panelGold)"
+stroke-width="4"
+fill="none"/>
+
 <rect x="26" y="55" width="14" height="8" rx="4"
-fill="url(#panelGem)" stroke="#ffe7a1"/>
+fill="url(#panelGem)"
+stroke="#ffe7a1"/>
+
 </symbol>
 
 </defs>
 </svg>
 
+<!-- UST MENU -->
+
 <header>
 
-<button class="menu-btn"
+<button
+class="menu-btn"
 type="button"
 data-gh-menu
-aria-label="Menüyü aç">☰</button>
+aria-label="Menüyü aç">
+☰
+</button>
 
 <div class="brand">
+
 <h1>GAMEHAVOX</h1>
+
 <small>MLBB HESAP PAZARYERİ</small>
+
 </div>
 
 <!-- HAREKETLI KRALIYET PROFILI -->
 
-<a class="royal-profile animated-link"
+<a
+class="royal-profile animated-link"
 href="profil.html"
 aria-label="Profilim">
 
-<svg viewBox="0 0 110 120" aria-hidden="true">
+<svg viewBox="0 0 110 120"
+aria-hidden="true">
 
 <g class="profile-person">
 
-<circle cx="55" cy="49" r="17"
+<circle
+cx="55"
+cy="49"
+r="17"
 fill="url(#panelSilver)"
 stroke="#ffffff"/>
 
-<path d="M24 91Q26 68 55 68Q84 68 86 91Q55 107 24 91Z"
+<path
+d="M24 91Q26 68 55 68Q84 68 86 91Q55 107 24 91Z"
 fill="url(#panelSilver)"
 stroke="#ead9ff"/>
 
-<path class="profile-gem"
+<path
+class="profile-gem"
 d="M55 73L64 82L55 93L46 82Z"
 fill="url(#panelGem)"
 stroke="#e9b5ff"/>
@@ -684,64 +933,119 @@ stroke="#e9b5ff"/>
 
 <g class="profile-crown">
 
-<path d="M36 31L31 13L46 22L55 7L64 22L79 13L74 31Z"
+<path
+d="M36 31L31 13L46 22L55 7L64 22L79 13L74 31Z"
 fill="url(#panelGold)"
 stroke="#fff0b0"/>
 
-<path d="M36 31H74V36H36Z"
+<path
+d="M36 31H74V36H36Z"
 fill="url(#panelGold)"/>
 
-<circle cx="31" cy="13" r="3" fill="#ffeab0"/>
-<circle cx="55" cy="7" r="3" fill="#fff4c0"/>
-<circle cx="79" cy="13" r="3" fill="#ffeab0"/>
+<circle cx="31" cy="13" r="3"
+fill="#ffeab0"/>
 
-<path d="M55 21L60 26L55 31L50 26Z"
+<circle cx="55" cy="7" r="3"
+fill="#fff4c0"/>
+
+<circle cx="79" cy="13" r="3"
+fill="#ffeab0"/>
+
+<path
+d="M55 21L60 26L55 31L50 26Z"
 fill="url(#panelGem)"/>
 
 </g>
 
 </svg>
+
 </a>
 
 </header>
 
+<!-- ANA PANEL -->
+
 <main>
 
 <div class="eyebrow">
+
 BAĞIMSIZ PLATFORM • DEMO ÜYE PANELİ
+
 </div>
 
 <section class="hero">
 
-<img class="watermark"
+<img
+class="watermark"
 src="gamehavox_yeni_kare_logo-1.png"
 alt="">
 
 <div class="logo-orb">
 
 <div class="energy"></div>
+
 <div class="energy second"></div>
 
-<img src="gamehavox_yeni_kare_logo-1.png"
+<img
+src="gamehavox_yeni_kare_logo-1.png"
 alt="GAMEHAVOX">
 
-<svg class="member-shield"
-viewBox="0 0 64 64" aria-hidden="true">
-<use href="#shield"/>
+<!-- YENI HAREKETLI DEMO UYELIK KALKANI -->
+
+<svg
+class="member-shield"
+viewBox="0 0 64 64"
+role="img"
+aria-label="Dekoratif demo üyelik sembolü">
+
+<!-- ALTIN CERCEVE -->
+
+<path
+d="M32 3L59 13L54 40Q49 54 32 62Q15 54 10 40L5 13Z"
+fill="url(#panelGold)"
+stroke="#fff0b4"
+stroke-width="1.5"/>
+
+<!-- RENK DEGISTIREN MOR KRISTAL -->
+
+<path
+class="shield-crystal"
+d="M32 10L51 18L47 39Q43 49 32 54Q21 49 17 39L13 18Z"
+fill="url(#panelGem)"/>
+
+<!-- BAGIMSIZ HAREKET EDEN ALTIN TIK -->
+
+<path
+class="shield-check"
+d="M20 30L29 39L45 20"
+stroke="#ffe7a1"
+stroke-width="6"
+fill="none"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
 </svg>
 
 </div>
 
-<div class="welcome">HOŞ GELDİN</div>
+<div class="welcome">
+
+HOŞ GELDİN
+
+</div>
 
 <h2>DEMO ÜYE</h2>
 
 <div class="member-badge">
+
 ♛ STANDART ÜYE
+
 </div>
 
 <div class="slogan" id="slogan">
+
 GAMEHAVOX DÜNYASINA HOŞ GELDİNİZ.
+
 </div>
 
 <div class="hero-line"></div>
@@ -749,85 +1053,175 @@ GAMEHAVOX DÜNYASINA HOŞ GELDİNİZ.
 </section>
 
 <div class="section-label">
+
 GAMEHAVOX • PREMIUM MEMBER PANEL
+
 </div>
+
+<!-- ISTATISTIK KARTLARI -->
 
 <div class="stats">
 
-<a class="tile animated-link" href="ilanlarim.html">
-<svg class="ico"><use href="#files"/></svg>
+<a
+class="tile animated-link"
+href="ilanlarim.html">
+
+<svg class="ico" aria-hidden="true">
+<use href="#files"/>
+</svg>
+
 <strong>0</strong>
+
 <span>İlanlarım</span>
+
 </a>
 
-<a class="tile animated-link" href="favorilerim.html">
-<svg class="ico"><use href="#heart"/></svg>
+<a
+class="tile animated-link"
+href="favorilerim.html">
+
+<svg class="ico" aria-hidden="true">
+<use href="#heart"/>
+</svg>
+
 <strong>0</strong>
+
 <span>Favorilerim</span>
+
 </a>
 
-<a class="tile gold animated-link" href="satislar.html">
-<svg class="ico"><use href="#bag"/></svg>
+<a
+class="tile gold animated-link"
+href="satislar.html">
+
+<svg class="ico" aria-hidden="true">
+<use href="#bag"/>
+</svg>
+
 <strong>0</strong>
+
 <span>Satışlarım</span>
+
 </a>
 
-<a class="tile gold animated-link" href="cuzdan.html">
-<svg class="ico"><use href="#wallet"/></svg>
+<a
+class="tile gold animated-link"
+href="cuzdan.html">
+
+<svg class="ico" aria-hidden="true">
+<use href="#wallet"/>
+</svg>
+
 <strong>₺0</strong>
+
 <span>Demo Cüzdanım</span>
+
 </a>
 
 </div>
 
-<h3 class="quick-title">HIZLI İŞLEMLER</h3>
+<!-- HIZLI ISLEMLER -->
+
+<h3 class="quick-title">
+
+HIZLI İŞLEMLER
+
+</h3>
 
 <div id="quickActions"></div>
 
+<p id="panelMessage" role="status"></p>
+
 <div class="demo-status">
+
 <span class="online-dot"></span>
+
 DEMO SİSTEM AKTİF
+
 </div>
 
 </main>
 
+<!-- ALT BOLUM -->
+
 <footer>
 
-<img src="gamehavox_yeni_kare_logo-1.png"
+<img
+src="gamehavox_yeni_kare_logo-1.png"
 alt="GAMEHAVOX">
 
 <h2>GAMEHAVOX</h2>
 
-<small>BAĞIMSIZ PLATFORM • DEMO</small>
+<small>
+
+BAĞIMSIZ PLATFORM • DEMO
+
+</small>
 
 </footer>
 
 <script>
 
+/* HIZLI ISLEM BAGLANTILARI */
+
 const actions = [
-["files","Yeni İlan Oluştur",
-"Örnek ilan hazırla","ilan-olustur.html"],
 
-["bag","İlan Pazaryeri",
-"Demo ilanları keşfet","pazaryeri.html"],
+[
+"files",
+"Yeni İlan Oluştur",
+"Örnek ilan hazırla",
+"ilan-olustur.html"
+],
 
-["package","Siparişlerim",
-"Örnek sipariş geçmişi","siparisler.html"],
+[
+"bag",
+"İlan Pazaryeri",
+"Demo ilanları keşfet",
+"pazaryeri.html"
+],
 
-["message","Mesajlarım",
-"Demo mesaj merkezi","mesajlar.html"],
+[
+"package",
+"Siparişlerim",
+"Örnek sipariş geçmişi",
+"siparisler.html"
+],
 
-["bell","Bildirimlerim",
-"Örnek bildirimleri görüntüle","bildirimler.html"],
+[
+"message",
+"Mesajlarım",
+"Demo mesaj merkezi",
+"#messages"
+],
 
-["shield","Güvenlik Merkezi",
-"Güvenlik önerilerini incele","guvenlik.html"],
+[
+"bell",
+"Bildirimlerim",
+"Örnek bildirimleri görüntüle",
+"bildirimler.html"
+],
 
-["headset","Canlı Destek",
-"Demo destek merkezi","canli-destek.html"],
+[
+"shield",
+"Güvenlik Merkezi",
+"Güvenlik önerilerini incele",
+"guvenlik.html"
+],
 
-["wallet","Cüzdanım",
-"Örnek bakiye bilgileri","cuzdan.html"]
+[
+"headset",
+"Canlı Destek",
+"Demo destek merkezi",
+"canli-destek.html"
+],
+
+[
+"wallet",
+"Cüzdanım",
+"Örnek bakiye bilgileri",
+"cuzdan.html"
+]
+
 ];
 
 document.getElementById("quickActions").innerHTML =
@@ -836,14 +1230,19 @@ actions.map(([icon,title,desc,url])=>`
 <a class="action animated-link" href="${url}">
 
 <span class="icon-box">
+
 <svg class="ico" aria-hidden="true">
 <use href="#${icon}"/>
 </svg>
+
 </span>
 
 <div>
+
 <b>${title}</b>
+
 <small>${desc}</small>
+
 </div>
 
 ${icon==="headset"
@@ -856,45 +1255,81 @@ ${icon==="headset"
 
 `).join("");
 
+/* DOKUNMA ANIMASYONLARI */
+
 const reducedMotion = window.matchMedia(
 "(prefers-reduced-motion: reduce)"
 ).matches;
 
-let navigating = false;
+let navigating=false;
 
 document.querySelectorAll(".animated-link")
 .forEach(link=>{
 
 link.addEventListener("click",e=>{
 
-if(e.ctrlKey || e.metaKey ||
-e.shiftKey || e.altKey)return;
+if(
+e.ctrlKey ||
+e.metaKey ||
+e.shiftKey ||
+e.altKey
+)return;
 
 e.preventDefault();
 
 if(navigating)return;
 
-navigating=true;
-
 link.classList.add("pressed");
 
+if(link.getAttribute("href")==="#messages"){
+
+document.getElementById("panelMessage")
+.textContent=
+"Demo mesaj merkezi henüz hazır değil.";
+
 setTimeout(()=>{
+link.classList.remove("pressed");
+},400);
+
+return;
+
+}
+
+navigating=true;
+
+setTimeout(()=>{
+
 location.href=link.href;
+
 },reducedMotion?0:400);
 
 });
 
 });
 
-/* IMLECSIZ HAREKETLI YAZI */
+window.addEventListener("pageshow",()=>{
+
+navigating=false;
+
+document.querySelectorAll(".pressed")
+.forEach(el=>el.classList.remove("pressed"));
+
+});
+
+/* HAREKETLI KARSILAMA MESAJLARI */
 
 const phrases = [
+
 "GAMEHAVOX DÜNYASINA HOŞ GELDİNİZ.",
+
 "OYUN TARZINIZI BİR ÜST SEVİYEYE TAŞIYIN.",
+
 "PROFİLİNİZİ KENDİ TARZINIZLA YANSITIN."
+
 ];
 
 let phraseIndex=0;
+
 let letterIndex=0;
 
 const slogan=document.getElementById("slogan");
@@ -909,6 +1344,7 @@ letterIndex++;
 if(letterIndex>phrases[phraseIndex].length){
 
 phraseIndex=(phraseIndex+1)%phrases.length;
+
 letterIndex=0;
 
 setTimeout(typeText,2600);
@@ -921,7 +1357,11 @@ setTimeout(typeText,55);
 
 }
 
-if(!reducedMotion)typeText();
+if(!reducedMotion){
+
+typeText();
+
+}
 
 </script>
 
