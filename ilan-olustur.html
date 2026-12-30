@@ -254,23 +254,75 @@ Bu ilan yayınlanmamıştır. Bilgiler sunucuya gönderilmez veya kaydedilmez.
 </footer>
 
 <script>
-document.getElementById("listing").addEventListener("submit",function(e){
-e.preventDefault();
 
-const val = id => document.getElementById(id).value;
+const listingKey = "gamehavox_demo_listings";
 
-document.getElementById("preview").textContent =
-val("title") + "\n\n" +
-"Kahraman: " + val("heroes") + "\n" +
-"Kostüm: " + val("skins") + "\n" +
-"Rank: " + val("rank") + "\n" +
-"Sunucu: " + val("region") + "\n" +
-"Fiyat: " + val("price") + " TL\n\n" +
-val("description");
+document.getElementById("listing").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-document.getElementById("result").hidden=false;
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
+  const val = id => document.getElementById(id).value.trim();
+
+  const item = {
+    id: "GH-LIST-" + Date.now(),
+    name: val("title"),
+    heroes: Number(val("heroes")),
+    skins: Number(val("skins")),
+    rank: val("rank"),
+    region: val("region"),
+    price: Number(val("price")),
+    description: val("description"),
+    status: "active",
+    demo: true
+  };
+
+  if (!item.name || !Number.isFinite(item.price) || item.price <= 0) {
+    alert("İlan bilgilerini kontrol et.");
+    return;
+  }
+
+  if (!confirm("Demo ilan kaydedilsin mi?")) return;
+
+  try {
+    let listings = JSON.parse(
+      localStorage.getItem(listingKey) || "[]"
+    );
+
+    if (!Array.isArray(listings)) listings = [];
+
+    listings.unshift(item);
+
+    localStorage.setItem(
+      listingKey,
+      JSON.stringify(listings)
+    );
+  } catch {
+    alert("Demo ilan kaydedilemedi.");
+    return;
+  }
+
+  document.getElementById("preview").textContent =
+    "DEMO İLAN KAYDEDİLDİ\n\n" +
+    item.name + "\n\n" +
+    "İlan No: " + item.id + "\n" +
+    "Kahraman: " + item.heroes + "\n" +
+    "Kostüm: " + item.skins + "\n" +
+    "Rank: " + item.rank + "\n" +
+    "Sunucu: " + item.region + "\n" +
+    "Fiyat: " + item.price + " TL\n\n" +
+    item.description;
+
+  document.querySelector("#result .notice").textContent =
+    "Demo ilan bu tarayıcıya kaydedildi. Gerçek satışa açılmadı.";
+
+  document.getElementById("result").hidden = false;
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  alert("Demo ilan başarıyla kaydedildi!");
 });
+
 </script>
 
 </body>
