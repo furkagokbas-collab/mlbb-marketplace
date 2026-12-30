@@ -1353,7 +1353,30 @@ archived:false
 let notices=JSON.parse(
 JSON.stringify(initialNotices)
 );
+const noticeStorageKey = "gamehavox_demo_notifications";
 
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(noticeStorageKey)
+  );
+
+  if (Array.isArray(saved)) {
+    notices = saved;
+  }
+} catch {
+  // Varsayılan demo bildirimleri kullan.
+}
+
+function saveNotices() {
+  try {
+    localStorage.setItem(
+      noticeStorageKey,
+      JSON.stringify(notices)
+    );
+  } catch {
+    console.warn("Demo bildirimler kaydedilemedi.");
+  }
+}
 let currentFilter="Tümü";
 let sound=true;
 let quiet=false;
@@ -1551,7 +1574,7 @@ behavior:matchMedia(
 /* BILDIRIM LISTESI */
 
 function render(){
-
+saveNotices();
 updateCounters();
 
 const search=$("search").value
