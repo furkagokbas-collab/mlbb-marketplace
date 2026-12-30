@@ -1363,6 +1363,56 @@ typeText();
 
 }
 
+function updatePanelStats() {
+  function readDemo(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  const listings = readDemo("gamehavox_demo_listings", []);
+  const favorites = readDemo("gamehavox_demo_favorites", []);
+  const wallet = readDemo("gamehavox_demo_wallet", {});
+
+  function setStat(page, value) {
+    const el = document.querySelector(
+      '.stats a[href="' + page + '"] strong'
+    );
+
+    if (el) el.textContent = value;
+  }
+
+  setStat("ilanlarim.html",
+    Array.isArray(listings)
+      ? listings.filter(i => i && i.demo === true).length
+      : 0
+  );
+
+  setStat("favorilerim.html",
+    Array.isArray(favorites)
+      ? new Set(favorites).size
+      : 0
+  );
+
+  const balance = Number(wallet?.balance);
+
+  setStat("cuzdan.html",
+    new Intl.NumberFormat("tr-TR", {
+      style: "currency",
+      currency: "TRY"
+    }).format(
+      Number.isFinite(balance) ? Math.max(0, balance) : 0
+    )
+  );
+}
+
+window.addEventListener("pageshow", updatePanelStats);
+window.addEventListener("storage", updatePanelStats);
+
+updatePanelStats();
+
 </script>
 
 <!-- ORTAK MENU VE DEMO CANLI DESTEK -->
