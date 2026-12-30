@@ -1375,6 +1375,39 @@ time:"21:15"
 
 ];
 
+const messageStorageKey = "gamehavox_demo_messages";
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(messageStorageKey)
+  );
+
+  if (Array.isArray(saved)) {
+    users.forEach(user => {
+      const record = saved.find(r => r && r.id === user.id);
+
+      if (record && Array.isArray(record.history)) {
+        user.history = record.history;
+        user.unread = Number(record.unread) || 0;
+      }
+    });
+  }
+} catch {
+  // Varsayılan demo mesajları kullan.
+}
+
+function saveMessages() {
+  try {
+    localStorage.setItem(
+      messageStorageKey,
+      JSON.stringify(users)
+    );
+  } catch {
+    console.warn("Demo mesajlar kaydedilemedi.");
+  }
+}
+
+
 let currentFilter="all";
 
 let selected=null;
@@ -1941,7 +1974,7 @@ $("toast").hidden=true;
 /* OTOMATIK GUNCELLEME */
 
 function refresh(){
-
+saveMessages();
 updateCounters();
 
 renderList();
