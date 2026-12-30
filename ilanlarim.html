@@ -293,32 +293,163 @@ yayınlanmaz ve sunucuya kaydedilmez.
 </footer>
 
 <script>
-const listing=document.getElementById("listing");
-const search=document.getElementById("search");
-const filter=document.getElementById("filter");
-let removed=false;
 
-function update(){
-const match=listing.textContent
-.toLocaleLowerCase("tr")
-.includes(search.value.toLocaleLowerCase("tr"));
+const listingKey = "gamehavox_demo_listings";
+const $ = id => document.getElementById(id);
+const container = $("listing");
+const search = $("search");
+const filter = $("filter");
 
-listing.style.display=
-!removed && match && filter.value!=="active"
-?"block":"none";
+container.classList.remove("listing");
+
+function readListings() {
+  try {
+    const data = JSON.parse(localStorage.getItem(listingKey) || "[]");
+    return Array.isArray(data)
+      ? data.filter(item => item && item.demo === true)
+      : [];
+  } catch {
+    return [];
+  }
 }
 
-search.addEventListener("input",update);
-filter.addEventListener("change",update);
-
-document.getElementById("remove").onclick=()=>{
-if(confirm("Örnek ilan silinsin mi?")){
-removed=true;
-document.getElementById("total").textContent="0";
-document.getElementById("draft").textContent="0";
-update();
+function saveListings(items) {
+  try {
+    localStorage.setItem(listingKey, JSON.stringify(items));
+    render();
+  } catch {
+    alert("Demo kayıt güncellenemedi.");
+  }
 }
-};
+
+function render() {
+  const items = readListings();
+
+  $("total").textContent = items.length;
+  $("draft").textContent =
+    items.filter(i => i.status !== "active").length;
+
+  const counters = document.querySelectorAll(".stat strong");
+  if (counters[1]) {
+    counters[1].textContent =
+      items.filter(i => i.status === "active").length;
+  }
+
+  const query = search.value.toLocaleLowerCase("tr");
+  container.replaceChildren();
+
+  const visible = items.filter(item => {
+    const status = item.status === "active" ? "active" : "draft";
+
+    return String(item.name).toLocaleLowerCase("tr").includes(query)
+      && (filter.value === "all" || filter.value === status);
+  });
+
+  if (!visible.length) {
+    container.textContent = "Gösterilecek demo ilan bulunamadı.";
+    return;
+  }
+
+  visible.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "listing";
+    card.style.marginBottom = "14px";
+
+    const details = document.createElement("div");
+    details.className = "details";
+
+    const img = document.createElement("img");
+    img.src = "gamehavox_yeni_kare_logo-1.png";
+    img.alt = "GAMEHAVOX";
+
+    const info = document.createElement("div");
+
+    function add(tag, cls, value) {
+      const el = document.createElement(tag);
+      el.className = cls;
+      el.textContent = value;
+      info.appendChild(el);
+    }
+
+    add("span", "tag", item.status === "active"
+      ? "DEMO YAYINDA" : "DEMO TASLAK");
+
+    add("h3", "", item.name);
+    add("span", "tag", item.heroes + " Kahraman");
+    add("span", "tag", item.skins + " Kostüm");
+    add("span", "tag", item.rank);
+    add("div", "price",
+      Number(item.price).toLocaleString("tr-TR") + " TL");
+
+    details.append(img, info);
+    card.appendChild(details);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    actions.style.flexWrap = "wrap";
+
+    function button(label, action, cls = "") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = label;
+      btn.className = cls;
+      btn.onclick = action;
+      actions.appendChild(btn);
+    }
+
+    button("Görüntüle", () => {
+      alert("DEMO İLAN\n\n" + item.name +
+        "\n" + item.id +
+        "\n" + item.description);
+    });
+
+    button("Düzenle", () => {
+      const name = prompt("Yeni ilan başlığı:", item.name);
+      if (name === null || !name.trim()) return;
+
+      const value = prompt("Yeni demo fiyatı:", item.price);
+      if (value === null) return;
+
+      const price = Number(value);
+
+      if (!Number.isFinite(price) || price <= 0) {
+        alert("Geçerli bir fiyat gir.");
+        return;
+      }
+
+      saveListings(readListings().map(i =>
+        i.id === item.id
+          ? {...i, name: name.trim().slice(0, 100), price}
+          : i
+      ));
+    });
+
+    button(item.status === "active"
+      ? "Yayından Kaldır" : "Yayına Al", () => {
+      saveListings(readListings().map(i =>
+        i.id === item.id
+          ? {...i, status: i.status === "active" ? "draft" : "active"}
+          : i
+      ));
+    });
+
+    button("Sil", () => {
+      if (!confirm("Demo ilan silinsin mi?")) return;
+      saveListings(readListings().filter(i => i.id !== item.id));
+    }, "delete");
+
+    card.appendChild(actions);
+    container.appendChild(card);
+  });
+}
+
+search.addEventListener("input", render);
+filter.addEventListener("change", render);
+window.addEventListener("pageshow", render);
+window.addEventListener("storage", render);
+
+render();
+
 </script>
 
 </body>
