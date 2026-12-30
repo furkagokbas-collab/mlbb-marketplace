@@ -370,17 +370,17 @@ footer h2{font-style:italic}
 <div class="stats">
 <div class="stat">
 <svg><use href="#package"/></svg>
-<strong>3</strong>
+<strong id="totalOrders">0</strong>
 <small>Toplam</small>
 </div>
 <div class="stat pending">
 <svg><use href="#clock"/></svg>
-<strong class="gold">1</strong>
+<strong class="gold" id="pendingOrders">0</strong>
 <small>Bekleyen</small>
 </div>
 <div class="stat">
 <svg><use href="#shield"/></svg>
-<strong class="green">2</strong>
+<strong class="green" id="completedOrders">0</strong>
 <small>Tamamlanan</small>
 </div>
 </div>
@@ -458,30 +458,36 @@ function renderBalance(){
 $("balance").textContent = money(readBalance());
 }
 
-const orders = [
-{
-id:"GH-DEMO-2001",
-name:"MLBB Premium Mistik",
-price:2500,
-status:"pending"
-},
-{
-id:"GH-DEMO-2002",
-name:"MLBB Legend Koleksiyon",
-price:1750,
-status:"done"
-},
-{
-id:"GH-DEMO-2003",
-name:"MLBB Epic Koleksiyon",
-price:950,
-status:"done"
-}
-];
+ const orders = (() => {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("gamehavox_demo_orders") || "[]"
+    );
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(item =>
+      item && item.demo === true &&
+      /^GH-DEMO-\d+$/.test(item.id) &&
+      typeof item.title === "string" &&
+      Number.isFinite(item.amount)
+    ).map(item => ({
+      id: item.id,
+      name: item.title.replace(/[<>&"']/g, ""),
+      price: item.amount,
+      status: item.status === "done" ? "done" : "pending"
+    }));
+  } catch {
+    return [];
+  }
+})();
 
 let filter = "all";
 
 function renderOrders(){
+ $("totalOrders").textContent = orders.length;
+$("pendingOrders").textContent = orders.filter(o => o.status === "pending").length;
+$("completedOrders").textContent = orders.filter(o => o.status === "done").length;
 const query = $("search").value.toLocaleLowerCase("tr-TR");
 
 const list = orders.filter(order =>
