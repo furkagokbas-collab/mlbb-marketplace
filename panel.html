@@ -1395,6 +1395,16 @@ function updatePanelStats() {
       ? new Set(favorites).size
       : 0
   );
+setStat("satislar.html",
+  Array.isArray(wallet?.records)
+    ? new Set(wallet.records
+        .filter(r => r &&
+          r.type === "in" &&
+          r.status === "completed" &&
+          r.saleId === "DEMO-SATIS-001")
+        .map(r => r.saleId)).size
+    : 0
+);
 
   const balance = Number(wallet?.balance);
 
