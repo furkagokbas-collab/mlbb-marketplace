@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMEHAVOX | Para Çek</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--gold:#ffda89;
+--purple:#c88aff;
+--green:#79ffad;
+}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:#f5e7ff;
+background:radial-gradient(ellipse at top,#51266d,#1b1029 48%,#100919);
+min-height:100vh;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px;
+background:#160c23;
+border-bottom:1px solid #8954b3;
+}
+.brand{
+font-size:26px;
+font-weight:900;
+font-style:italic;
+background:linear-gradient(110deg,#fff,#ad87dc,#fff);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+.sub{
+font-size:10px;
+letter-spacing:2px;
+text-align:center;
+color:#c6a7df;
+margin:8px 0;
+}
+.nav{
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+border:1px solid #9964c4;
+border-radius:12px;
+background:#352047;
+font-size:25px;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:16px 16px 110px;
+}
+.demo{
+text-align:center;
+letter-spacing:2px;
+font-size:11px;
+color:#c6a7df;
+margin:10px 0 20px;
+}
+.hero{
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:22px 15px;
+border:1px solid #a16aca;
+border-radius:25px;
+background:linear-gradient(145deg,#49265f,#20142e);
+}
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:url('gamehavox_yeni_kare_logo-1.png') center/cover no-repeat;
+opacity:.045;
+pointer-events:none;
+}
+.hero>*{position:relative}
+.art{
+width:100%;
+max-width:330px;
+margin:auto;
+}
+.ring{
+transform-origin:150px 105px;
+animation:spin 5s linear infinite;
+}
+.ring2{
+animation-direction:reverse;
+animation-duration:8s;
+}
+.wallet{
+animation:float 3s ease-in-out infinite;
+}
+.coin{
+transform-box:fill-box;
+transform-origin:center;
+animation:fall 3.6s ease-in-out infinite;
+}
+.coin2{animation-delay:.7s;--x:85px}
+.coin3{animation-delay:1.4s;--x:-85px}
+.coin4{animation-delay:2s;--x:110px}
+.gem{animation:shine 2s infinite}
+@keyframes spin{
+to{transform:rotate(360deg);filter:hue-rotate(75deg)}
+}
+@keyframes float{
+50%{transform:translateY(-6px)}
+}
+@keyframes fall{
+0%,15%{transform:rotate(-12deg);opacity:1}
+65%{transform:translate(var(--x,-65px),145px) rotate(240deg);opacity:1}
+80%{transform:translate(var(--x,-65px),130px) rotate(270deg)}
+100%{transform:translate(var(--x,-65px),145px) rotate(300deg);opacity:0}
+}
+@keyframes shine{
+50%{filter:brightness(1.6) drop-shadow(0 0 8px #c88aff)}
+}
+@keyframes pulse{
+50%{opacity:.5;box-shadow:0 0 15px #79ffad}
+}
+@keyframes shake{
+25%{transform:rotate(-9deg)}
+75%{transform:rotate(9deg)}
+}
+h1{
+font-size:29px;
+font-style:italic;
+font-weight:900;
+}
+.balance{
+font-size:38px;
+font-weight:900;
+color:var(--gold);
+text-shadow:0 0 20px #ffbd5655;
+margin:15px 0;
+}
+.online{color:var(--green);font-size:13px}
+.dot{
+display:inline-block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--green);
+animation:pulse 1.5s infinite;
+}
+.line{
+height:2px;
+margin:24px 0;
+background:linear-gradient(90deg,transparent,#d08cff,transparent);
+}
+#slogan{
+font-size:12px;
+font-style:italic;
+font-weight:bold;
+color:#d9b2ff;
+min-height:30px;
+}
+.section{
+font-size:13px;
+font-weight:900;
+font-style:italic;
+letter-spacing:1.5px;
+color:#dfc0ef;
+margin:28px 0 14px;
+}
+.amounts{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+.amount,.card{
+background:linear-gradient(145deg,#39234f,#21152f);
+border:1px solid #8658a7;
+border-radius:16px;
+}
+.amount{
+padding:17px 5px;
+font-weight:bold;
+}
+.amount.selected{
+border-color:var(--gold);
+background:linear-gradient(145deg,#654725,#342331);
+box-shadow:0 0 17px #ffc85b33;
+color:var(--gold);
+}
+.amount svg{
+display:block;
+width:37px;
+height:37px;
+margin:0 auto 10px;
+animation:float 3s infinite;
+}
+.card{padding:16px}
+input{
+width:100%;
+padding:15px;
+margin-top:12px;
+background:#160d23;
+border:1px solid #9562b8;
+border-radius:12px;
+outline:none;
+}
+input:focus{border-color:var(--gold)}
+.method{
+display:flex;
+align-items:center;
+gap:14px;
+border-color:var(--gold);
+background:linear-gradient(130deg,#624526,#2c2037);
+}
+.method svg{
+width:48px;
+height:48px;
+animation:float 3s infinite;
+}
+.method strong{color:var(--gold);font-size:14px}
+.muted{color:#c3acd3;font-size:12px;line-height:1.7}
+.check{
+margin-left:auto;
+color:var(--green);
+font-size:26px;
+}
+.summary-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+margin:15px 0 25px;
+font-size:14px;
+}
+.summary-row strong{color:var(--gold)}
+.center{text-align:center}
+.action{
+width:100%;
+padding:19px 8px;
+border:1px solid var(--gold);
+border-radius:14px;
+background:linear-gradient(125deg,#8a642d,#443020);
+color:#ffe5aa;
+font-weight:900;
+margin:12px 0;
+box-shadow:0 0 20px #ffca5522;
+}
+.action:active{transform:scale(.97)}
+.action:disabled{opacity:.5;cursor:not-allowed}
+#status{
+text-align:center;
+font-size:13px;
+min-height:22px;
+color:var(--green);
+}
+.history{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:10px;
+}
+.history-icon{
+font-size:29px;
+color:var(--green);
+}
+.history-info{flex:1;min-width:0}
+.history-value{
+font-weight:900;
+color:#ff9cae;
+}
+.pending{
+color:var(--gold);
+animation:shake 1s infinite;
+}
+.notice{
+font-size:12px;
+line-height:1.8;
+color:#c6afd5;
+margin-top:22px;
+}
+.back{
+display:block;
+text-align:center;
+padding:15px;
+margin-top:15px;
+border:1px solid #9562b8;
+border-radius:12px;
+background:#352047;
+}
+footer{text-align:center;margin-top:30px}
+footer img{
+width:65px;
+border-radius:14px;
+box-shadow:0 0 18px #9c46ff55;
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<linearGradient id="gold" x2="1" y2="1">
+<stop stop-color="#fff7ce"/>
+<stop offset=".28" stop-color="#a56b22"/>
+<stop offset=".55" stop-color="#ffe9a0"/>
+<stop offset="1" stop-color="#b47a2b"/>
+</linearGradient>
+<linearGradient id="gem" x2="1" y2="1">
+<stop stop-color="#efc5ff"/>
+<stop offset=".5" stop-color="#a651fa"/>
+<stop offset="1" stop-color="#490c82"/>
+</linearGradient>
+<symbol id="coinIcon" viewBox="0 0 60 70">
+<ellipse cx="30" cy="35" rx="24" ry="31" fill="url(#gold)" stroke="#fff1b8" stroke-width="2"/>
+<ellipse cx="30" cy="35" rx="18" ry="24" fill="none" stroke="#98621f" stroke-width="2"/>
+<text x="30" y="46" text-anchor="middle" font-size="31" font-weight="900" fill="#80501b">₺</text>
+</symbol>
+<symbol id="bankIcon" viewBox="0 0 64 64">
+<path d="M3 19L32 3L61 19Z" fill="url(#gold)" stroke="#fff0bb"/>
+<rect x="6" y="21" width="52" height="6" rx="2" fill="url(#gold)"/>
+<path d="M14 29V49M26 29V49M38 29V49M50 29V49" stroke="url(#gold)" stroke-width="8"/>
+<rect x="4" y="52" width="56" height="8" rx="2" fill="url(#gold)"/>
+<path d="M32 9L39 16L32 23L25 16Z" fill="url(#gem)"/>
+</symbol>
+</defs>
+</svg>
+
+<header>
+<a class="nav" href="cuzdan.html">‹</a>
+<div>
+<div class="brand">GAMEHAVOX</div>
+<div class="sub">PREMIUM WITHDRAWAL</div>
+</div>
+<button class="nav" data-gh-menu aria-label="Menüyü aç">☰</button>
+</header>
+
+<main>
+<div class="demo">BAĞIMSIZ PLATFORM • DEMO</div>
+
+<div class="hero">
+<svg class="art" viewBox="0 0 300 245">
+<circle cx="150" cy="105" r="88" fill="#371d50" stroke="#a568db" stroke-width="2"/>
+<circle class="ring" cx="150" cy="105" r="97" fill="none" stroke="#dd8aff" stroke-width="3" stroke-dasharray="150 70 130 260"/>
+<circle class="ring ring2" cx="150" cy="105" r="105" fill="none" stroke="#a55aff" stroke-width="2" stroke-dasharray="110 220"/>
+<ellipse cx="150" cy="225" rx="120" ry="10" fill="#100819"/>
+<g class="wallet">
+<rect x="79" y="65" width="143" height="94" rx="15" fill="#996520"/>
+<rect x="72" y="76" width="150" height="94" rx="15" fill="url(#gold)" stroke="#fff0b7" stroke-width="2"/>
+<rect x="80" y="84" width="134" height="78" rx="10" fill="none" stroke="#936022" stroke-dasharray="4 4"/>
+<rect x="177" y="101" width="57" height="38" rx="9" fill="url(#gem)" stroke="#f1ceff"/>
+<path class="gem" d="M205 106L219 120L205 134L191 120Z" fill="url(#gem)" stroke="#fff"/>
+<path d="M205 106V120H191Z" fill="#f2d2ff"/>
+</g>
+<use href="#coinIcon" x="94" y="25" width="38" height="48"/>
+<use href="#coinIcon" x="132" y="12" width="42" height="53"/>
+<use href="#coinIcon" x="174" y="25" width="38" height="48"/>
+<g class="coin">
+<use href="#coinIcon" x="100" y="40" width="32" height="40"/>
+</g>
+<g class="coin coin2">
+<use href="#coinIcon" x="145" y="35" width="34" height="42"/>
+</g>
+<g class="coin coin3">
+<use href="#coinIcon" x="160" y="45" width="30" height="38"/>
+</g>
+<g class="coin coin4">
+<use href="#coinIcon" x="140" y="45" width="29" height="36"/>
+</g>
+<use href="#coinIcon" x="40" y="210" width="17" height="22"/>
+<use href="#coinIcon" x="65" y="218" width="15" height="19"/>
+<use href="#coinIcon" x="224" y="210" width="18" height="23"/>
+</svg>
+
+<div class="sub">GAMEHAVOX WALLET CENTER</div>
+<h1>PARA ÇEK</h1>
+<div class="sub">KULLANILABİLİR DEMO BAKİYE</div>
+<div class="balance" id="balance">₺0,00</div>
+<div class="online"><span class="dot"></span> Demo cüzdan aktif</div>
+<div class="line"></div>
+<div id="slogan">OYUN DÜNYANA DEĞER KAT.</div>
+</div>
+
+<div class="section">01 • ÇEKİM TUTARINI SEÇ</div>
+
+<div class="amounts">
+<button class="amount" data-value="50"><svg><use href="#coinIcon"/></svg>50 ₺</button>
+<button class="amount selected" data-value="100"><svg><use href="#coinIcon"/></svg>100 ₺</button>
+<button class="amount" data-value="250"><svg><use href="#coinIcon"/></svg>250 ₺</button>
+<button class="amount" data-value="500"><svg><use href="#coinIcon"/></svg>500 ₺</button>
+<button class="amount" data-value="1000"><svg><use href="#coinIcon"/></svg>1.000 ₺</button>
+<button class="amount" id="allBalance"><svg><use href="#coinIcon"/></svg>Tümü</button>
+</div>
+
+<div class="card" style="margin-top:12px">
+<label for="customAmount">Farklı bir tutar belirle</label>
+<input id="customAmount" type="number" min="0.01" step="0.01" value="100" placeholder="Örnek tutar (TL)">
+</div>
+
+<div class="section">02 • DEMO ÇEKİM YÖNTEMİ</div>
+
+<div class="card method">
+<svg><use href="#bankIcon"/></svg>
+<div>
+<strong>HAVALE / EFT / FAST</strong>
+<div class="muted">Yalnızca örnek transfer</div>
+</div>
+<span class="check">✓</span>
+</div>
+
+<div class="section">03 • İŞLEM ÖZETİ</div>
+
+<div class="card">
+<div class="summary-row">
+<span>Çekilecek demo tutar</span>
+<strong id="amountText">₺100,00</strong>
+</div>
+<div class="summary-row">
+<span>Çekim hizmet bedeli (%0)</span>
+<strong>₺0,00</strong>
+</div>
+<div class="line"></div>
+<div class="center">
+<div class="sub">İŞLEM SONRASI DEMO BAKİYE</div>
+<div class="balance" id="remaining">—</div>
+</div>
+<button class="action" id="withdrawButton">↑ DEMO PARA ÇEK</button>
+<div id="status" role="status"></div>
+</div>
+
+<div class="section">04 • DEMO ÇEKİM GEÇMİŞİ</div>
+<div id="history"></div>
+
+<div class="card notice">
+<strong>GAMEHAVOX KOMİSYON SİSTEMİ</strong><br>
+Bakiye yükleme hizmet bedeli: %8<br>
+Satış komisyonu: %13<br>
+Para çekme hizmet bedeli: %0<br><br>
+Bu sayfa yalnızca demo amaçlıdır. Gerçek para transferi yapılmaz. Banka, kart veya kişisel bilgiler istenmez.
+</div>
+
+<a class="back" href="cuzdan.html">← CÜZDANIMA DÖN</a>
+
+<footer>
+<div class="line"></div>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<div class="sub">GAMEHAVOX • BAĞIMSIZ PLATFORM • DEMO</div>
+</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const walletKey = "gamehavox_demo_wallet";
+
+const money = value => Number(value).toLocaleString("tr-TR",{
+style:"currency",
+currency:"TRY"
+});
+
+function readWallet(){
+try{
+const data = JSON.parse(localStorage.getItem(walletKey) || "{}") || {};
+return {
+...data,
+balance:Math.max(0,Number(data.balance)||0),
+records:Array.isArray(data.records)?data.records:[]
+};
+}catch{
+return {balance:0,records:[]};
+}
+}
+
+let wallet = readWallet();
+let busy = false;
+
+function selectedAmount(){
+return Math.round(Number($("customAmount").value)*100)/100;
+}
+
+function update(){
+const amount = selectedAmount();
+$("balance").textContent = money(wallet.balance);
+$("amountText").textContent = money(Number.isFinite(amount)?amount:0);
+
+const valid = Number.isFinite(amount) &&
+amount > 0 && amount <= wallet.balance;
+
+$("remaining").textContent = valid
+? money(wallet.balance-amount)
+: "—";
+
+$("withdrawButton").disabled = busy || !valid;
+}
+
+function renderHistory(){
+const area = $("history");
+area.replaceChildren();
+
+const records = wallet.records.filter(r=>r && r.type==="out");
+
+if(!records.length){
+const empty = document.createElement("div");
+empty.className="card muted center";
+empty.textContent="Henüz örnek çekim işlemi bulunmuyor.";
+area.appendChild(empty);
+return;
+}
+
+records.forEach(record=>{
+const card=document.createElement("div");
+card.className="card history";
+
+const icon=document.createElement("span");
+icon.className="history-icon";
+icon.textContent="✓";
+
+const info=document.createElement("div");
+info.className="history-info";
+
+const title=document.createElement("strong");
+title.textContent="Demo para çekme";
+
+const method=document.createElement("div");
+method.className="muted";
+method.textContent="Havale / EFT / FAST";
+
+const state=document.createElement("div");
+state.className="muted";
+state.style.color="#79ffad";
+state.textContent="● Tamamlandı • Örnek işlem";
+
+const value=document.createElement("div");
+value.className="history-value";
+value.textContent="-"+money(Math.abs(Number(record.amount)||0));
+
+info.append(title,method,state);
+card.append(icon,info,value);
+area.appendChild(card);
+});
+}
+
+document.querySelectorAll("[data-value]").forEach(button=>{
+button.addEventListener("click",()=>{
+if(busy)return;
+document.querySelectorAll(".amount").forEach(b=>b.classList.remove("selected"));
+button.classList.add("selected");
+$("customAmount").value=button.dataset.value;
+$("status").textContent="";
+update();
+});
+});
+
+$("allBalance").addEventListener("click",()=>{
+if(busy)return;
+document.querySelectorAll(".amount").forEach(b=>b.classList.remove("selected"));
+$("allBalance").classList.add("selected");
+$("customAmount").value=wallet.balance;
+update();
+});
+
+$("customAmount").addEventListener("input",()=>{
+document.querySelectorAll(".amount").forEach(b=>b.classList.remove("selected"));
+$("status").textContent="";
+update();
+});
+
+$("withdrawButton").addEventListener("click",()=>{
+if(busy)return;
+
+const amount=selectedAmount();
+wallet=readWallet();
+
+if(!Number.isFinite(amount)||amount<=0||amount>wallet.balance){
+$("status").textContent="Yetersiz veya geçersiz demo bakiye.";
+update();
+return;
+}
+
+busy=true;
+$("customAmount").disabled=true;
+$("withdrawButton").disabled=true;
+$("withdrawButton").textContent="◷ DEMO İŞLEM BEKLİYOR";
+$("withdrawButton").classList.add("pending");
+$("status").textContent="Örnek çekim simülasyonu hazırlanıyor.";
+
+setTimeout(()=>{
+try{
+const current=readWallet();
+
+if(amount>current.balance){
+throw new Error("Yetersiz demo bakiye");
+}
+
+const next={
+...current,
+balance:Math.round((current.balance-amount)*100)/100,
+records:[
+{
+type:"out",
+title:"Demo para çekme",
+method:"Havale / EFT / FAST",
+paymentMethod:"bank",
+amount:amount,
+fee:0,
+status:"completed",
+date:new Date().toISOString()
+},
+...current.records
+]
+};
+
+localStorage.setItem(walletKey,JSON.stringify(next));
+wallet=next;
+
+$("withdrawButton").textContent="✓ DEMO ÇEKİM TAMAMLANDI";
+$("status").textContent="✓ Örnek cüzdan bakiyesi güncellendi.";
+renderHistory();
+
+}catch{
+wallet=readWallet();
+$("status").textContent="Demo işlem kaydedilemedi.";
+$("withdrawButton").textContent="DEMO PARA ÇEK";
+}
+
+$("withdrawButton").classList.remove("pending");
+busy=false;
+$("customAmount").disabled=false;
+update();
+
+setTimeout(()=>{
+if(!busy){
+$("withdrawButton").textContent="↑ DEMO PARA ÇEK";
+update();
+}
+},1600);
+
+},1800);
+});
+
+const slogans=[
+"OYUN DÜNYANA DEĞER KAT.",
+"KENDİ TARZINI YANSIT.",
+"GAMEHAVOX • PREMIUM WALLET",
+"OYUN TUTKUNU BİR ÜST SEVİYEYE TAŞI."
+];
+
+let phrase=0;
+let letter=0;
+
+function typeSlogan(){
+$("slogan").textContent=slogans[phrase].slice(0,++letter);
+
+if(letter>=slogans[phrase].length){
+phrase=(phrase+1)%slogans.length;
+letter=0;
+setTimeout(typeSlogan,2300);
+}else{
+setTimeout(typeSlogan,55);
+}
+}
+
+window.addEventListener("pageshow",()=>{
+wallet=readWallet();
+update();
+renderHistory();
+});
+
+update();
+renderHistory();
+
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+typeSlogan();
+}
+</script>
+
+<script src="menu.js"></script>
+</body>
+</html>
