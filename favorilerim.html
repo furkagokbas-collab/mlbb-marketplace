@@ -272,43 +272,7 @@ aria-label="Favorilerde ara">
 
 <section id="favorites">
 
-<article class="card">
-  <div class="details">
-    <img src="gamehavox_yeni_kare_logo-1.png" alt="Örnek ilan">
-    <div>
-      <span class="tag">DEMO İLAN</span>
-      <h3>350 Kostümlü Mistik Hesap</h3>
-      <span class="tag">125 Kahraman</span>
-      <span class="tag">350 Kostüm</span>
-      <span class="tag">Türkiye</span>
-      <div class="price">5.000 TL</div>
-    </div>
-  </div>
 
-  <div class="actions">
-    <button onclick="detail(this)">Görüntüle</button>
-    <button class="remove" onclick="removeFavorite(this)">♥ Kaldır</button>
-  </div>
-</article>
-
-<article class="card">
-  <div class="details">
-    <img src="gamehavox_yeni_kare_logo-1.png" alt="Örnek ilan">
-    <div>
-      <span class="tag">DEMO İLAN</span>
-      <h3>Immortal Koleksiyon Hesabı</h3>
-      <span class="tag">130 Kahraman</span>
-      <span class="tag">450 Kostüm</span>
-      <span class="tag">Türkiye</span>
-      <div class="price">8.500 TL</div>
-    </div>
-  </div>
-
-  <div class="actions">
-    <button onclick="detail(this)">Görüntüle</button>
-    <button class="remove" onclick="removeFavorite(this)">♥ Kaldır</button>
-  </div>
-</article>
 
 </section>
 
@@ -345,46 +309,124 @@ Değişiklikler sunucuya kaydedilmez.
 </footer>
 
 <script>
-const search = document.getElementById('search');
+const favoriteKey = "gamehavox_demo_favorites";
 
-function update() {
-  const cards = document.querySelectorAll('.card');
-  let visible = 0;
+const search = document.getElementById("search");
+const container = document.getElementById("favorites");
 
-  cards.forEach(card => {
-    const match = card.textContent
-      .toLocaleLowerCase('tr')
-      .includes(search.value.toLocaleLowerCase('tr'));
+const listings = [
+  {id:"GH-301", name:"MLBB Premium Mistik"},
+  {id:"GH-302", name:"MLBB Legend Koleksiyon"},
+  {id:"GH-303", name:"MLBB Epic Başlangıç"},
+  {id:"GH-304", name:"MLBB Mistik Koleksiyon"},
+  {id:"GH-305", name:"MLBB Legend Premium"},
+  {id:"GH-306", name:"MLBB Epic Koleksiyon"}
+];
 
-    card.hidden = !match;
-    if (match) visible++;
-  });
-
-  document.getElementById('count').textContent = cards.length;
-  document.getElementById('empty').hidden = visible > 0;
-  document.getElementById('emptyTitle').textContent =
-    cards.length ? 'Aramana uygun ilan bulunamadı' :
-    'Henüz favori ilan yok';
-}
-
-function removeFavorite(button) {
-  if (confirm('Bu örnek ilan favorilerden kaldırılsın mı?')) {
-    button.closest('.card').remove();
-    update();
+function readFavorites(){
+  try{
+    const data = JSON.parse(
+      localStorage.getItem(favoriteKey)
+    );
+    return Array.isArray(data) ? data : [];
+  }catch{
+    return [];
   }
 }
 
-function detail(button) {
-  const card = button.closest('.card');
-  document.getElementById('detailTitle').textContent =
-    card.querySelector('h3').textContent;
-  document.getElementById('detailText').textContent =
-    card.querySelector('.price').textContent;
-  document.getElementById('detailBox').showModal();
+function renderFavorites(){
+  const favorites = readFavorites();
+
+  const items = listings.filter(item =>
+    favorites.includes(item.id)
+  );
+
+  const query = search.value.toLocaleLowerCase("tr-TR");
+
+  const visible = items.filter(item =>
+    item.name.toLocaleLowerCase("tr-TR").includes(query)
+  );
+
+  container.innerHTML = visible.map(item => `
+    <article class="card">
+      <div class="details">
+        <img src="gamehavox_yeni_kare_logo-1.png"
+             alt="GAMEHAVOX">
+        <div>
+          <span class="tag">DEMO İLAN</span>
+          <h3>${item.name}</h3>
+          <span class="tag">${item.id}</span>
+          <div class="price">♥ Favori ilan</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button onclick="detail('${item.id}')">
+          Görüntüle
+        </button>
+        <button class="remove"
+          onclick="removeFavorite('${item.id}')">
+          Kaldır
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("count").textContent =
+    items.length;
+
+  document.getElementById("empty").hidden =
+    visible.length > 0;
+
+  document.getElementById("emptyTitle").textContent =
+    items.length
+    ? "Aramana uygun ilan bulunamadı"
+    : "Henüz favori ilan yok";
 }
 
-search.addEventListener('input', update);
-update();
+function removeFavorite(id){
+  if(!confirm("Demo ilan favorilerden kaldırılsın mı?")){
+    return;
+  }
+
+  const favorites = readFavorites().filter(
+    item => item !== id
+  );
+
+  try{
+    localStorage.setItem(
+      favoriteKey,
+      JSON.stringify(favorites)
+    );
+    renderFavorites();
+  }catch{
+    alert("Demo kayıt güncellenemedi.");
+  }
+}
+
+function detail(id){
+  const item = listings.find(i => i.id === id);
+  if(!item)return;
+
+  document.getElementById("detailTitle").textContent =
+    item.name;
+
+  document.getElementById("detailText").textContent =
+    "Temsili ilan • " + item.id;
+
+  document.getElementById("detailBox").showModal();
+}
+
+document.querySelector(".explore").href =
+  "pazaryeri.html";
+
+search.addEventListener("input", renderFavorites);
+
+window.addEventListener("pageshow", renderFavorites);
+
+window.addEventListener("storage", renderFavorites);
+
+renderFavorites();
 </script>
 
 </body>
