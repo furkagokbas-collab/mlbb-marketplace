@@ -812,18 +812,9 @@ renderHistory();
 
 });
 
-$("withdrawButton").addEventListener("click",() => {
-
-const message = $("operationMessage");
-
-message.hidden = false;
-
-message.textContent =
-"Para çekme bölümü demo aşamasındadır. Gerçek para transferi veya banka bilgisi girişi yapılmaz.";
-
-message.style.color = "#ffda89";
-
-});
+$("withdrawButton").addEventListener("click", () => {
+  window.location.href = "para-cek.html";
+});  
 
 const slogans = [
 
