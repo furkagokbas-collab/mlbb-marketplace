@@ -961,7 +961,47 @@ updateSummary();
 if(!reducedMotion){
 typeSlogan();
 }
+const walletKey = "gamehavox_demo_wallet";
 
+function readDemoWallet() {
+  try {
+    return JSON.parse(localStorage.getItem(walletKey)) || {};
+  } catch {
+    return {};
+  }
+}
+
+const savedWallet = readDemoWallet();
+
+balance = Math.max(0, Number(savedWallet.balance) || 0);
+
+animateBalance(0, balance);
+
+const originalHistory = addHistory;
+
+addHistory = function(value, method) {
+
+  originalHistory(value, method);
+
+  const wallet = readDemoWallet();
+
+  const records = Array.isArray(wallet.records)
+    ? wallet.records : [];
+
+  records.unshift({
+    type: "in",
+    title: "Demo bakiye yüklemesi",
+    method: String(method),
+    amount: Number(value),
+    fee: Math.round(Number(value) * 8) / 100
+  });
+
+  localStorage.setItem(walletKey, JSON.stringify({
+    balance: balance,
+    records: records
+  }));
+
+};
 </script>
 
 <script src="menu.js"></script>
