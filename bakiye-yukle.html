@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEHAVOX | Bakiye Yükle</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--gold:#ffda89;
+--purple:#c88aff;
+--green:#79ffad;
+}
+body{
+margin:0;
+color:#f5e7ff;
+font-family:Arial,sans-serif;
+background:radial-gradient(ellipse at top,#51266e,#110919 65%);
+min-height:100vh;
+}
+button,input{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px;
+background:#160c23;
+border-bottom:1px solid #8954b3;
+}
+.brand{
+font-size:26px;
+font-weight:900;
+font-style:italic;
+background:linear-gradient(110deg,#fff,#a18bb8,#f4ddff,#b767ff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+text-align:center;
+}
+.sub{
+font-size:10px;
+letter-spacing:1.5px;
+text-align:center;
+color:#c8a8e0;
+margin-top:7px;
+}
+.back{
+text-decoration:none;
+color:white;
+font-size:28px;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+border:1px solid #a76bd2;
+border-radius:12px;
+background:linear-gradient(145deg,#48265f,#21112f);
+}
+main{max-width:850px;margin:auto;padding:16px}
+.hero{
+position:relative;
+overflow:hidden;
+margin:18px 0;
+padding:14px 12px 25px;
+border:1px solid #a96dd6;
+border-radius:24px;
+background:radial-gradient(ellipse at top,#562d73,#1b1029 80%);
+text-align:center;
+box-shadow:0 0 25px #b44aff33;
+}
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:url('gamehavox_yeni_kare_logo-1.png') center/cover no-repeat;
+opacity:.035;
+pointer-events:none;
+}
+.stage{max-width:340px;margin:auto;position:relative}
+.ring{
+transform-origin:170px 113px;
+animation:spin 6s linear infinite,hue 9s linear infinite;
+}
+.ring2{
+transform-origin:170px 113px;
+animation:spin 10s linear infinite reverse;
+}
+.wallet{
+transform-origin:170px 130px;
+animation:walletFloat 3s ease-in-out infinite;
+}
+.crystal{
+transform-origin:222px 132px;
+animation:crystalGlow 2s infinite;
+}
+.fall{
+transform-box:fill-box;
+transform-origin:center;
+animation:coinFall 4s ease-in infinite;
+}
+.c1{--dx:-65px;--rot:-180deg}
+.c2{--dx:75px;--rot:180deg;animation-delay:.4s}
+.c3{--dx:-85px;--rot:-200deg;animation-delay:.8s}
+.c4{--dx:100px;--rot:240deg;animation-delay:1.2s}
+.c5{--dx:-100px;--rot:-160deg;animation-delay:1.6s}
+.pile{animation:shine 3s infinite}
+h2{font-size:26px;font-style:italic;margin:10px 0 18px}
+.balance{
+font-size:36px;
+font-weight:900;
+color:var(--gold);
+text-shadow:0 0 15px #b98237;
+margin:12px 0;
+font-variant-numeric:tabular-nums;
+}
+.slogan{
+color:#dfadff;
+font-size:11px;
+font-weight:bold;
+font-style:italic;
+margin-top:16px;
+min-height:18px;
+}
+.line{
+height:2px;
+background:linear-gradient(90deg,transparent,#d599ff,transparent);
+margin-top:14px;
+}
+.section{
+font-size:12px;
+font-weight:bold;
+font-style:italic;
+letter-spacing:1.3px;
+color:#d9bce9;
+margin:27px 0 13px;
+}
+.amounts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+.amount{
+border:1px solid #8855ad;
+border-radius:14px;
+background:linear-gradient(145deg,#402356,#21132f);
+padding:15px 4px;
+font-size:13px;
+font-weight:bold;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:8px;
+transition:.3s;
+}
+.amount svg{
+width:30px;
+height:34px;
+animation:floatIcon 3s infinite;
+}
+.amount.active,.method.active{
+border-color:#e6bd73;
+background:linear-gradient(145deg,#634525,#302033);
+color:#ffe3a4;
+box-shadow:0 0 16px #e8b94e55;
+}
+.panel{
+border:1px solid #8c58b1;
+border-radius:16px;
+background:linear-gradient(145deg,#38204e,#1b1129);
+padding:15px;
+margin-top:12px;
+}
+input{
+width:100%;
+min-width:0;
+background:#1b1029;
+border:1px solid #8654a9;
+border-radius:11px;
+padding:14px;
+outline:none;
+}
+input:focus{
+border-color:var(--gold);
+box-shadow:0 0 12px #e8b94e44;
+}
+.method{
+width:100%;
+display:flex;
+align-items:center;
+gap:12px;
+text-align:left;
+padding:15px 12px;
+margin-bottom:12px;
+border:1px solid #9461b9;
+border-radius:16px;
+background:linear-gradient(145deg,#38204e,#1b1129);
+transition:.3s;
+}
+.method:active,.amount:active{
+transform:scale(.97);
+}
+.method .metal{
+width:55px;
+height:55px;
+flex-shrink:0;
+animation:floatIcon 3s infinite;
+filter:drop-shadow(0 0 5px #d6a34c55);
+}
+.method-text{flex:1;min-width:0}
+.method-title{
+font-size:12px;
+font-weight:900;
+color:#ffe1a0;
+}
+.small{
+font-size:11px;
+color:#bfa6d4;
+line-height:1.6;
+margin-top:5px;
+}
+.recommended{
+display:inline-flex;
+align-items:center;
+gap:5px;
+margin-top:7px;
+padding:5px 8px;
+border:1px solid #55d98a;
+border-radius:7px;
+background:#123c28;
+color:#8affb5;
+font-size:9px;
+font-weight:bold;
+animation:recommendGlow 1.5s infinite;
+}
+.dot{
+display:inline-block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#75ffad;
+box-shadow:0 0 9px #75ffad;
+animation:blink 1.5s infinite;
+}
+.check{
+width:23px;
+height:23px;
+border:1px solid #9e77bb;
+border-radius:50%;
+display:grid;
+place-items:center;
+color:transparent;
+flex-shrink:0;
+}
+.method.active .check{
+color:#86ffb8;
+border-color:#86ffb8;
+background:#17432c;
+box-shadow:0 0 10px #75ffad55;
+animation:blink 2s infinite;
+}
+.total{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+font-size:13px;
+padding:13px 0;
+}
+.total strong{color:var(--gold);font-size:17px}
+.grand{
+font-size:27px;
+font-weight:900;
+color:var(--gold);
+text-align:center;
+margin:12px 0 20px;
+text-shadow:0 0 13px #e7ad4655;
+}
+.load{
+width:100%;
+padding:16px 10px;
+border:1px solid #f1cd83;
+border-radius:13px;
+background:linear-gradient(135deg,#815b2b,#3e281b);
+color:#ffe5ad;
+font-weight:bold;
+font-size:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+box-shadow:0 0 15px #e6ae4533;
+}
+.load svg{
+width:30px;
+height:30px;
+animation:floatIcon 2.5s infinite;
+}
+.load.busy svg{animation:shake .6s infinite}
+.load:disabled{opacity:.65;cursor:default}
+.status{
+min-height:18px;
+margin-top:14px;
+text-align:center;
+font-size:11px;
+color:var(--green);
+}
+.history{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+.record{
+display:flex;
+align-items:center;
+gap:11px;
+border:1px solid #78509b;
+border-radius:12px;
+padding:13px;
+background:#271735;
+font-size:11px;
+animation:appear .4s;
+}
+.record svg{width:32px;height:32px;flex-shrink:0}
+.record .value{
+margin-left:auto;
+color:#83ffb2;
+font-weight:bold;
+white-space:nowrap;
+}
+.notice{
+font-size:11px;
+line-height:1.8;
+color:#c9b1da;
+border:1px solid #765098;
+border-radius:12px;
+background:#21142e;
+padding:13px;
+margin:20px 0;
+}
+footer{
+text-align:center;
+border-top:1px solid #8050a5;
+padding:22px 0;
+}
+footer img{
+width:65px;
+border-radius:50%;
+margin-bottom:10px;
+box-shadow:0 0 18px #ac57ff;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hue{50%{filter:hue-rotate(65deg)}}
+@keyframes walletFloat{50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes floatIcon{
+0%,100%{transform:translateY(0) rotate(-5deg)}
+50%{transform:translateY(-4px) rotate(5deg)}
+}
+@keyframes crystalGlow{
+50%{transform:scale(1.12);filter:brightness(1.6)}
+}
+@keyframes shine{
+50%{filter:brightness(1.25) drop-shadow(0 0 5px #e6b34e)}
+}
+@keyframes blink{50%{opacity:.4}}
+@keyframes recommendGlow{
+50%{box-shadow:0 0 13px #75ffad99;filter:brightness(1.4)}
+}
+@keyframes shake{
+25%{transform:rotate(-12deg)}
+75%{transform:rotate(12deg)}
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(6px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes coinFall{
+0%{transform:translate(0,0) rotate(-12deg);opacity:1}
+12%{transform:translate(0,-6px) rotate(12deg)}
+24%{transform:translate(0,0) rotate(-12deg)}
+35%{transform:translate(0,-12px) rotate(12deg)}
+50%{transform:translate(calc(var(--dx)*.6),40px) rotate(90deg)}
+70%{transform:translate(var(--dx),145px) rotate(var(--rot)) scale(.8);opacity:1}
+76%{transform:translate(var(--dx),135px) rotate(var(--rot)) scale(.8)}
+83%,92%{transform:translate(var(--dx),145px) rotate(var(--rot)) scale(.8);opacity:1}
+100%{transform:translate(var(--dx),145px) scale(.8);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+
+<linearGradient id="gold" x2="1" y2="1">
+<stop stop-color="#fff7ce"/>
+<stop offset=".25" stop-color="#a16c22"/>
+<stop offset=".5" stop-color="#ffe49a"/>
+<stop offset=".75" stop-color="#d7a34a"/>
+<stop offset="1" stop-color="#805018"/>
+</linearGradient>
+
+<linearGradient id="gem" x2="1" y2="1">
+<stop stop-color="#f5caff"/>
+<stop offset=".4" stop-color="#a751fa"/>
+<stop offset="1" stop-color="#3e086f"/>
+</linearGradient>
+
+<linearGradient id="silver" x2="1" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset=".35" stop-color="#897a9c"/>
+<stop offset=".7" stop-color="#f2eaff"/>
+<stop offset="1" stop-color="#685478"/>
+</linearGradient>
+
+<radialGradient id="orb">
+<stop stop-color="#713d97"/>
+<stop offset="1" stop-color="#281335"/>
+</radialGradient>
+
+<symbol id="coin" viewBox="0 0 40 44">
+<ellipse cx="22" cy="22" rx="16" ry="20" fill="#98601b"/>
+<ellipse cx="18" cy="22" rx="16" ry="20" fill="url(#gold)" stroke="#fff0b0" stroke-width="1.5"/>
+<ellipse cx="18" cy="22" rx="12" ry="16" fill="none" stroke="#9b6a27"/>
+<text x="18" y="30" text-anchor="middle" font-size="24" font-weight="bold" fill="#845019">₺</text>
+</symbol>
+
+<symbol id="walletIcon" viewBox="0 0 64 64">
+<rect x="4" y="12" width="54" height="44" rx="8" fill="url(#gold)" stroke="#fff0b4"/>
+<rect x="34" y="27" width="27" height="17" rx="5" fill="url(#gem)" stroke="#edbfff"/>
+<path d="M45 29L51 35L45 41L39 35Z" fill="#e5b7ff"/>
+<path d="M10 19H48" stroke="#fff0b4" stroke-width="2"/>
+</symbol>
+
+<symbol id="bankIcon" viewBox="0 0 64 64">
+<path d="M3 20L32 3L61 20Z" fill="url(#gold)" stroke="#fff1b8"/>
+<rect x="5" y="22" width="54" height="6" rx="2" fill="url(#silver)"/>
+<rect x="10" y="29" width="8" height="23" rx="2" fill="url(#gold)"/>
+<rect x="23" y="29" width="8" height="23" rx="2" fill="url(#gold)"/>
+<rect x="36" y="29" width="8" height="23" rx="2" fill="url(#gold)"/>
+<rect x="49" y="29" width="7" height="23" rx="2" fill="url(#gold)"/>
+<rect x="4" y="54" width="56" height="7" rx="2" fill="url(#silver)"/>
+<path d="M32 9L39 16L32 23L25 16Z" fill="url(#gem)"/>
+</symbol>
+
+<symbol id="qrIcon" viewBox="0 0 64 64">
+<rect x="3" y="3" width="58" height="58" rx="10" fill="url(#gold)"/>
+<rect x="9" y="9" width="46" height="46" rx="5" fill="#261335"/>
+<g fill="none" stroke="#ffe1a0" stroke-width="4">
+<rect x="14" y="14" width="13" height="13"/>
+<rect x="37" y="14" width="13" height="13"/>
+<rect x="14" y="37" width="13" height="13"/>
+</g>
+<g fill="url(#gem)">
+<rect x="32" y="32" width="8" height="8"/>
+<rect x="44" y="43" width="8" height="8"/>
+<rect x="32" y="45" width="7" height="7"/>
+<rect x="44" y="32" width="7" height="7"/>
+</g>
+</symbol>
+
+<symbol id="cardIcon" viewBox="0 0 64 64">
+<rect x="9" y="6" width="52" height="35" rx="7" fill="url(#silver)" stroke="#fff"/>
+<rect x="3" y="20" width="54" height="38" rx="7" fill="url(#gold)" stroke="#fff0b4"/>
+<rect x="10" y="29" width="14" height="11" rx="3" fill="url(#silver)"/>
+<path d="M17 29V40M10 34H24" stroke="#81718b"/>
+<path d="M10 48H33" stroke="#fff0bd" stroke-width="3" stroke-linecap="round"/>
+<circle cx="43" cy="46" r="7" fill="url(#gem)"/>
+<circle cx="49" cy="46" r="7" fill="#c486ff" opacity=".7"/>
+</symbol>
+
+<symbol id="checkIcon" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="28" fill="#15462c" stroke="#83ffb1" stroke-width="2"/>
+<path d="M17 32L27 43L47 20" fill="none" stroke="#86ffb8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="clockIcon" viewBox="0 0 64 64">
+<circle cx="32" cy="34" r="27" fill="url(#gold)" stroke="#fff0b4"/>
+<circle cx="32" cy="34" r="20" fill="#38203f"/>
+<path d="M32 19V34L44 41" fill="none" stroke="#ffdc8b" stroke-width="4" stroke-linecap="round"/>
+<rect x="25" y="1" width="14" height="8" rx="3" fill="url(#gold)"/>
+</symbol>
+
+</defs>
+</svg>
+
+<header>
+<a class="back" href="cuzdan.html" aria-label="Geri">‹</a>
+<div>
+<div class="brand">GAMEHAVOX</div>
+<div class="sub">PREMIUM PAYMENT</div>
+</div>
+<svg width="44" height="44" style="animation:floatIcon 3s infinite">
+<use href="#walletIcon"/>
+</svg>
+</header>
+
+<main>
+
+<div class="sub">BAĞIMSIZ PLATFORM • DEMO</div>
+
+<section class="hero">
+<div class="stage">
+<svg viewBox="0 0 340 275" width="100%">
+
+<circle cx="170" cy="113" r="89" fill="url(#orb)" stroke="#b975f1" stroke-width="2"/>
+
+<circle class="ring" cx="170" cy="113" r="98" fill="none" stroke="#dca2ff" stroke-width="2" stroke-dasharray="130 90 180 215"/>
+
+<circle class="ring2" cx="170" cy="113" r="106" fill="none" stroke="#a14bff" stroke-width="2" stroke-dasharray="80 250"/>
+
+<ellipse cx="170" cy="244" rx="139" ry="13" fill="#09040e" opacity=".65"/>
+
+<g class="wallet">
+<rect x="97" y="79" width="145" height="97" rx="15" fill="#86541d" stroke="#ffe4a1"/>
+
+<use href="#coin" x="120" y="44" width="37" height="43" transform="rotate(-13 138 65)"/>
+<use href="#coin" x="152" y="34" width="39" height="46"/>
+<use href="#coin" x="185" y="45" width="37" height="43" transform="rotate(13 203 66)"/>
+
+<rect x="91" y="88" width="151" height="94" rx="15" fill="url(#gold)" stroke="#fff1bd" stroke-width="2"/>
+
+<rect x="99" y="96" width="135" height="78" rx="10" fill="none" stroke="#936022" stroke-dasharray="4 4"/>
+
+<path d="M105 110H226" stroke="#fff3c3" opacity=".6"/>
+
+<rect x="195" y="113" width="58" height="38" rx="10" fill="url(#gem)" stroke="#eac4ff" stroke-width="1.5"/>
+
+<g class="crystal">
+<path d="M222 119L234 132L222 145L210 132Z" fill="url(#gem)" stroke="#f2caff"/>
+<path d="M222 119V132H210Z" fill="#f0c7ff"/>
+<path d="M222 132H234L222 145Z" fill="#6124a2"/>
+</g>
+</g>
+
+<g class="pile">
+<use href="#coin" x="32" y="229" width="37" height="16"/>
+<use href="#coin" x="55" y="235" width="39" height="15"/>
+<use href="#coin" x="76" y="224" width="38" height="19"/>
+<use href="#coin" x="101" y="237" width="39" height="15"/>
+<use href="#coin" x="224" y="231" width="39" height="17"/>
+<use href="#coin" x="251" y="237" width="39" height="15"/>
+<use href="#coin" x="276" y="226" width="37" height="18"/>
+</g>
+
+<g class="fall c1"><use href="#coin" x="109" y="68" width="30" height="34"/></g>
+<g class="fall c2"><use href="#coin" x="188" y="68" width="30" height="34"/></g>
+<g class="fall c3"><use href="#coin" x="133" y="70" width="30" height="34"/></g>
+<g class="fall c4"><use href="#coin" x="177" y="69" width="30" height="34"/></g>
+<g class="fall c5"><use href="#coin" x="151" y="67" width="30" height="34"/></g>
+
+</svg>
+</div>
+
+<div class="sub">GAMEHAVOX WALLET CENTER</div>
+<h2>BAKİYE YÜKLE</h2>
+<div class="sub">MEVCUT DEMO BAKİYEN</div>
+<div class="balance" id="balance">₺0,00</div>
+<div class="slogan" id="slogan">OYUN DÜNYANA DEĞER KAT.</div>
+<div class="line"></div>
+</section>
+
+<div class="section">01 • BAKİYE TUTARINI SEÇ</div>
+
+<div class="amounts">
+<button class="amount" data-amount="100">
+<svg><use href="#coin"/></svg>100 ₺
+</button>
+<button class="amount" data-amount="250">
+<svg><use href="#coin"/></svg>250 ₺
+</button>
+<button class="amount active" data-amount="500">
+<svg><use href="#coin"/></svg>500 ₺
+</button>
+<button class="amount" data-amount="1000">
+<svg><use href="#coin"/></svg>1.000 ₺
+</button>
+<button class="amount" data-amount="2500">
+<svg><use href="#coin"/></svg>2.500 ₺
+</button>
+<button class="amount" data-amount="5000">
+<svg><use href="#coin"/></svg>5.000 ₺
+</button>
+</div>
+
+<div class="panel">
+<div style="font-size:12px;font-weight:bold;margin-bottom:12px">
+Farklı bir tutar belirle
+</div>
+<input type="number" id="customAmount" min="1" max="100000" step="1" placeholder="Örnek tutar gir (₺)" aria-label="Örnek bakiye tutarı">
+</div>
+
+<div class="section">02 • ÖDEME YÖNTEMİNİ SEÇ</div>
+
+<button class="method active" data-method="bank">
+<svg class="metal"><use href="#bankIcon"/></svg>
+<div class="method-text">
+<div class="method-title">HAVALE / EFT / FAST</div>
+<div class="small">Banka transferi • Demo</div>
+<div class="recommended">
+<span class="dot"></span> ÖNERİLEN
+</div>
+</div>
+<span class="check">✓</span>
+</button>
+
+<button class="method" data-method="qr">
+<svg class="metal"><use href="#qrIcon"/></svg>
+<div class="method-text">
+<div class="method-title">QR İLE ÖDEME</div>
+<div class="small">Mobil bankacılık • Demo</div>
+</div>
+<span class="check">✓</span>
+</button>
+
+<button class="method" data-method="card">
+<svg class="metal"><use href="#cardIcon"/></svg>
+<div class="method-text">
+<div class="method-title">BANKA / KREDİ KARTI</div>
+<div class="small">Kart ile ödeme • Demo</div>
+</div>
+<span class="check">✓</span>
+</button>
+
+<div class="section">03 • İŞLEM ÖZETİ</div>
+
+<div class="panel">
+
+<div class="total">
+<span>Yüklenecek bakiye</span>
+<strong id="selectedAmount">₺500,00</strong>
+</div>
+
+<div class="total">
+<span>Hizmet bedeli (%8)</span>
+<strong id="commission">₺40,00</strong>
+</div>
+
+<div class="total">
+<span>Ödeme yöntemi</span>
+<span id="methodName">Havale / EFT / FAST</span>
+</div>
+
+<div class="line"></div>
+
+<div class="sub" style="margin-top:18px">
+TOPLAM ÖRNEK ÖDEME TUTARI
+</div>
+
+<div class="grand" id="totalAmount">₺540,00</div>
+
+<button class="load" id="loadButton">
+<svg><use id="loadIcon" href="#walletIcon"/></svg>
+<span id="loadText">DEMO BAKİYE YÜKLE</span>
+</button>
+
+<div class="status" id="status" role="status"></div>
+</div>
+
+<div class="section">04 • DEMO İŞLEM GEÇMİŞİ</div>
+
+<div class="history" id="history">
+<div class="panel" style="text-align:center;font-size:11px;margin:0">
+Henüz örnek bakiye işlemi bulunmuyor.
+</div>
+</div>
+
+<div class="notice">
+<b>GAMEHAVOX KOMİSYON SİSTEMİ</b><br>
+Bakiye yükleme hizmet bedeli: %8<br>
+Satış komisyonu: %13<br><br>
+Bu sayfa yalnızca arayüz demosudur.
+Gerçek ödeme alınmaz. Kart bilgileri veya banka bilgileri istenmez.
+QR simgesi dekoratiftir.
+</div>
+
+<footer>
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
+<div class="brand">GAMEHAVOX</div>
+<div class="sub">BAĞIMSIZ PLATFORM • DEMO</div>
+</footer>
+
+</main>
+
+<script>
+
+const LOAD_RATE = 0.08;
+const SALE_RATE = 0.13;
+
+let amount = 500;
+let balance = 0;
+let method = "bank";
+let busy = false;
+let records = 0;
+
+const methods = {
+bank: "Havale / EFT / FAST",
+qr: "QR ile ödeme",
+card: "Banka / Kredi kartı"
+};
+
+const $ = id => document.getElementById(id);
+
+const money = value =>
+value.toLocaleString("tr-TR", {
+style: "currency",
+currency: "TRY"
+});
+
+const reducedMotion =
+window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fee(value){
+return Math.round(value * LOAD_RATE * 100) / 100;
+}
+
+function updateSummary(){
+
+$("selectedAmount").textContent = money(amount);
+$("commission").textContent = money(fee(amount));
+$("totalAmount").textContent = money(amount + fee(amount));
+$("methodName").textContent = methods[method];
+
+document.querySelectorAll(".amount").forEach(button => {
+const selected = Number(button.dataset.amount) === amount;
+button.classList.toggle("active", selected);
+button.setAttribute("aria-pressed", String(selected));
+});
+
+document.querySelectorAll(".method").forEach(button => {
+const selected = button.dataset.method === method;
+button.classList.toggle("active", selected);
+button.setAttribute("aria-pressed", String(selected));
+});
+
+$("loadButton").disabled = busy || amount < 1;
+
+}
+
+document.querySelectorAll(".amount").forEach(button => {
+
+button.addEventListener("click", () => {
+
+if(busy) return;
+
+amount = Number(button.dataset.amount);
+$("customAmount").value = "";
+$("status").textContent = "";
+updateSummary();
+
+});
+
+});
+
+$("customAmount").addEventListener("input", () => {
+
+if(busy) return;
+
+const value = Number($("customAmount").value);
+
+amount = Number.isInteger(value) &&
+value >= 1 && value <= 100000 ? value : 0;
+
+$("status").textContent = amount
+? ""
+: "1–100.000 ₺ arasında tam sayı gir.";
+
+updateSummary();
+
+});
+
+document.querySelectorAll(".method").forEach(button => {
+
+button.addEventListener("click", () => {
+
+if(busy) return;
+
+method = button.dataset.method;
+$("status").textContent = "";
+updateSummary();
+
+});
+
+});
+
+function restartCoins(){
+
+document.querySelectorAll(".fall").forEach(coin => {
+
+coin.style.animation = "none";
+coin.getBoundingClientRect();
+coin.style.animation = "";
+
+});
+
+}
+
+function animateBalance(oldValue,newValue){
+
+if(reducedMotion){
+$("balance").textContent = money(newValue);
+return;
+}
+
+let frame = 0;
+
+function tick(){
+
+frame++;
+
+const progress = Math.min(frame / 35,1);
+
+$("balance").textContent =
+money(oldValue + (newValue-oldValue)*progress);
+
+if(progress < 1){
+setTimeout(tick,30);
+}
+
+}
+
+tick();
+
+}
+
+function addHistory(value,selectedMethod){
+
+if(records === 0){
+$("history").replaceChildren();
+}
+
+records++;
+
+const row = document.createElement("div");
+row.className = "record";
+
+row.innerHTML = `
+<svg><use href="#checkIcon"/></svg>
+<div>
+<b>Demo bakiye yüklemesi</b>
+<div class="small payment-name"></div>
+<div class="small">
+<span class="dot"></span>
+Tamamlandı • Örnek işlem
+</div>
+<div class="small fee-name"></div>
+</div>
+<div class="value"></div>
+`;
+
+row.querySelector(".payment-name").textContent =
+methods[selectedMethod];
+
+row.querySelector(".fee-name").textContent =
+"Hizmet bedeli: " + money(fee(value));
+
+row.querySelector(".value").textContent =
+"+" + money(value);
+
+$("history").prepend(row);
+
+}
+
+$("loadButton").addEventListener("click", () => {
+
+if(busy || amount < 1) return;
+
+busy = true;
+
+const selectedValue = amount;
+const selectedMethod = method;
+
+$("customAmount").disabled = true;
+$("loadButton").disabled = true;
+
+$("loadButton").classList.add("busy");
+
+$("loadIcon").setAttribute("href","#clockIcon");
+
+$("loadText").textContent = "DEMO İŞLEM HAZIRLANIYOR...";
+
+$("status").textContent =
+"Örnek ödeme simülasyonu çalışıyor.";
+
+restartCoins();
+
+setTimeout(() => {
+
+const previous = balance;
+
+balance += selectedValue;
+
+animateBalance(previous,balance);
+
+addHistory(selectedValue,selectedMethod);
+
+$("loadIcon").setAttribute("href","#checkIcon");
+
+$("loadText").textContent = "DEMO YÜKLEME TAMAMLANDI";
+
+$("loadButton").classList.remove("busy");
+
+$("status").textContent =
+"✓ Örnek bakiye başarıyla güncellendi.";
+
+setTimeout(() => {
+
+busy = false;
+
+$("customAmount").disabled = false;
+
+$("loadIcon").setAttribute("href","#walletIcon");
+
+$("loadText").textContent = "DEMO BAKİYE YÜKLE";
+
+updateSummary();
+
+}, reducedMotion ? 0 : 1500);
+
+}, reducedMotion ? 0 : 1800);
+
+});
+
+const slogans = [
+"OYUN DÜNYANA DEĞER KAT.",
+"KENDİ TARZINI YANSIT.",
+"OYUN TUTKUNU BİR ÜST SEVİYEYE TAŞI.",
+"GAMEHAVOX • PREMIUM WALLET"
+];
+
+let phrase = 0;
+let letter = 0;
+
+function typeSlogan(){
+
+$("slogan").textContent =
+slogans[phrase].slice(0,++letter);
+
+if(letter >= slogans[phrase].length){
+
+phrase = (phrase+1) % slogans.length;
+letter = 0;
+
+setTimeout(typeSlogan,2300);
+
+}else{
+
+setTimeout(typeSlogan,55);
+
+}
+
+}
+
+updateSummary();
+
+if(!reducedMotion){
+typeSlogan();
+}
+
+</script>
+
+<script src="menu.js"></script>
+
+</body>
+</html>
