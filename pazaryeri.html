@@ -5,1322 +5,644 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100719">
-<title>Premium Pazaryeri | GAMEHAVOX</title>
-
+<title>GAMEHAVOX | Premium Pazaryeri</title>
 <style>
 *{box-sizing:border-box}
-
 :root{
---sync:2.2s;
---purple:#b64cff;
---neon:#ce80ff;
---gold:#ffd078;
+--gold:#ffda89;
+--purple:#c88aff;
+--green:#79ffad;
 }
-
 body{
 margin:0;
 min-height:100vh;
 font-family:Arial,sans-serif;
-color:#f4e8ff;
-background:
-radial-gradient(ellipse at 0% 20%,#45116b88,transparent 45%),
-radial-gradient(ellipse at 100% 75%,#54148988,transparent 45%),
-#090610;
+color:#f5e7ff;
+background:radial-gradient(ellipse at top,#51266d,#100719 75%);
 }
-
-button,input,select{font:inherit}
-button,a,select{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer;color:inherit}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-
 header{
 display:flex;
 align-items:center;
 justify-content:space-between;
-gap:10px;
-padding:18px 14px;
-background:#10091d;
-border-bottom:1px solid #7434a4;
+padding:18px;
+background:#160c23;
+border-bottom:1px solid #8954b3;
 }
-
-.brand{
-display:flex;
-align-items:center;
-gap:8px;
-text-align:center;
-}
-
-.brand img{
-width:38px;
-height:38px;
-border-radius:8px;
-}
-
-.brand h1,footer h2{
-margin:0;
-font-size:clamp(18px,5vw,32px);
+.brand{text-align:center}
+.brand strong{
+font-size:24px;
 font-weight:900;
 font-style:italic;
-background:linear-gradient(110deg,#fff,#ad96c5,#fff,#b64cff);
+background:linear-gradient(#fff,#c5a1ed,#8736ca);
 -webkit-background-clip:text;
-background-clip:text;
 color:transparent;
 }
-
 .brand small{
 display:block;
-font-size:8px;
-letter-spacing:1.5px;
-color:#c5afd8;
-margin-top:5px;
+font-size:9px;
+letter-spacing:3px;
+margin-top:6px;
 }
-
-.menu{
-padding:10px;
-font-size:22px;
-border:1px solid #a65ed9;
-border-radius:12px;
-background:#21132f;
-color:#d8a5ff;
+.icon-btn{
+background:#352047;
+border:1px solid #9b62cb;
+border-radius:13px;
+padding:12px;
 }
-
-.top-icon{
-width:44px;
-height:44px;
-position:relative;
-border:1px solid #b66aff;
-border-radius:50%;
-background:#21132f;
-display:grid;
-place-items:center;
-animation:pulse var(--sync) infinite;
-}
-
-.top-icon svg{
-width:34px;
-height:34px;
-animation:swing var(--sync) infinite;
-}
-
-.top-icon:before,.top-icon:after{
-content:"";
-position:absolute;
-inset:-5px;
-border:2px solid transparent;
-border-top-color:#dfb1ff;
-border-bottom-color:#a32aff;
-border-radius:50%;
-animation:spin 4.4s linear infinite;
-pointer-events:none;
-}
-
-.top-icon:after{
-inset:-9px;
-animation-direction:reverse;
-border-bottom-color:transparent;
-border-right-color:#ce80ff;
-}
-
-main{
-max-width:1100px;
-margin:auto;
-padding:14px;
-}
-
+main{max-width:850px;margin:auto;padding:16px 16px 100px}
 .demo{
 text-align:center;
-color:#bba2cf;
 font-size:10px;
-letter-spacing:1.5px;
-line-height:1.8;
-margin:16px 0;
+letter-spacing:3px;
+color:#c9b2dd;
+margin:10px 0 20px;
 }
-
 .hero{
 position:relative;
 overflow:hidden;
-border:1px solid #bd68ff;
-border-radius:22px;
-padding:35px 12px 18px;
 text-align:center;
-background:
-radial-gradient(ellipse at top,#48216c,#190e29 70%);
-box-shadow:0 0 25px #a32aff33,
-inset 0 -4px 18px #a32aff33;
+padding:35px 15px;
+border:1px solid #a06acc;
+border-radius:24px;
+background:linear-gradient(145deg,#482664,#1b1129);
 }
-
-.logo-area{
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:url('gamehavox_yeni_kare_logo-1.png') center/cover;
+opacity:.04;
+pointer-events:none;
+}
+.orb{
 position:relative;
-width:150px;
-height:150px;
-margin:10px auto 35px;
+width:155px;
+height:155px;
+margin:15px auto 35px;
 }
-
-.logo-area img{
+.orb img{
 width:100%;
 height:100%;
 object-fit:cover;
 border-radius:50%;
-border:3px solid #ce80ff;
-animation:pulse var(--sync) infinite;
+box-shadow:0 0 35px #a74bff;
+animation:float 3s ease-in-out infinite;
 }
-
-.energy{
+.orb:before,.orb:after{
+content:"";
 position:absolute;
-inset:-9px;
-border:2px solid transparent;
-border-top-color:#e1b4ff;
-border-bottom-color:#a32aff;
+inset:-10px;
+border:3px solid transparent;
+border-top-color:#f29bff;
+border-bottom-color:#a452ff;
 border-radius:50%;
-animation:spin 4.4s linear infinite;
+animation:spin 5s linear infinite;
 }
-
-.energy.second{
+.orb:after{
 inset:-18px;
-border-top-color:transparent;
-border-right-color:#ce80ff;
-animation-direction:reverse;
+border-left-color:#ac65ff;
+border-right-color:#f19bd9;
+animation:spin 8s linear infinite reverse;
 }
-
-.hero-icon{
-position:absolute;
-right:-14px;
-bottom:-14px;
-width:72px;
-height:72px;
-animation:swing var(--sync) infinite;
-}
-
-.hero h2{
-font-family:"Arial Black",Arial,sans-serif;
-font-size:clamp(23px,6vw,36px);
-font-weight:900;
-font-style:italic;
-margin:10px 0;
-}
-
+@keyframes spin{to{transform:rotate(360deg);filter:hue-rotate(70deg)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+h1,h2,h3{margin:0}
+h1{font-size:29px;font-style:italic;font-weight:900}
 .subtitle{
 font-size:10px;
-letter-spacing:2px;
-color:#c5afd8;
+letter-spacing:3px;
+color:#cbb1e4;
+margin:15px 0;
 }
-
-.ticker{
-min-height:85px;
-display:grid;
-place-items:center;
-font-family:"Arial Black",Arial,sans-serif;
-font-size:15px;
-font-style:italic;
+#slogan{
+min-height:30px;
 font-weight:900;
-letter-spacing:1.5px;
-line-height:1.7;
-animation:textGlow var(--sync) infinite;
+font-style:italic;
+font-size:13px;
+color:#e4baff;
+text-shadow:0 0 14px #b05aff;
 }
-
 .line{
 height:2px;
-background:linear-gradient(90deg,transparent,#ce80ff,transparent);
+margin:20px 0;
+background:linear-gradient(90deg,transparent,#bd79ff,transparent);
 }
-
-.stats,.categories{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
-margin:16px 0;
-}
-
-.stats article,.categories button{
-min-width:0;
-padding:18px 5px;
-text-align:center;
-border:1px solid #8850b5;
-border-radius:15px;
-background:radial-gradient(ellipse at top,#472366,#1b102a 75%);
-}
-
-.stats svg,.categories svg{
-width:52px;
-height:52px;
-max-width:90%;
-animation:shine var(--sync) infinite;
-}
-
-.stats strong{
-display:block;
-font-size:28px;
-font-weight:900;
-font-style:italic;
-margin:8px 0;
-}
-
-.stats small,.categories small{
-display:block;
-font-size:11px;
-color:#d0b8e4;
-}
-
-.stats .gold{
-border-color:#dfb665;
-background:radial-gradient(ellipse at top,#50351d,#1e122a 75%);
-}
-
-.gold strong{color:var(--gold)}
-
-.categories button.active{
-border-color:#e1b4ff;
-animation:pulse var(--sync) infinite;
-}
-
-h3{
-font-size:13px;
-letter-spacing:1.5px;
-color:#d6b8ef;
-margin:25px 0 12px;
-}
-
-.filters{
-padding:14px;
-border:1px solid #8850b5;
-border-radius:16px;
-background:#1d112b;
-}
-
-input,select{
-width:100%;
-min-width:0;
-padding:13px 10px;
-border:1px solid #8850b5;
-border-radius:11px;
-background:#160d24;
-color:#f4e8ff;
-outline:none;
-}
-
-input:focus,select:focus{
-border-color:#ce80ff;
-box-shadow:0 0 10px #b64cff55;
-}
-
-.filter-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-margin-top:10px;
-}
-
-.reset{
-width:100%;
-padding:11px;
-margin-top:10px;
-border:1px solid #8850b5;
-border-radius:10px;
-background:#32174c;
-font-size:12px;
-}
-
-.results{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin:24px 0 12px;
-font-size:12px;
-letter-spacing:1px;
-color:#d6b8ef;
-font-weight:bold;
-}
-
-.listings{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-}
-
-.card{
-position:relative;
-overflow:hidden;
-border:1px solid #8850b5;
-border-radius:16px;
-background:linear-gradient(145deg,#29163e,#160d24);
-}
-
-.card.premium{
-border-color:#dfb665;
-box-shadow:0 0 15px #d5a74c22;
-}
-
-.cover{
-height:165px;
-position:relative;
-overflow:hidden;
-display:grid;
-place-items:center;
-background:radial-gradient(ellipse at center,#592883,#1c102f 65%,#0e0818);
-}
-
-.cover svg{
-width:95px;
-height:95px;
-animation:shine var(--sync) infinite;
-}
-
-.cover .circle{
-position:absolute;
-width:120px;
-height:120px;
-border:2px solid transparent;
-border-top-color:#dfb1ff;
-border-bottom-color:#a32aff;
-border-radius:50%;
-animation:spin 4.4s linear infinite;
-pointer-events:none;
-}
-
-.card-tag{
-position:absolute;
-left:7px;
-top:7px;
-font-size:8px;
-font-weight:bold;
-padding:5px 7px;
-border-radius:6px;
-border:1px solid #d5a74c;
-color:#ffd078;
-background:#2d1b12;
-z-index:2;
-}
-
-.favorite{
-position:absolute;
-top:8px;
-right:8px;
-width:33px;
-height:33px;
-border:1px solid #b66aff;
-border-radius:50%;
-background:#21132f;
-padding:5px;
-z-index:3;
-}
-
-.favorite svg{
-width:100%;
-height:100%;
-}
-
-.favorite.active{
-background:#7936aa;
-animation:pulse var(--sync) infinite;
-}
-
-.card-body{
-padding:11px 9px;
-}
-
-.card h4{
+.section{
 font-size:14px;
 font-weight:900;
 font-style:italic;
-line-height:1.5;
-margin:0 0 10px;
-min-height:42px;
+letter-spacing:2px;
+margin:27px 0 15px;
+color:#dec5f4;
 }
-
-.rank{
-font-size:10px;
-color:#ffd078;
-margin-bottom:10px;
-}
-
-.features{
-display:flex;
-flex-wrap:wrap;
-gap:6px;
-font-size:10px;
-color:#d0b8e4;
-}
-
-.features span{
-border:1px solid #7846a3;
-background:#21132f;
-border-radius:6px;
-padding:5px;
-}
-
-.price{
-font-size:25px;
-font-style:italic;
-font-weight:900;
-color:#ffd078;
-margin:15px 0 5px;
-}
-
-.sample{
-font-size:9px;
-color:#bba2cf;
-}
-
-.detail{
-display:block;
-width:100%;
-text-align:center;
-font-size:11px;
-font-weight:900;
-padding:12px 5px;
-margin-top:12px;
-border:1px solid #ce80ff;
-border-radius:9px;
-background:linear-gradient(135deg,#7132b3,#3a155b);
-}
-
-.security{
-border:1px solid #c99c4d;
-border-radius:15px;
-background:linear-gradient(135deg,#38251d,#21132f);
+.wallet,.card,.notice{
+border:1px solid #8054a5;
+border-radius:18px;
+background:linear-gradient(135deg,#38204f,#1d132c);
 padding:16px;
-margin:20px 0;
-color:#ffd078;
-font-size:13px;
 }
-
-.security p{
+.wallet{
+display:flex;
+align-items:center;
+gap:15px;
+}
+.wallet svg{width:53px;height:53px;animation:float 3s infinite}
+.wallet strong{
+display:block;
+color:var(--gold);
+font-size:24px;
+margin-top:7px;
+}
+.wallet small{color:#c8b3d9}
+.wallet a{margin-left:auto;color:var(--purple)}
+.search{
+width:100%;
+padding:16px;
+background:#1b1229;
+border:1px solid #8054a5;
+border-radius:14px;
+outline:none;
+}
+.search:focus{box-shadow:0 0 14px #9c42d7}
+.filters{
+display:flex;
+gap:8px;
+overflow:auto;
+margin:14px 0;
+}
+.filters button{
+white-space:nowrap;
+padding:11px 15px;
+border-radius:12px;
+border:1px solid #8254aa;
+background:#21142e;
+}
+.filters button.active{
+background:linear-gradient(135deg,#6924ac,#a843e5);
+box-shadow:0 0 14px #9038cf;
+}
+.toolbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+font-size:12px;
+color:#cbb5de;
+margin:18px 0;
+}
+select{
+background:#241632;
+border:1px solid #8054a5;
+border-radius:10px;
+padding:9px;
+max-width:170px;
+}
+.products{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.card{padding:12px;overflow:hidden}
+.art{
+position:relative;
+height:135px;
+border-radius:12px;
+background:radial-gradient(#7434a3,#1a0c2c);
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+.art svg{
+width:95px;
+height:100px;
+filter:drop-shadow(0 0 12px #b44cff);
+animation:float 3s infinite;
+}
+.art:before{
+content:"";
+position:absolute;
+width:105px;
+height:105px;
+border:2px solid #b365ff;
+border-top-color:transparent;
+border-radius:50%;
+animation:spin 6s linear infinite;
+}
+.heart{
+position:absolute;
+right:7px;
+top:7px;
+border:1px solid #9861c7;
+background:#21122f;
+border-radius:10px;
+width:34px;
+height:34px;
+font-size:23px;
+z-index:1;
+}
+.heart.active{color:#ff7aa9}
+.heart:active{animation:shake .4s}
+.tag{
+font-size:9px;
+letter-spacing:1px;
+color:var(--gold);
+margin:13px 0 8px;
+}
+.card h3{font-size:15px;min-height:36px}
+.specs{
+font-size:11px;
+line-height:1.8;
+color:#cbb5de;
+margin:9px 0;
+}
+.price{
+font-size:21px;
+font-weight:900;
+color:var(--gold);
+margin:12px 0;
+}
+.buy{
+width:100%;
+padding:11px 5px;
+border:1px solid #d9b569;
+border-radius:10px;
+color:#fff0c0;
+font-weight:900;
+font-size:11px;
+background:linear-gradient(135deg,#785526,#3a2733);
+}
+.buy:active{animation:shake .4s}
+.notice{
 font-size:12px;
 line-height:1.8;
-color:#d8c6e6;
-margin-bottom:0;
+color:#cbb5de;
+margin:20px 0;
 }
-
-footer{
-text-align:center;
-padding:25px 10px;
-border-top:1px solid #7337a1;
-background:radial-gradient(ellipse at bottom,#401166,transparent 75%);
-}
-
-footer img{
-width:70px;
-height:70px;
+.dot{
+display:inline-block;
+width:8px;
+height:8px;
+background:var(--green);
 border-radius:50%;
-margin-bottom:10px;
+box-shadow:0 0 10px var(--green);
+animation:pulse 1.8s infinite;
 }
-
-footer p{
-font-size:10px;
-letter-spacing:2px;
-color:#bba2cf;
-}
-
-#empty{
-text-align:center;
-padding:35px 12px;
-border:1px solid #8850b5;
-border-radius:15px;
-background:#1d112b;
-color:#d0b8e4;
-}
-
-#toast{
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-width:max-content;
-max-width:90%;
-padding:13px 18px;
-border:1px solid #ce77ff;
-border-radius:12px;
-background:#32174c;
-box-shadow:0 0 20px #b22aff55;
-font-size:13px;
-z-index:30;
-}
-
 dialog{
-width:calc(100% - 30px);
-max-width:420px;
+width:calc(100% - 32px);
+max-width:430px;
+color:#f5e7ff;
+background:#241632;
+border:1px solid #b06de8;
+border-radius:22px;
 padding:22px;
-border:1px solid #ce80ff;
-border-radius:18px;
-background:#21132f;
-color:#f4e8ff;
 }
-
-dialog::backdrop{background:#090610cc}
-
-dialog p{
-line-height:1.7;
-color:#d0b8e4;
+dialog::backdrop{background:#000b}
+dialog p{line-height:1.7;color:#d5bfe7}
+.confirm,.close{
+width:100%;
+padding:15px;
+border-radius:12px;
+border:0;
+font-weight:bold;
+margin-top:10px;
 }
-
-[hidden]{display:none!important}
-
-@keyframes spin{
-to{transform:rotate(360deg)}
+.confirm{
+background:linear-gradient(135deg,#795525,#b68b40);
+color:#fff4d2;
 }
-
-@keyframes pulse{
-0%,50%,100%{
-box-shadow:0 0 4px #a32aff;
+.confirm:disabled{opacity:.45}
+.close{background:#7533a7}
+#message{font-size:13px;color:var(--green)}
+footer{text-align:center;margin-top:40px}
+footer img{width:65px;border-radius:14px}
+footer h2{font-style:italic;margin:15px 0}
+footer small{font-size:10px;letter-spacing:2px;color:#bba4d0}
+@media(min-width:650px){
+.products{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-15%,35%{
-box-shadow:0 0 15px #ce80ff,0 0 25px #a32aff;
-}
-}
-
-@keyframes swing{
-0%,50%,100%{
-transform:rotate(0);
-filter:drop-shadow(0 4px 3px #0008);
-}
-12%{transform:rotate(-10deg)}
-24%{
-transform:rotate(10deg);
-filter:drop-shadow(0 0 10px #b64cff);
-}
-36%{transform:rotate(-5deg)}
-}
-
-@keyframes shine{
-0%,50%,100%{
-filter:brightness(1) drop-shadow(0 4px 3px #0008);
-}
-15%,35%{
-filter:brightness(1.22) drop-shadow(0 0 8px #b64cff88);
-}
-}
-
-@keyframes textGlow{
-0%,50%,100%{color:#b67ce2}
-15%,35%{
-color:#e8bfff;
-text-shadow:0 0 8px #ce80ff,0 0 18px #a32aff;
-}
-}
-
-@media(min-width:750px){
-.listings{
-grid-template-columns:repeat(3,minmax(0,1fr));
-}
-.cover{height:210px}
-}
-
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{
-animation:none!important;
-}
+*,*:before,*:after{animation:none!important}
 }
 </style>
 </head>
-
 <body>
 
-<!-- PREMIUM METALIK SIMGELER -->
-
-<svg width="0" height="0"
-style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute">
 <defs>
-
-<linearGradient id="gold" x2=".8" y2="1">
-<stop stop-color="#fff8d5"/>
-<stop offset=".27" stop-color="#f8d17b"/>
-<stop offset=".5" stop-color="#98601c"/>
-<stop offset=".76" stop-color="#ffe4a0"/>
-<stop offset="1" stop-color="#a36c22"/>
+<linearGradient id="gold" x2="1" y2="1">
+<stop stop-color="#fff8cf"/>
+<stop offset=".3" stop-color="#a67527"/>
+<stop offset=".6" stop-color="#ffe6a0"/>
+<stop offset="1" stop-color="#936021"/>
 </linearGradient>
-
-<linearGradient id="silver" x2=".8" y2="1">
-<stop stop-color="#fff"/>
-<stop offset=".3" stop-color="#c6bdd9"/>
-<stop offset=".58" stop-color="#534961"/>
-<stop offset=".8" stop-color="#eee6ff"/>
-<stop offset="1" stop-color="#81738f"/>
+<linearGradient id="gem" x2="1" y2="1">
+<stop stop-color="#f4c8ff"/>
+<stop offset=".5" stop-color="#ad55ff"/>
+<stop offset="1" stop-color="#430b83"/>
 </linearGradient>
-
-<linearGradient id="purple" x2=".8" y2="1">
-<stop stop-color="#f7d6ff"/>
-<stop offset=".3" stop-color="#ce76ff"/>
-<stop offset=".55" stop-color="#7b23c7"/>
-<stop offset="1" stop-color="#290b54"/>
-</linearGradient>
-
-<!-- ALTIN ALISVERIS CANTASI -->
-
-<symbol id="bag" viewBox="0 0 100 100">
-<path d="M33 32V23Q33 6 50 6Q67 6 67 23V32"
-fill="none" stroke="#93601e" stroke-width="9"/>
-<path d="M33 32V23Q33 6 50 6Q67 6 67 23V32"
-fill="none" stroke="#ffe4a2" stroke-width="5"/>
-<path d="M17 28H82L92 88L26 95L9 83Z"
-fill="#78501b"/>
-<path d="M17 28H78L85 87H9Z"
-fill="url(#gold)" stroke="#ffe9ae" stroke-width="2"/>
-<circle cx="47" cy="58" r="18"
-fill="#43274d" stroke="#ffe3a1" stroke-width="2"/>
-<path d="M37 58L44 65L58 49"
-fill="none" stroke="#ffda7c" stroke-width="5"
-stroke-linecap="round" stroke-linejoin="round"/>
+<symbol id="walletIcon" viewBox="0 0 100 100">
+<rect x="5" y="20" width="85" height="65" rx="13" fill="url(#gold)" stroke="#ffe9a8" stroke-width="2"/>
+<rect x="60" y="39" width="37" height="30" rx="8" fill="url(#gem)"/>
+<path d="M78 44L88 54L78 64L68 54Z" fill="#e9bfff"/>
 </symbol>
-
-<!-- PREMIUM RUTBE ARMASI -->
-
-<symbol id="rank" viewBox="0 0 100 100">
-<path d="M50 8L72 25L94 20L83 52L91 66L50 97L9 66L17 52L6 20L28 25Z"
-fill="#57341b" stroke="#d9a64f" stroke-width="2"/>
-<path d="M50 3L72 20L94 15L80 48L87 61L50 91L13 61L20 48L6 15L28 20Z"
-fill="url(#gold)" stroke="#fff0bc" stroke-width="1.5"/>
-<path d="M50 15L75 38L70 65L50 83L30 65L25 38Z"
-fill="#32144c" stroke="#f5d27d" stroke-width="2"/>
-<path d="M50 21L70 43L50 74L30 43Z"
-fill="url(#purple)" stroke="#f2c9ff"/>
-<path d="M50 21L50 46L30 43Z" fill="#eecaff"/>
-<path d="M50 46L70 43L50 74Z" fill="#53108e"/>
-<path d="M24 8L37 20L50 4L63 20L76 8L70 29H30Z"
-fill="url(#gold)" stroke="#ffe6a1"/>
+<symbol id="rankIcon" viewBox="0 0 100 110">
+<path d="M50 5L93 24L84 75Q75 95 50 106Q25 95 16 75L7 24Z" fill="url(#gold)" stroke="#fff1bd" stroke-width="2"/>
+<path d="M50 18L80 32L72 70Q65 88 50 94Q35 88 28 70L20 32Z" fill="url(#gem)"/>
+<path d="M50 27L70 52L50 80L30 52Z" fill="#e4b4ff"/>
+<path d="M50 27V52H30Z" fill="#fff1ff"/>
+<path d="M50 52H70L50 80Z" fill="#6420b1"/>
 </symbol>
-
-<!-- GUMUS KRISTAL -->
-
-<symbol id="crystal" viewBox="0 0 100 100">
-<path d="M50 5L91 30L83 77L50 97L17 77L9 30Z"
-fill="url(#silver)" stroke="#e8d5ff" stroke-width="2"/>
-<path d="M50 14L81 34L75 71L50 87L25 71L19 34Z"
-fill="#21102e" stroke="#b66aff"/>
-<path d="M50 20L77 39L50 82L23 39Z"
-fill="url(#purple)" stroke="#f1c9ff"/>
-<path d="M50 20L50 42L23 39Z" fill="#f0c5ff"/>
-<path d="M50 42L77 39L50 82Z" fill="#5717a1"/>
-<path d="M50 42L23 39L50 82Z" fill="#aa4af1"/>
-</symbol>
-
-<!-- METALIK KALP -->
-
-<symbol id="heart" viewBox="0 0 100 100">
-<path d="M50 88L12 49C-10 18 30 1 50 28C70 1 110 18 88 49Z"
-fill="url(#silver)" stroke="#f6eaff" stroke-width="2"/>
-<path d="M50 76L20 45C4 23 34 12 50 40C66 12 96 23 80 45Z"
-fill="url(#purple)" stroke="#e8b2ff" stroke-width="2"/>
-<path d="M50 40L20 45L50 76Z" fill="#c36bff"/>
-<path d="M50 40L80 45L50 76Z" fill="#4c0c83"/>
-</symbol>
-
-<!-- ILAN KARTLARI -->
-
-<symbol id="cards" viewBox="0 0 100 100">
-<rect x="28" y="10" width="58" height="76" rx="8"
-transform="rotate(12 57 48)"
-fill="url(#purple)" stroke="#e5c0ff" stroke-width="2"/>
-<rect x="9" y="14" width="63" height="76" rx="8"
-fill="url(#silver)" stroke="#fff" stroke-width="2"/>
-<rect x="17" y="23" width="47" height="30" rx="5"
-fill="#21132f"/>
-<path d="M40 27L53 38L40 49L27 38Z"
-fill="url(#purple)" stroke="#e1b4ff"/>
-<path d="M20 63H60M20 72H51M20 81H44"
-stroke="#655673" stroke-width="4" stroke-linecap="round"/>
-</symbol>
-
 </defs>
 </svg>
 
 <header>
-
-<a href="panel.html" class="menu"
-aria-label="Üye paneline dön">☰</a>
-
+<button class="icon-btn" data-gh-menu aria-label="Menüyü aç">☰</button>
 <div class="brand">
-<img src="gamehavox_yeni_kare_logo-1.png"
-alt="GAMEHAVOX">
-<div>
-<h1>GAMEHAVOX</h1>
-<small>MLBB HESAP PAZARYERİ</small>
+<strong>GAMEHAVOX</strong>
+<small>PREMIUM MARKETPLACE</small>
 </div>
-</div>
-
-<button class="top-icon" id="topFavorite"
-aria-label="Favori ilanları göster">
-<svg viewBox="0 0 100 100">
-<use href="#heart"/>
-</svg>
-</button>
-
+<a class="icon-btn" href="cuzdan.html">₺</a>
 </header>
 
 <main>
-
-<p class="demo">
-BAĞIMSIZ PLATFORM • DEMO PAZARYERİ
-</p>
+<div class="demo">BAĞIMSIZ PLATFORM • DEMO</div>
 
 <section class="hero">
-
-<div class="logo-area">
-
-<div class="energy"></div>
-<div class="energy second"></div>
-
-<img src="gamehavox_yeni_kare_logo-1.png"
-alt="GAMEHAVOX">
-
-<svg class="hero-icon" viewBox="0 0 100 100">
-<use href="#bag"/>
-</svg>
-
+<div class="orb">
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
 </div>
-
-<h2>İLAN PAZARYERİ</h2>
-
-<div class="subtitle">
-— PREMIUM MARKETPLACE —
-</div>
-
-<div class="ticker" id="ticker">
-EFSANEVİ KOLEKSİYONLARI KEŞFEDİN.
-</div>
-
+<h1>İLAN PAZARYERİ</h1>
+<div class="subtitle">PREMIUM GAMING MARKET</div>
+<div id="slogan">OYUN DÜNYANA DEĞER KAT.</div>
 <div class="line"></div>
-
+<small><span class="dot"></span> Demo pazaryeri aktif</small>
 </section>
 
-<p class="demo">
-GAMEHAVOX • PREMIUM İLAN SİSTEMİ
-</p>
+<h2 class="section">01 • CÜZDAN DURUMU</h2>
+<div class="wallet">
+<svg><use href="#walletIcon"/></svg>
+<div>
+<small>Kullanılabilir demo bakiye</small>
+<strong id="balance">₺0,00</strong>
+</div>
+<a href="cuzdan.html">Cüzdan ›</a>
+</div>
 
-<section class="stats">
+<h2 class="section">02 • İLANLARI KEŞFET</h2>
+<input id="search" class="search" placeholder="İlanlarda ara..." aria-label="İlanlarda ara">
 
-<article>
-<svg viewBox="0 0 100 100">
-<use href="#cards"/>
-</svg>
-<strong id="total">0</strong>
-<small>Toplam ilan</small>
-</article>
+<div class="filters">
+<button class="active" data-filter="all">Tümü</button>
+<button data-filter="Mistik">Mistik</button>
+<button data-filter="Legend">Legend</button>
+<button data-filter="Epic">Epic</button>
+<button data-filter="favorite">♥ Favoriler</button>
+</div>
 
-<article class="gold">
-<svg viewBox="0 0 100 100">
-<use href="#rank"/>
-</svg>
-<strong id="premium">0</strong>
-<small>Premium</small>
-</article>
-
-<article>
-<svg viewBox="0 0 100 100">
-<use href="#heart"/>
-</svg>
-<strong id="favCount">0</strong>
-<small>Favoriler</small>
-</article>
-
-</section>
-
-<h3>İLAN KATEGORİLERİ</h3>
-
-<section class="categories">
-
-<button data-category="all" class="active">
-<svg viewBox="0 0 100 100">
-<use href="#cards"/>
-</svg>
-<small>Tüm ilanlar</small>
-</button>
-
-<button data-category="premium">
-<svg viewBox="0 0 100 100">
-<use href="#rank"/>
-</svg>
-<small>Premium</small>
-</button>
-
-<button data-category="favorites">
-<svg viewBox="0 0 100 100">
-<use href="#heart"/>
-</svg>
-<small>Favoriler</small>
-</button>
-
-</section>
-
-<h3>İLAN ARA VE FİLTRELE</h3>
-
-<section class="filters">
-
-<input id="search" type="search"
-placeholder="⌕ İlanlarda ara..."
-aria-label="İlan ara">
-
-<div class="filter-grid">
-
-<select id="rankFilter" aria-label="Rütbe">
-<option value="">Tüm rütbeler</option>
-<option>Mythical Glory</option>
-<option>Mythical Immortal</option>
-<option>Mythic</option>
-<option>Legend</option>
-</select>
-
-<select id="priceFilter" aria-label="Fiyat">
-<option value="">Tüm fiyatlar</option>
-<option value="3000">3.000 TL altı</option>
-<option value="5000">5.000 TL altı</option>
-<option value="10000">10.000 TL altı</option>
-</select>
-
-<select id="skinFilter" aria-label="Kostüm sayısı">
-<option value="">Tüm kostümler</option>
-<option value="100">100+ kostüm</option>
-<option value="200">200+ kostüm</option>
-<option value="300">300+ kostüm</option>
-</select>
-
-<select id="sort" aria-label="Sıralama">
+<div class="toolbar">
+<span id="count"></span>
+<select id="sort" aria-label="İlan sıralaması">
 <option value="default">Önerilen</option>
 <option value="low">En düşük fiyat</option>
 <option value="high">En yüksek fiyat</option>
-<option value="skins">En çok kostüm</option>
 </select>
-
 </div>
 
-<button class="reset" id="reset">
-Filtreleri temizle
-</button>
+<div class="products" id="products"></div>
 
-</section>
-
-<div class="results">
-<span>PREMIUM İLANLAR</span>
-<span id="resultCount">0 ilan</span>
+<div class="notice">
+<strong style="color:var(--gold)">GÜVENLİ DEMO PAZARYERİ</strong><br>
+Bütün ilanlar temsilidir. Gerçek hesap satışı, ödeme veya hesap teslimatı yapılmaz. Şifre ve doğrulama kodlarınızı paylaşmayın.
 </div>
-
-<section class="listings" id="listings"></section>
-
-<div id="empty" hidden>
-Aramanıza uygun örnek ilan bulunamadı.
-</div>
-
-<section class="security">
-
-<b>⚠ GÜVENLİ ALIŞVERİŞ</b>
-
-<p>
-Şifrenizi ve doğrulama kodlarınızı
-kimseyle paylaşmayın. Bu sayfadaki
-ilanlar temsilidir. Gerçek ödeme,
-satış veya hesap teslimatı yapılmaz.
-</p>
-
-</section>
-
-</main>
-
-<dialog id="infoDialog">
-
-<h3 id="infoTitle">ÖRNEK İLAN</h3>
-
-<p id="infoText"></p>
-
-<button class="reset"
-onclick="document.getElementById('infoDialog').close()">
-Kapat
-</button>
-
-</dialog>
 
 <footer>
-
-<img src="gamehavox_yeni_kare_logo-1.png"
-alt="GAMEHAVOX">
-
+<img src="gamehavox_yeni_kare_logo-1.png" alt="GAMEHAVOX">
 <h2>GAMEHAVOX</h2>
-
-<p>MLBB HESAP PAZARYERİ</p>
-<p>BAĞIMSIZ PLATFORM • DEMO</p>
-
+<small>MLBB HESAP PAZARYERİ</small><br><br>
+<small>BAĞIMSIZ PLATFORM • DEMO</small>
 </footer>
+</main>
 
-<div id="toast" role="status" hidden></div>
+<dialog id="detail">
+<h2>Demo ilan detayı</h2>
+<p id="detailName"></p>
+<div class="line"></div>
+<p>Örnek ilan fiyatı</p>
+<h1 id="detailPrice" style="color:var(--gold)"></h1>
+<p id="detailBalance"></p>
+<p>Bu işlem yalnızca tarayıcıdaki örnek bakiyeyi değiştirir. Gerçek ödeme veya hesap teslimatı yapılmaz.</p>
+<div id="message" role="status"></div>
+<button class="confirm" id="confirm">DEMO SATIN AL</button>
+<button class="close" id="close">Kapat</button>
+</dialog>
 
 <script>
+const $ = id => document.getElementById(id);
 
-const $=id=>document.getElementById(id);
+const walletKey = "gamehavox_demo_wallet";
+const favoriteKey = "gamehavox_demo_favorites";
+const orderKey = "gamehavox_demo_orders";
 
-/* TEMSILI ILAN VERILERI */
-
-const listings=[
-
-{
-id:1,
-title:"MLBB Premium Mistik Hesap",
-rank:"Mythical Glory",
-heroes:125,
-skins:350,
-price:8500,
-premium:true
-},
-
-{
-id:2,
-title:"Immortal Özel Koleksiyon",
-rank:"Mythical Immortal",
-heroes:130,
-skins:420,
-price:12500,
-premium:true
-},
-
-{
-id:3,
-title:"Mistik Kostüm Koleksiyonu",
-rank:"Mythic",
-heroes:110,
-skins:210,
-price:4500,
-premium:false
-},
-
-{
-id:4,
-title:"Legend Başlangıç Koleksiyonu",
-rank:"Legend",
-heroes:85,
-skins:120,
-price:2200,
-premium:false
-},
-
-{
-id:5,
-title:"Premium Glory Koleksiyonu",
-rank:"Mythical Glory",
-heroes:120,
-skins:310,
-price:7200,
-premium:true
-},
-
-{
-id:6,
-title:"Mistik Özel Kahraman Hesabı",
-rank:"Mythic",
-heroes:105,
-skins:180,
-price:3500,
-premium:false
+function read(key,fallback){
+try{
+return JSON.parse(localStorage.getItem(key)) ?? fallback;
+}catch{
+return fallback;
+}
 }
 
+function getWallet(){
+const data = read(walletKey,{});
+return {
+...data,
+balance:Math.max(0,Number(data.balance)||0),
+records:Array.isArray(data.records)?data.records:[]
+};
+}
+
+const money = value => Number(value).toLocaleString("tr-TR",{
+style:"currency",currency:"TRY"
+});
+
+const listings = [
+{id:"GH-301",name:"MLBB Premium Mistik",rank:"Mistik",skins:320,heroes:125,price:2500},
+{id:"GH-302",name:"MLBB Legend Koleksiyon",rank:"Legend",skins:180,heroes:110,price:850},
+{id:"GH-303",name:"MLBB Epic Başlangıç",rank:"Epic",skins:75,heroes:80,price:450},
+{id:"GH-304",name:"MLBB Mistik Koleksiyon",rank:"Mistik",skins:250,heroes:120,price:1750},
+{id:"GH-305",name:"MLBB Legend Premium",rank:"Legend",skins:140,heroes:95,price:650},
+{id:"GH-306",name:"MLBB Epic Koleksiyon",rank:"Epic",skins:95,heroes:85,price:550}
 ];
 
-let category="all";
-const favorites=new Set();
+let favorites = read(favoriteKey,[]);
+if(!Array.isArray(favorites)) favorites=[];
 
-const money=value=>
-value.toLocaleString("tr-TR")+" ₺";
+let filter="all";
+let selected=null;
 
-/* ILANLARI GOSTER */
+function updateBalance(){
+$("balance").textContent=money(getWallet().balance);
+}
 
 function render(){
-
-const query=$("search").value
-.toLocaleLowerCase("tr-TR").trim();
-
-const rank=$("rankFilter").value;
-const maxPrice=Number($("priceFilter").value);
-const minSkins=Number($("skinFilter").value);
-
-let results=listings.filter(item=>{
-
-if(category==="premium"&&!item.premium)
-return false;
-
-if(category==="favorites"&&!favorites.has(item.id))
-return false;
-
-if(rank&&item.rank!==rank)
-return false;
-
-if(maxPrice&&item.price>=maxPrice)
-return false;
-
-if(minSkins&&item.skins<minSkins)
-return false;
-
-return (item.title+" "+item.rank)
-.toLocaleLowerCase("tr-TR")
-.includes(query);
-
+const search=$("search").value.toLocaleLowerCase("tr");
+let items=listings.filter(item=>{
+const match=filter==="all" ||
+(filter==="favorite"?favorites.includes(item.id):item.rank===filter);
+return match && item.name.toLocaleLowerCase("tr").includes(search);
 });
 
-const sort=$("sort").value;
+if($("sort").value==="low")items.sort((a,b)=>a.price-b.price);
+if($("sort").value==="high")items.sort((a,b)=>b.price-a.price);
 
-if(sort==="low")
-results.sort((a,b)=>a.price-b.price);
+$("count").textContent=items.length+" demo ilan";
 
-if(sort==="high")
-results.sort((a,b)=>b.price-a.price);
-
-if(sort==="skins")
-results.sort((a,b)=>b.skins-a.skins);
-
-$("listings").innerHTML=results.map(item=>`
-
-<article class="card ${item.premium?"premium":""}">
-
-<div class="cover">
-
-<span class="card-tag">
-${item.premium?"♛ PREMIUM":"DEMO"}
-</span>
-
-<button class="favorite
-${favorites.has(item.id)?"active":""}"
-data-fav="${item.id}"
-aria-label="Favori durumunu değiştir"
-aria-pressed="${favorites.has(item.id)}">
-
-<svg viewBox="0 0 100 100">
-<use href="#heart"/>
-</svg>
-
-</button>
-
-<div class="circle"></div>
-
-<svg viewBox="0 0 100 100">
-<use href="#${item.premium?"rank":"crystal"}"/>
-</svg>
-
+$("products").innerHTML=items.map(item=>`
+<article class="card">
+<div class="art">
+<svg><use href="#rankIcon"/></svg>
+<button class="heart ${favorites.includes(item.id)?"active":""}" data-fav="${item.id}" aria-label="Favori değiştir">${favorites.includes(item.id)?"♥":"♡"}</button>
 </div>
-
-<div class="card-body">
-
-<h4>${item.title}</h4>
-
-<div class="rank">${item.rank}</div>
-
-<div class="features">
-<span>${item.heroes} Kahraman</span>
-<span>${item.skins} Kostüm</span>
+<div class="tag">◆ ${item.rank.toUpperCase()} • DEMO</div>
+<h3>${item.name}</h3>
+<div class="specs">
+${item.skins} örnek kostüm<br>
+${item.heroes} örnek kahraman
 </div>
-
 <div class="price">${money(item.price)}</div>
-
-<div class="sample">ÖRNEK İLAN FİYATI</div>
-
-<button class="detail" data-detail="${item.id}">
-İLANI İNCELE ›
-</button>
-
-</div>
-
+<button class="buy" data-buy="${item.id}">İLANI İNCELE ›</button>
 </article>
-
 `).join("");
 
-$("total").textContent=listings.length;
-
-$("premium").textContent=
-listings.filter(item=>item.premium).length;
-
-$("favCount").textContent=favorites.size;
-
-$("resultCount").textContent=
-results.length+" ilan";
-
-$("empty").hidden=results.length!==0;
-
-document.querySelectorAll("[data-category]")
-.forEach(button=>{
-
-button.classList.toggle(
-"active",
-button.dataset.category===category
-);
-
-});
-
+if(!items.length){
+$("products").textContent="Gösterilecek demo ilan bulunamadı.";
+}
 }
 
-/* FAVORI SISTEMI */
-
-$("listings").addEventListener("click",event=>{
-
+$("products").addEventListener("click",event=>{
 const fav=event.target.closest("[data-fav]");
+const buy=event.target.closest("[data-buy]");
 
 if(fav){
-
-const id=Number(fav.dataset.fav);
-
-if(favorites.has(id)){
-
-favorites.delete(id);
-toast("Demo favorilerden kaldırıldı.");
-
-}else{
-
-favorites.add(id);
-toast("Demo favorilere eklendi.");
-
-}
-
+const id=fav.dataset.fav;
+favorites=favorites.includes(id)?
+favorites.filter(value=>value!==id):[...favorites,id];
+try{
+localStorage.setItem(favoriteKey,JSON.stringify(favorites));
+}catch{}
 render();
-return;
-
 }
 
-const detail=event.target.closest("[data-detail]");
-
-if(detail){
-
-const id=Number(detail.dataset.detail);
-
-if(id===1){
-
-location.href="ilan-detay.html";
-return;
-
+if(buy){
+selected=listings.find(item=>item.id===buy.dataset.buy);
+openDetail();
 }
-
-const item=listings.find(x=>x.id===id);
-
-$("infoTitle").textContent=item.title;
-
-$("infoText").textContent=
-item.rank+" • "+
-item.heroes+" kahraman • "+
-item.skins+" kostüm • "+
-money(item.price)+
-". Bu ilan temsilidir. Gerçek satış yapılmaz.";
-
-$("infoDialog").showModal();
-
-}
-
 });
 
-/* KATEGORILER */
-
-document.querySelectorAll("[data-category]")
-.forEach(button=>{
-
-button.onclick=()=>{
-
-category=button.dataset.category;
-render();
-
-};
-
+document.querySelectorAll("[data-filter]").forEach(button=>{
+button.addEventListener("click",()=>{
+filter=button.dataset.filter;
+document.querySelectorAll("[data-filter]").forEach(item=>{
+item.classList.toggle("active",item===button);
 });
-
-$("topFavorite").onclick=()=>{
-
-category=category==="favorites"?"all":"favorites";
 render();
-
-$("listings").scrollIntoView({
-behavior:matchMedia("(prefers-reduced-motion: reduce)").matches
-?"auto":"smooth"
 });
-
-};
-
-/* FILTRELER */
+});
 
 $("search").addEventListener("input",render);
+$("sort").addEventListener("change",render);
 
-["rankFilter","priceFilter","skinFilter","sort"]
-.forEach(id=>{
+function openDetail(){
+const wallet=getWallet();
+$("detailName").textContent=selected.name+" • Temsili ilan";
+$("detailPrice").textContent=money(selected.price);
+$("detailBalance").textContent="Demo bakiyen: "+money(wallet.balance);
+$("confirm").disabled=wallet.balance<selected.price;
+$("confirm").textContent="DEMO SATIN AL";
+$("message").textContent=wallet.balance<selected.price?
+"Yetersiz demo bakiye.":"";
+$("detail").showModal();
+}
 
-$(id).addEventListener("change",render);
-
+$("close").addEventListener("click",()=>{
+$("detail").close();
 });
 
-$("reset").onclick=()=>{
+$("confirm").addEventListener("click",()=>{
+if(!selected || $("confirm").disabled)return;
 
-$("search").value="";
-$("rankFilter").value="";
-$("priceFilter").value="";
-$("skinFilter").value="";
-$("sort").value="default";
+const wallet=getWallet();
 
-category="all";
+if(wallet.balance<selected.price){
+$("message").textContent="Yetersiz demo bakiye.";
+return;
+}
 
-render();
+$("confirm").disabled=true;
 
+const order={
+id:"GH-DEMO-"+Date.now(),
+title:selected.name,
+amount:selected.price,
+status:"pending",
+demo:true
 };
 
-/* SENKRONIZE HAREKETLI YAZI */
+let orders=read(orderKey,[]);
+if(!Array.isArray(orders))orders=[];
 
-const phrases=[
+wallet.balance-=selected.price;
+wallet.records.unshift({
+type:"out",
+title:"Demo ilan satın alma",
+method:"Demo cüzdan",
+amount:selected.price,
+fee:0
+});
 
-"EFSANEVİ KOLEKSİYONLARI KEŞFEDİN.",
+try{
+localStorage.setItem(walletKey,JSON.stringify(wallet));
+localStorage.setItem(orderKey,JSON.stringify([order,...orders]));
+$("confirm").textContent="✓ DEMO İŞLEM TAMAMLANDI";
+$("message").textContent="Örnek sipariş tarayıcıya kaydedildi.";
+updateBalance();
+}catch{
+$("message").textContent="Demo kayıt sırasında hata oluştu. Cüzdanı kontrol edin.";
+}
+});
 
-"OYUN TARZINIZI BİR ÜST SEVİYEYE TAŞIYIN.",
-
-"GAMEHAVOX PREMIUM İLAN PAZARYERİ."
-
+const slogans=[
+"OYUN DÜNYANA DEĞER KAT.",
+"KENDİ TARZINI YANSIT.",
+"OYUN TUTKUNU BİR ÜST SEVİYEYE TAŞI.",
+"GAMEHAVOX • PREMIUM MARKET"
 ];
 
-let phraseIndex=0;
-let letterIndex=0;
-
-function typeMessage(){
-
-if(matchMedia(
-"(prefers-reduced-motion: reduce)"
-).matches){
-
-$("ticker").textContent=phrases[0];
-return;
-
-}
-
-const text=phrases[phraseIndex];
-
-$("ticker").textContent=
-text.slice(0,letterIndex);
-
-if(letterIndex<text.length){
-
-letterIndex++;
-setTimeout(typeMessage,135);
-
+let phrase=0,letter=0;
+function typeSlogan(){
+$("slogan").textContent=slogans[phrase].slice(0,++letter);
+if(letter>=slogans[phrase].length){
+phrase=(phrase+1)%slogans.length;
+letter=0;
+setTimeout(typeSlogan,2300);
 }else{
-
-phraseIndex=
-(phraseIndex+1)%phrases.length;
-
-letterIndex=0;
-
-setTimeout(typeMessage,4800);
-
+setTimeout(typeSlogan,55);
+}
 }
 
-}
-
-/* ALT BILDIRIM */
-
-let toastTimer;
-
-function toast(text){
-
-$("toast").textContent=text;
-$("toast").hidden=false;
-
-clearTimeout(toastTimer);
-
-toastTimer=setTimeout(()=>{
-
-$("toast").hidden=true;
-
-},2500);
-
-}
-
+updateBalance();
 render();
-typeMessage();
 
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+typeSlogan();
+}
+
+window.addEventListener("pageshow",updateBalance);
 </script>
-
+<script src="menu.js"></script>
 </body>
 </html>
